@@ -1,13 +1,15 @@
 # infoic.xml field audit
 
-Work item #11. This document checks each `infoic.xml` attribute and `flags` bit against (a) the
+This document checks each `infoic.xml` attribute and `flags` bit against (a) the
 minipro source and (b) the datasheets of the chips in `firestarter_app/datasheets/`. It also says how
 Firestarter uses each one.
 
 ## Scope and method
 
 - **Catalog:** minipro `infoic.xml` at commit `a8efaedc236c1d9718bd28299dfbb99536b010ff`, the pin
-  used by `firestarter_app/tools/build_db.py`. Section `INFOIC2PLUS`, 938 rows with 24 to 32 pins.
+  used by `firestarter_app/tools/build_db.py`. Section `INFOIC2PLUS`, 938 rows with 24 to 32 pins. The generator then
+  keeps only 780 of them: no SMD, no serial, and `type` 1 (memory) or 4 (SRAM). Section 1 counts both
+  sets.
 - **Datasheets:** the 17 PDFs vendored in `firestarter_app/datasheets/`. Text was extracted with
   `pypdf`. Eight PDFs are image scans with no text layer (`AT28C256`, `HN482764`, `M27C1001`,
   `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
@@ -17,26 +19,31 @@ Firestarter uses each one.
   agreed as a field-level audit with spot checks, not a per-chip audit. The attributes that a
   datasheet cannot answer (`variant` high byte, `pin_map`, `chip_info`, `protocol_id`) are checked
   against minipro source in `tools/DECODE-NOTES.md` §1 to §2 and §11.
+- **Dependency:** `DECODE-NOTES` §13 is added by the open `firestarter_app` pull request 136
+  ("what the other infoic.xml fields and flag bits mean"). It is not in `firestarter_app` `main`,
+  which ends at §12. Citations of §13 in this document apply once that pull request is merged.
 - The per-field decode rules are in `firestarter_app/tools/DECODE-NOTES.md`. This document does not
   repeat them. It records what was re-verified.
 
 ## 1. Flag census (re-run)
 
-The census of set `flags` bits over the 938 rows was recomputed from the pinned file. It matches the
-counts in DECODE-NOTES §13.1 for every named bit:
+The census of set `flags` bits was recomputed from the pinned file for two sets: the 938 rows with
+24 to 32 pins, and the 780 rows the generator keeps (see Scope). The 938-row counts match the
+counts in DECODE-NOTES §13.1 (open `firestarter_app` pull request 136) for every named bit. Bits
+`0x2000`, `0x40000` and `0x100000` are set only on rows the generator drops.
 
-| Bit | Rows | minipro name |
-|---|---|---|
-| `0x10` | 492 | `MP_ERASE_MASK` |
-| `0x20` | 566 | `MP_ID_MASK` |
-| `0x2000` | 93 | `MP_DATA_BUS_WIDTH` |
-| `0x4000` | 149 | `MP_OFF_PROTECT_BEFORE` |
-| `0x8000` | 71 | `MP_PROTECT_AFTER` |
-| `0x40000` | 14 | `MP_LOCK_BIT_WRITE_ONLY` |
-| `0x80000` | 17 | `MP_CALIBRATION` |
-| `0x100000` | 118 | `prog_support` = 1 |
+| Bit | Rows (938) | Rows (780, generator) | minipro name |
+|---|---|---|---|
+| `0x10` | 492 | 354 | `MP_ERASE_MASK` |
+| `0x20` | 566 | 465 | `MP_ID_MASK` |
+| `0x2000` | 93 | 0 | `MP_DATA_BUS_WIDTH` |
+| `0x4000` | 149 | 149 | `MP_OFF_PROTECT_BEFORE` |
+| `0x8000` | 71 | 71 | `MP_PROTECT_AFTER` |
+| `0x40000` | 14 | 0 | `MP_LOCK_BIT_WRITE_ONLY` |
+| `0x80000` | 17 | 2 | `MP_CALIBRATION` |
+| `0x100000` | 118 | 0 | `prog_support` = 1 |
 
-Unnamed bits in this set: `0x8` (674), `0x40` (673), `0x80` (3), `0x100` (126), `0x200` (224),
+Unnamed bits in the 938-row set: `0x8` (674), `0x40` (673), `0x80` (3), `0x100` (126), `0x200` (224),
 `0x400` (32), `0x800` (2), `0x10000` (1), `0x400000` (28), `0x1000000` (75), `0x2000000` (14). Notes
 §13.1 lists some of these. `0x80`, `0x800` and `0x10000` are set on rows in this set and the notes
 do not list them. They have no name in minipro. Firestarter does not read them.
