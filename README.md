@@ -27,6 +27,7 @@ shield jumpers. It also has the reference pages for pin maps and programming pro
 | **firestarter** (this one) | The project hub: the wiki, the issue tracker, the change log and the validated-chip list |
 | [firestarter_app](https://github.com/henols/firestarter_app#readme) | The `firestarter` command-line tool that you run on your computer |
 | [firestarter_fw](https://github.com/henols/firestarter_fw#readme) | The firmware that runs on the Arduino and operates the chip |
+| [firestarter_ui](https://github.com/henols/firestarter_ui#readme) | A desktop UI that runs the command-line tool for you |
 
 You use the command-line tool and the firmware together. The tool installs the correct firmware
 on your board.
