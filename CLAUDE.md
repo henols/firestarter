@@ -9,7 +9,6 @@ submodules:
 
 - `firestarter_fw/` — Arduino C++ firmware (PlatformIO). Read `firestarter_fw/CLAUDE.md`.
 - `firestarter_app/` — Python host CLI application (pip package). Read `firestarter_app/CLAUDE.md`.
-
 - `firestarter_ui/` — PySide6 desktop UI. It runs the `firestarter` CLI for each hardware action.
   Read `firestarter_ui/CLAUDE.md`.
 
