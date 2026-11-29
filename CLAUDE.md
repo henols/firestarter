@@ -4,11 +4,14 @@ This file gives guidance to Claude Code (claude.ai/code) for work in this reposi
 
 ## Repository Structure
 
-This is the meta repository for the Firestarter EPROM programmer project. The code is in two
+This is the meta repository for the Firestarter EPROM programmer project. The code is in three
 submodules:
 
 - `firestarter_fw/` — Arduino C++ firmware (PlatformIO). Read `firestarter_fw/CLAUDE.md`.
 - `firestarter_app/` — Python host CLI application (pip package). Read `firestarter_app/CLAUDE.md`.
+
+- `firestarter_ui/` — PySide6 desktop UI. It runs the `firestarter` CLI for each hardware action.
+  Read `firestarter_ui/CLAUDE.md`.
 
 User documentation is only in the `firestarter` GitHub wiki. `README.md` links to it.
 
