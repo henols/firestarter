@@ -6,7 +6,7 @@
   },
 
   // Mount the repo root directly at /workspaces (not /workspaces/firestarter_prom)
-  // so firestarter_fw/ and firestarter_app/ are top-level in the container.
+  // so firestarter_fw/, firestarter_app/ and firestarter_ui/ are top-level in the container.
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces,type=bind,consistency=cached",
 
   // Privileged + /dev mount needed for serial port access to Arduino hardware.
@@ -34,16 +34,27 @@
     "vscode": {
       "extensions": [
         "ms-python.python",
-        "ms-python.pylint",
-        "ms-python.black-formatter",
+        // Ruff is the linter and formatter that CI runs (ruff check, ruff format --check).
+        "charliermarsh.ruff",
         "platformio.platformio-ide",
-        "anthropic.claude-code"
+        "anthropic.claude-code",
+        // A minus sign removes an extension that the base image or a feature adds.
+        // The python feature adds autopep8. The node feature adds ESLint.
+        // The project has no JavaScript or TypeScript.
+        "-ms-python.autopep8",
+        "-dbaeumer.vscode-eslint"
       ],
       "settings": {
         "python.defaultInterpreterPath": "/usr/local/bin/python",
         "editor.formatOnSave": true,
         "[python]": {
-          "editor.defaultFormatter": "ms-python.black-formatter"
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "files.watcherExclude": {
+          "**/.pio/**": true,
+          "**/.venv/**": true,
+          "**/.mypy_cache/**": true,
+          "**/.worktrees/**": true
         },
         "remote.extensionKind": {
           "anthropic.claude-code": ["workspace"]
@@ -57,8 +68,8 @@
     "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
   },
 
-  // Opens the repo root so all of firestarter_prom is visible at the top level (firestarter_fw/,
-  // firestarter_app/, .planning/, etc). PlatformIO IDE finds platformio.ini at this root
+  // Opens the repo root so the whole meta repo is visible at the top level (firestarter_fw/,
+  // firestarter_app/, firestarter_ui/, .claude/, etc). PlatformIO IDE finds platformio.ini at this root
   // (the wrapper that maps into firestarter_fw/).
   "workspaceFolder": "/workspaces",
 
