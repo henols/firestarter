@@ -17,6 +17,40 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ## [Unreleased]
 
+### Added
+
+- **CLI, Firmware:** `firestarter ram-test <chip>` tests a volatile SRAM (protocols `0x27`,
+  `0x28` and `0x29`) with the March C- algorithm. The firmware writes and reads every cell 40
+  times, on four data backgrounds, and reports the first bad cell: its address, the expected
+  value, the value read and the bad bits. The test overwrites all data, so it refuses a
+  non-volatile part (NVRAM, timekeeper RAM, FRAM) unless you give `--force`. The exit code is 0
+  for a pass, 1 for a bad cell and 2 when the test cannot run to the end.
+- **Firmware:** a build flag, `RAM_TEST`, is on by default. `-D RAM_TEST=0` removes the RAM
+  test from a custom build and saves about 720 B of flash.
+- **Firmware:** on `uno`, `uno328pb` and `leonardo`, a 4 s watchdog resets the board when a step
+  stalls. The board then starts again with every high-voltage route off.
+- **CLI, Firmware:** experimental support for the MicroPetal Uno R1 (PY32F071) board. Only
+  pre-release builds show this board and include its firmware image.
+
+### Changed
+
+- **Firmware:** reads and writes are faster on every chip family. The firmware keeps the
+  remapped high address bits from one byte to the next, and calculates the control-register
+  mask once for each command. A full W27C020 read takes 20.1 s on `leonardo` (was 27.4 s) and
+  24.1 s on `uno` (was 30.9 s). The RAM test of an 8 KB FM1608 takes 15.8 s on `uno` (was 19.8 s).
+- **Firmware:** on `uno` and `uno328pb`, each data chunk is about 55 ms faster. The fixed serial
+  delays around each chunk are removed.
+- **Firmware:** the data buffer is 1280 B on `uno` and `uno328pb` and 1792 B on `leonardo`. For
+  the page-write chips (`0x05` and `0x0D`), the chunk size is rounded down to whole pages.
+
+### Fixed
+
+- **CLI:** `blank` on an SRAM or FRAM stops with exit code 2 and does not use the board. These
+  parts have no blank state.
+- **CLI:** `dev test` verifies on the same port that it wrote to.
+- **CLI:** a VPP or VPE monitor tells the firmware to stop on every exit, including a timeout,
+  Ctrl+C or an error.
+
 ## [3.3.1] - 2026-11-12 (firmware)
 
 ### Changed
