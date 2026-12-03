@@ -5,6 +5,10 @@ FROM mcr.microsoft.com/devcontainers/python:3.12
 # here rather than assumed from the base image.
 # cmake, ninja-build and the arm-none-eabi packages build the py32f071 firmware.
 # CI installs the same packages in firestarter_fw/.github/actions/build-py32f071.
+# libegl1, libgl1, libxkbcommon0, libfontconfig1 and libdbus-1-3 let PySide6 load, so the
+# firestarter_ui tests run headless (QT_QPA_PLATFORM=offscreen). The libxcb-*,
+# libxkbcommon-x11-0 and libwayland-cursor0 packages are the Qt xcb and Wayland platform
+# plugins, so `firestarter-ui` opens a window on the forwarded display.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         udev \
         libusb-1.0-0 \
@@ -15,6 +19,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         gcc-arm-none-eabi \
         binutils-arm-none-eabi \
         libnewlib-arm-none-eabi \
+        libegl1 \
+        libgl1 \
+        libxkbcommon0 \
+        libfontconfig1 \
+        libdbus-1-3 \
+        libxcb-cursor0 \
+        libxcb-icccm4 \
+        libxcb-image0 \
+        libxcb-keysyms1 \
+        libxcb-render-util0 \
+        libxcb-shape0 \
+        libxcb-util1 \
+        libxcb-xkb1 \
+        libxkbcommon-x11-0 \
+        libwayland-cursor0 \
     && rm -rf /var/lib/apt/lists/*
 
 # Add vscode user to dialout for serial port access
@@ -23,13 +42,8 @@ RUN usermod -aG dialout vscode
 # Install PlatformIO CLI
 RUN pip install --no-cache-dir platformio
 
-# Install uv (used to install graphify and other tooling)
+# Install uv (used to install Python tooling and to manage venvs)
 RUN pip install --no-cache-dir uv
-
-# Install graphify (knowledge-graph tool used by GSD /gsd-graphify).
-# Installed system-wide at image-build time (as root) so the entry point lands
-# on PATH and there are no runtime cache/permission issues in named volumes.
-RUN uv pip install --system graphifyy
 
 # Install Bun (required by the official Claude Code Discord channel plugin, whose MCP
 # server runs on Bun). Installed system-wide at image-build time (as root) with

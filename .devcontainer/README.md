@@ -33,6 +33,18 @@ uv venv --python 3.11 /tmp/py311
 /tmp/py311/bin/python -m pytest firestarter_app/tests -o addopts="" -q
 ```
 
+## Working on the UI
+
+The desktop UI is installed too: run `firestarter-ui`. It uses the editable CLI
+above. Its tests run headless:
+
+```bash
+cd firestarter_ui && QT_QPA_PLATFORM=offscreen python -m pytest -q
+```
+
+To see the window, the container needs a display. On a Linux host, forward X11 or
+run the UI on the host instead (`pip install -e firestarter_ui`).
+
 ## Working on the firmware
 
 ```bash
@@ -68,7 +80,7 @@ firestarter fw              # which firmware is on the board
 
 ## If something is missing
 
-**The `firestarter_fw/` or `firestarter_app/` folder is empty** — the submodules
+**The `firestarter_fw/`, `firestarter_app/` or `firestarter_ui/` folder is empty** — the submodules
 did not check out:
 
 ```bash

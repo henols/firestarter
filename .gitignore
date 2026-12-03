@@ -64,3 +64,6 @@ node_modules
 # Local working areas: the wiki clone (its own git repo, pushed separately) and scratch/bench files.
 firestarter.wiki/
 tmp/
+
+# Extra git worktrees of the meta repo and the sub-repos. Hidden, so Pylance skips them.
+.worktrees/
