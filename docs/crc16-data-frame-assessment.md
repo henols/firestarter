@@ -52,7 +52,7 @@ at the cost of a read pass). CRC-16 is the right upgrade if the protocol is touc
 
 1. **Negotiation, no silent break.** Gate on firmware version via the existing
    feature-version mechanism (`CF_MIN_FEATURE`) plus an explicit opt-in bit in the
-   CONFIGURE command-frame flags (`CF_FLAGS_MASK` currently 0x03F7; add e.g.
+   CONFIGURE command-frame flags (`CF_FLAGS_MASK` currently 0x07F7; add e.g.
    `FLAG_CRC16`). Old firmware rejects unknown flag bits, so a new host falls back to
    CRC-8 on rejection or when the reported firmware version is below the feature
    version. Old host never sets the flag, so new firmware stays on CRC-8.

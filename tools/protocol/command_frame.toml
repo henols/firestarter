@@ -39,7 +39,7 @@ address_lines = 20          # ADDRESS_LINES_SIZE in firestarter.h
 bus_lines = 24              # LSB (0-7), MSB (8-15), top register (16-23)
 line_absent = 0xFF
 read_timing_max_us = 1000   # was a silent clamp in the JSON parser; now a refusal
-flags_mask = 0x03F7         # every defined FLAG_*; 0x08 is retired and refused
+flags_mask = 0x07F7         # every defined FLAG_*; 0x08 is retired and refused
 vpp_max_mv = 25000          # the highest VPP in the chip database
 revision_max = 5            # REVISION_2_3; config rev 0xFF clears the override
 
@@ -385,7 +385,7 @@ refusal = "FLAGS"
 
 [[refused_vectors]]
 name = "flag_above_defined"
-frame = "f5010d04000000"
+frame = "f5010d08000000"
 refusal = "FLAGS"
 
 # Payload refusals: `raw` sets fields by NAME with no host-side validation,

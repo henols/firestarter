@@ -19,6 +19,16 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** an optional DAC regulation of the VPP rail on MicroPetal Uno (CMake option
+  `RURP_MICROPETAL_VPP_DAC`, default OFF, empty-socket bench use only). On a DAC build, an EPROM
+  write and an Intel flash write set the rail to the chip's `vpp_mv` and check it before any
+  pulse. A regulation failure is an error that `--force` does not override. A DAC build refuses
+  erase, chip-ID check and automatic pre-erase unless the host sends a validated voltage for the
+  operation. Manual-potentiometer boards behave as before. Hardware gates stay open in
+  [#194](https://github.com/henols/firestarter/issues/194): no 25 V or 27 V claim.
+- **CLI, Firmware:** the command flag `0x400` (`FLAG_OP_VOLTAGE`) says that `vpp_mv` is the
+  voltage for this erase or chip-ID operation. The CLI sends it only for a chip whose database row
+  names that voltage. No shipped row does.
 - **CLI, Firmware:** `firestarter ram-test <chip>` tests a volatile SRAM (protocols `0x27`,
   `0x28` and `0x29`) with the March C- algorithm. The firmware writes and reads every cell 40
   times, on four data backgrounds, and reports the first bad cell: its address, the expected
