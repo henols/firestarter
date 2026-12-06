@@ -20,7 +20,7 @@ were reachable state only:
 - "Automatic Page Clear": the part resets to page 0 on power-up and on the RST signal.
 - 28-pin JEDEC compatible, "single-trace modification for retrofitting 27128-based designs".
 
-**Unverified**: which pin is RST, which pin or sequence loads the page number, and the
+**Unverified (no page reference available)**: which pin is RST, which pin or sequence loads the page number, and the
 required levels and timing. `firestarter/data/pinouts.json` (`DIP28_27011`) says the
 same: its pin functions are the 27128 functions and "no 27011 datasheet was found to
 confirm them". The conclusion in section 3 depends on this gap.
@@ -47,11 +47,11 @@ Common facts (source):
 
 | Revision | Read possible | Write possible | Needs new handler | Basis |
 |---|---|---|---|---|
-| Rev 0 | Unknown | Unknown | Yes | A16..A18 latch bits exist. Which socket pins they reach on a 28-pin part is not documented in the repository. Inference only. |
-| Rev 1 | Unknown | Unknown | Yes | Same as Rev 0. |
-| Rev 2.0 to 2.3 | Unknown (possible for the 16 KB page 0 today) | Unknown | Yes | Schematic `document/rurp_ctrl_reg_rev2.png` shows latch outputs on P1, P2, P30, P31. For a 28-pin part the ZIF mapping to those nets is not in the repository. |
-| MicroPetal Uno | Page 0 only, with the provisional-map gate | No | Yes | `RURP_PINMAP_PROVISIONAL` refuses memory commands (`memory.cpp` L52-57). Output not validated (`DESIGN.md` L340). |
-| py32f071 | No | No | Yes | Same gate. All GPIO output suppressed while provisional. |
+| Rev 0 | Unknown | Unknown | Yes | A16..A18 latch bits exist. Which socket pins they reach on a 28-pin part is not documented in the repository. Inference only, not measured. |
+| Rev 1 | Unknown | Unknown | Yes | Inference, not measured: same as Rev 0 (`rurp_pinout.h` L154-163). |
+| Rev 2.0 to 2.3 | Unknown (possible for the 16 KB page 0 today) | Unknown | Yes | Schematic-derived, not measured: `document/rurp_ctrl_reg_rev2.png` shows latch outputs on P1, P2, P30, P31. For a 28-pin part the ZIF mapping to those nets is not in the repository. |
+| MicroPetal Uno | Page 0 only, with the provisional-map gate | No | Yes | Source, not measured: `RURP_PINMAP_PROVISIONAL` refuses memory commands (`memory.cpp` L52-57). Output not validated (`DESIGN.md` L340). |
+| py32f071 | No | No | Yes | Source, not measured: same gate. All GPIO output suppressed while provisional. |
 
 Reading the table: "Unknown" means the repository has no evidence either way. It
 does not mean "no". The first thing the shield must prove is which latch output reaches
