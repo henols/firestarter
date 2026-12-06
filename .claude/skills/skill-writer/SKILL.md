@@ -172,9 +172,8 @@ for (const d of fs.readdirSync(p)) {
 Real output:
 
 ```
-ok   devtest-rootcause
-ok   devtest-triage
 ok   find-skills
+ok   release
 ok   skill-writer
 ```
 
