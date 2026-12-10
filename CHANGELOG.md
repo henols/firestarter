@@ -44,6 +44,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
+- **CLI:** `info -c` now prints only one JSON document, `{"database": ..., "pinmap": ...}`, so
+  scripts can parse it. The titles and the pinout drawing are gone. The ambiguity note goes to
+  stderr. This breaks a copy of the old output into `database.json` or `pin-maps.json`: copy the
+  `database` and `pinmap` parts separately. ([#209](https://github.com/henols/firestarter/issues/209))
+
 - **Firmware:** reads and writes are faster on every chip family. The firmware keeps the
   remapped high address bits from one byte to the next, and calculates the control-register
   mask once for each command. A full W27C020 read takes 20.1 s on `leonardo` (was 27.4 s) and
