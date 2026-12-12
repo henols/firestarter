@@ -45,9 +45,8 @@ REPOS = {
         "pypi": None,
         "assets": [r"^firestarter_leonardo\.hex$", r"^firestarter_uno\.hex$",
                    r"^firestarter_uno328pb\.hex$"],
-        # Only a pre-release builds the PY32 images.
-        "pre_assets": [r"^firestarter_py32f071\.hex$",
-                       r"^firestarter_micropetal_uno\.hex$"],
+        # Only a pre-release builds the PY32 (MicroPetal) image.
+        "pre_assets": [r"^firestarter_micropetal\.hex$"],
         "frame": "include/command_frame.h",
     },
 }
