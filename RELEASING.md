@@ -18,7 +18,7 @@ Each sub-repository has one working branch, `main`. All work goes to `main` thro
 | Event | What occurs |
 |---|---|
 | A merge or a push to `main` | CI only. Nothing publishes. |
-| A push of a tag `X.Y.ZbN` or `X.Y.ZrcN` | A pre-release. The app: a GitHub pre-release and a PyPI pre-release. The firmware: a GitHub pre-release with dev tools in each `.hex`, and the `py32f071` image. |
+| A push of a tag `X.Y.ZbN` or `X.Y.ZrcN` | A pre-release. The app: a GitHub pre-release and a PyPI pre-release. The firmware: a GitHub pre-release with dev tools in each `.hex`, including the `micropetal` image. |
 | A push of a tag `X.Y.Z` | A stable release, marked "Latest" only when it is the highest stable version. The app: also a PyPI release. The firmware: `.hex` files without dev tools. |
 | A push or a tag in the meta repository | Nothing. |
 
@@ -27,7 +27,7 @@ version change.
 
 - App: `setuptools-scm` reads the tag when it builds the package.
 - Firmware: `version_from_git.py` reads the tag when PlatformIO builds the image. The workflow also
-  writes the tag into `include/version.h` for the CMake build of `py32f071`.
+  writes the tag into `include/version.h` for the CMake build of the PY32F071 port (`micropetal`).
 
 Between two tags, a build gets a development version, for example `3.2.0b2.dev5`. This is a PEP 440
 pre-release, so a development build behaves as a beta build.

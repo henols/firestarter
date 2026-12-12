@@ -39,8 +39,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   test from a custom build and saves about 720 B of flash.
 - **Firmware:** on `uno`, `uno328pb` and `leonardo`, a 4 s watchdog resets the board when a step
   stalls. The board then starts again with every high-voltage route off.
-- **CLI, Firmware:** experimental support for the MicroPetal Uno R1 (PY32F071) board. Only
-  pre-release builds show this board and include its firmware image.
+- **CLI, Firmware:** support for the MicroPetal Uno R1 (PY32F071) board, board id
+  `micropetal`. To install its firmware, set BOOT0 high, connect USB and run
+  `firestarter fw -i -b micropetal`. The CLI writes the image over the board's ROM USB-HID
+  loader, and keeps the saved configuration and the option bytes. The firmware image enables the
+  socket commands (read, write, erase and chip ID). Nobody has checked these commands on a real
+  board yet. Only pre-release builds show this board and include its firmware image.
+- **CLI:** `hidapi` installs with the CLI. The `micropetal` and `py32` extras are now empty, so
+  `pip install 'firestarter[micropetal]'` still works.
 
 ### Changed
 
@@ -53,8 +59,23 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the data buffer is 1280 B on `uno` and `uno328pb` and 1792 B on `leonardo`. For
   the page-write chips (`0x05` and `0x0D`), the chunk size is rounded down to whole pages.
 
+- **CLI:** `fw` has no `--pre` option. A pre-release CLI installs pre-release firmware by
+  default. `--stable` or `--firmware-version` selects a stable firmware. A stable CLI never
+  installs pre-release firmware.
+
+### Removed
+
+- **CLI, Firmware:** the `py32f071` board. It was a placeholder for a PCB that was never built.
+  Its USB DFU install, the `fw --usb-id` and `fw --dfu-probe` options and the `pyusb` dependency
+  are removed too.
+- **CLI, Firmware:** the board id `micropetal_uno`. It is now `micropetal`, and the CLI does not
+  accept the old id. A board that has firmware from an earlier pre-release reports
+  `micropetal_uno`: set BOOT0 high and run `firestarter fw -i -b micropetal`.
+
 ### Fixed
 
+- **CLI:** a MicroPetal firmware image that does not fit the application region is refused with
+  an error message, not a Python traceback.
 - **CLI:** `blank` on an SRAM or FRAM stops with exit code 2 and does not use the board. These
   parts have no blank state.
 - **CLI:** `dev test` verifies on the same port that it wrote to.
