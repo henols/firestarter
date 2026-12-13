@@ -2,11 +2,12 @@
 
 # Changelog
 
-This file records the changes to the Firestarter CLI (`firestarter_app`) and the Firestarter
-firmware (`firestarter_fw`). It is the only change log for the project.
+This file records the changes to the Firestarter CLI (`firestarter_app`), the Firestarter
+firmware (`firestarter_fw`) and the desktop UI (`firestarter_ui`). It is the only change log for
+the project.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each line starts
-with **CLI** or **Firmware** to show the part that changed.
+with **CLI**, **Firmware** or **UI** to show the part that changed.
 
 **The CLI and the firmware must have the same first two version numbers.** A 3.1 CLI operates
 3.1 firmware. When you upgrade, upgrade the CLI first and then the firmware.
@@ -86,6 +87,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** `dev test` verifies on the same port that it wrote to.
 - **CLI:** a VPP or VPE monitor tells the firmware to stop on every exit, including a timeout,
   Ctrl+C or an error.
+- **CLI:** on a `leonardo`, the 1200-baud reset no longer follows the board to a port that is
+  another device: an Uno, a USB-serial adapter, Firestarter firmware or the sketch of a second
+  Leonardo. Before, where the operating system gives no USB location for the port, the CLI took
+  the first new port, and avrdude could flash the wrong board. A port that is already the
+  Leonardo bootloader is used without a reset.
+- **UI:** a `RAM test PASSED` line in the log shows as a success. The timing and speed at the
+  end of a CLI line do not change how the UI shows the line.
 
 ## [3.3.1] - 2026-11-12 (firmware)
 
