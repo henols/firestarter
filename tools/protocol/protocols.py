@@ -27,7 +27,6 @@ FAMILIES = (
     "eeprom_28c",
     "sram",
     "flash_intel",
-    "not_implemented",
 )
 VPP_KINDS = ("none", "eprom_row", "pin1")
 

@@ -15,7 +15,7 @@
 # name      the C constant in the firmware
 # family    the handler family configure_memory selects:
 #           flash_5v_page, flash_nor_unlock, eprom, eeprom_28c, sram,
-#           flash_intel, not_implemented
+#           flash_intel
 # vpp       where the programming voltage reaches the chip:
 #           none       no VPP
 #           eprom_row  27C EPROM; the route and the pulse values come from
@@ -26,7 +26,8 @@
 #           no database chip: the firmware keeps the dispatch, the host table
 #           leaves the row out.
 #
-# 0x34 has no handler: the firmware answers MSG_ERR_PROTOCOL_NOT_IMPLEMENTED.
+# A value with no row has no handler: the firmware answers
+# MSG_ERR_PROTOCOL_NOT_IMPLEMENTED.
 
 [[rows]]
 protocol = 0x05
@@ -107,9 +108,3 @@ name = "PROTO_PHANTOM_0x39"
 family = "flash_5v_page"
 vpp = "none"
 phantom = true
-
-[[rows]]
-protocol = 0x34
-name = "PROTO_EEPROM_8051BUS"
-family = "not_implemented"
-vpp = "none"
