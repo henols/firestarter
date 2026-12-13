@@ -2,11 +2,12 @@
 
 # Changelog
 
-This file records the changes to the Firestarter CLI (`firestarter_app`) and the Firestarter
-firmware (`firestarter_fw`). It is the only change log for the project.
+This file records the changes to the Firestarter CLI (`firestarter_app`), the Firestarter
+firmware (`firestarter_fw`) and the desktop UI (`firestarter_ui`). It is the only change log for
+the project.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each line starts
-with **CLI** or **Firmware** to show the part that changed.
+with **CLI**, **Firmware** or **UI** to show the part that changed.
 
 **The CLI and the firmware must have the same first two version numbers.** A 3.1 CLI operates
 3.1 firmware. When you upgrade, upgrade the CLI first and then the firmware.
@@ -65,8 +66,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   the page-write chips (`0x05` and `0x0D`), the chunk size is rounded down to whole pages.
 
 - **CLI:** `fw` has no `--pre` option. A pre-release CLI installs pre-release firmware by
-  default. `--stable` or `--firmware-version` selects a stable firmware. A stable CLI never
-  installs pre-release firmware.
+  default. To install a stable firmware with a pre-release CLI, give `--firmware-version X.Y.Z`.
+  A stable CLI never installs pre-release firmware.
+- **CLI:** on a stable CLI, `fw` has only the options `-i/--install`, `-b/--board` and
+  `-f/--force`. The options `--firmware-version`, `--list` and `--json` are on a pre-release CLI
+  only. A stable CLI refuses them with `No such option`, so a script that uses `fw --list` or
+  `fw --json` with a stable CLI must change.
+- **CLI:** on a pre-release CLI, `fw --list` always shows the stable and the pre-release
+  firmware. The Channel column shows which is which.
 
 ### Removed
 
@@ -76,6 +83,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI, Firmware:** the board id `micropetal_uno`. It is now `micropetal`, and the CLI does not
   accept the old id. A board that has firmware from an earlier pre-release reports
   `micropetal_uno`: set BOOT0 high and run `firestarter fw -i -b micropetal`.
+- **CLI:** the `fw --stable` option. A stable CLI installs stable firmware. With a pre-release
+  CLI, give `--firmware-version X.Y.Z` to install a stable firmware.
+- **CLI:** the `fw --allow-newer-firmware` option. `fw` always refuses firmware that is newer
+  than the CLI.
 
 ### Fixed
 
@@ -86,6 +97,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** `dev test` verifies on the same port that it wrote to.
 - **CLI:** a VPP or VPE monitor tells the firmware to stop on every exit, including a timeout,
   Ctrl+C or an error.
+- **CLI:** on a `leonardo`, the 1200-baud reset no longer follows the board to a port that is
+  another device: an Uno, a USB-serial adapter, Firestarter firmware or the sketch of a second
+  Leonardo. Before, where the operating system gives no USB location for the port, the CLI took
+  the first new port, and avrdude could flash the wrong board. A port that is already the
+  Leonardo bootloader is used without a reset.
+- **UI:** a `RAM test PASSED` line in the log shows as a success. The timing and speed at the
+  end of a CLI line do not change how the UI shows the line.
 
 ## [3.3.1] - 2026-11-12 (firmware)
 
