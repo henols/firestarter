@@ -50,8 +50,7 @@ Common facts (source):
 | Rev 0 | Unknown | Unknown | Yes | A16..A18 latch bits exist. Which socket pins they reach on a 28-pin part is not documented in the repository. Inference only, not measured. |
 | Rev 1 | Unknown | Unknown | Yes | Inference, not measured: same as Rev 0 (`rurp_pinout.h` L154-163). |
 | Rev 2.0 to 2.3 | Unknown (possible for the 16 KB page 0 today) | Unknown | Yes | Schematic-derived, not measured: `document/rurp_ctrl_reg_rev2.png` shows latch outputs on P1, P2, P30, P31. For a 28-pin part the ZIF mapping to those nets is not in the repository. |
-| MicroPetal Uno | Page 0 only, with the provisional-map gate | No | Yes | Source, not measured: `RURP_PINMAP_PROVISIONAL` refuses memory commands (`memory.cpp` L52-57). Output not validated (`DESIGN.md` L340). |
-| py32f071 | No | No | Yes | Source, not measured: same gate. All GPIO output suppressed while provisional. |
+| MicroPetal Uno | As the shield revision | As the shield revision | Yes | Source, not measured: MicroPetal drives the same RURP shield as the AVR boards, so the shield rows above apply. fw #161 removed the provisional-map gate that refused memory commands. Nobody has bench-checked the socket output (`platform/py32f071/DESIGN.md`, "Socket operations"). |
 
 Reading the table: "Unknown" means the repository has no evidence either way. It
 does not mean "no". The first thing the shield must prove is which latch output reaches
