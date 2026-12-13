@@ -22,6 +22,10 @@
 #                      eprom_rows.toml
 #           pin1       the regulator drives socket pin 1 (Intel 28F)
 #
+# phantom   optional, default false. A phantom row has a firmware handler and
+#           no database chip: the firmware keeps the dispatch, the host table
+#           leaves the row out.
+#
 # 0x34 has no handler: the firmware answers MSG_ERR_PROTOCOL_NOT_IMPLEMENTED.
 
 [[rows]]
@@ -89,6 +93,20 @@ protocol = 0x29
 name = "PROTO_SRAM_32PIN_NVRAM"
 family = "sram"
 vpp = "none"
+
+[[rows]]
+protocol = 0x35
+name = "PROTO_PHANTOM_0x35"
+family = "flash_5v_page"
+vpp = "none"
+phantom = true
+
+[[rows]]
+protocol = 0x39
+name = "PROTO_PHANTOM_0x39"
+family = "flash_5v_page"
+vpp = "none"
+phantom = true
 
 [[rows]]
 protocol = 0x34

@@ -48,7 +48,7 @@ def load(path: Path) -> list:
         if p in seen_ids:
             raise SpecError(f"duplicate protocol 0x{p:02X}")
         seen_ids.add(p)
-        if not re.fullmatch(r"PROTO_[A-Z0-9_]+", r["name"]):
+        if not re.fullmatch(r"PROTO_[A-Z0-9_]+(_0x[0-9A-F]{2})?", r["name"]):
             raise SpecError(f"row 0x{p:02X}: bad name {r['name']!r}")
         if r["name"] in seen_names:
             raise SpecError(f"duplicate name {r['name']}")
@@ -57,6 +57,8 @@ def load(path: Path) -> list:
             raise SpecError(f"row 0x{p:02X}: unknown family {r['family']!r}")
         if r["vpp"] not in VPP_KINDS:
             raise SpecError(f"row 0x{p:02X}: unknown vpp {r['vpp']!r}")
+        if not isinstance(r.get("phantom", False), bool):
+            raise SpecError(f"row 0x{p:02X}: phantom must be true or false")
     return sorted(rows, key=lambda r: r["protocol"])
 
 
@@ -91,6 +93,9 @@ def _ids(rows: list, pred) -> str:
 
 
 def emit_python(rows: list) -> str:
+    # A phantom row has a firmware handler but no database chip, so the host
+    # never sees it.
+    rows = [r for r in rows if not r.get("phantom", False)]
     lines = [
         f'"""{BANNER}',
         "",
