@@ -57,7 +57,6 @@ PROTO_NAMES = {
     0x27: "SRAM_24PIN",
     0x28: "SRAM_28PIN",
     0x29: "SRAM_32PIN_NVRAM",
-    0x34: "EEPROM_8051BUS",
 }
 
 
