@@ -25,7 +25,7 @@ has the code. A release is a version tag; [RELEASING.md](RELEASING.md) tells how
 
 ## Code generators
 
-The firmware and the CLI must agree on the message IDs and on the command frame. Each of these has
+The firmware and the CLI must agree on the message IDs, the command frame and the protocol table. Each of these has
 one source file in this repository. A generator writes the C++ header for the firmware and the
 Python module for the CLI from it.
 
@@ -37,6 +37,7 @@ not have the generators.
 | `tools/catalog/messages.toml` | `include/messages.h` | `firestarter/messages.py` |
 | `tools/protocol/command_frame.toml` | `include/command_frame.h`, `test/native/avr/test_command_decode/command_vectors.h` | `firestarter/command_frame.py`, `tests/golden/command_vectors.json` |
 | `tools/protocol/eprom_rows.toml` | `include/eprom_rows.h` | `firestarter/eprom_rows.py` |
+| `tools/protocol/protocols.toml` | `include/proto_constants.h` | `firestarter/protocols.py` |
 
 To change one of them:
 
@@ -46,7 +47,7 @@ To change one of them:
 
    ```bash
    tools/catalog/sync_to_subrepos.sh     # messages
-   tools/protocol/sync_to_subrepos.sh    # command frame and 27C EPROM rows
+   tools/protocol/sync_to_subrepos.sh    # command frame, 27C EPROM rows and protocol table
    ```
 
 3. Commit the change in each sub-repository and open a pull request there.
