@@ -66,8 +66,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   the page-write chips (`0x05` and `0x0D`), the chunk size is rounded down to whole pages.
 
 - **CLI:** `fw` has no `--pre` option. A pre-release CLI installs pre-release firmware by
-  default. `--stable` or `--firmware-version` selects a stable firmware. A stable CLI never
-  installs pre-release firmware.
+  default. To install a stable firmware with a pre-release CLI, give `--firmware-version X.Y.Z`.
+  A stable CLI never installs pre-release firmware.
+- **CLI:** on a stable CLI, `fw` has only the options `-i/--install`, `-b/--board` and
+  `-f/--force`. The options `--firmware-version`, `--list` and `--json` are on a pre-release CLI
+  only. A stable CLI refuses them with `No such option`, so a script that uses `fw --list` or
+  `fw --json` with a stable CLI must change.
+- **CLI:** on a pre-release CLI, `fw --list` always shows the stable and the pre-release
+  firmware. The Channel column shows which is which.
 
 ### Removed
 
@@ -77,6 +83,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI, Firmware:** the board id `micropetal_uno`. It is now `micropetal`, and the CLI does not
   accept the old id. A board that has firmware from an earlier pre-release reports
   `micropetal_uno`: set BOOT0 high and run `firestarter fw -i -b micropetal`.
+- **CLI:** the `fw --stable` option. A stable CLI installs stable firmware. With a pre-release
+  CLI, give `--firmware-version X.Y.Z` to install a stable firmware.
+- **CLI:** the `fw --allow-newer-firmware` option. `fw` always refuses firmware that is newer
+  than the CLI.
 
 ### Fixed
 
