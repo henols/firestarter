@@ -5,6 +5,8 @@ FROM mcr.microsoft.com/devcontainers/python:3.12
 # here rather than assumed from the base image.
 # cmake, ninja-build and the arm-none-eabi packages build the py32f071 firmware.
 # CI installs the same packages in firestarter_fw/.github/actions/build-py32f071.
+# CI gets libstdc++-arm-none-eabi-newlib (the image links -lstdc++_nano) as a
+# recommend of gcc-arm-none-eabi; --no-install-recommends here needs it named.
 # libegl1, libgl1, libxkbcommon0, libfontconfig1 and libdbus-1-3 let PySide6 load, so the
 # firestarter_ui tests run headless (QT_QPA_PLATFORM=offscreen). The libxcb-*,
 # libxkbcommon-x11-0 and libwayland-cursor0 packages are the Qt xcb and Wayland platform
@@ -19,6 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         gcc-arm-none-eabi \
         binutils-arm-none-eabi \
         libnewlib-arm-none-eabi \
+        libstdc++-arm-none-eabi-newlib \
         libegl1 \
         libgl1 \
         libxkbcommon0 \
