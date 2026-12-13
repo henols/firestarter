@@ -43,6 +43,8 @@ content = SRC.read_text()
 content = re.sub(r'(-I )(?!/|' + FIRMWARE_DIR + r'/)(\S+)', r'\1' + FIRMWARE_DIR + r'/\2', content)
 # Prefix relative extra_scripts:  pre:script.py  →  pre:{FIRMWARE_DIR}/script.py
 content = re.sub(r'((?:pre:|post:))(?!/|' + FIRMWARE_DIR + r'/)(\S+)', r'\1' + FIRMWARE_DIR + r'/\2', content)
+# Prefix relative local platforms:  symlink://platform/x  →  symlink://{FIRMWARE_DIR}/platform/x
+content = re.sub(r'(symlink://)(?!/|' + FIRMWARE_DIR + r'/)(\S+)', r'\1' + FIRMWARE_DIR + r'/\2', content)
 
 # The source already declares [platformio] (it carries default_envs). Emitting a
 # second one produces a file configparser rejects with "section 'platformio'
