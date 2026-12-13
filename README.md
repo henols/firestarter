@@ -8,7 +8,7 @@
 
 Firestarter reads, writes, erases and verifies EPROM, EEPROM, Flash and SRAM chips. It works with
 the 24, 28 and 32-pin parallel DIP parts from arcade boards, home computers, synthesizers and
-industrial equipment of the 1980s and 1990s. Its database has about 750 chips from 59 manufacturers.
+industrial equipment of the 1980s and 1990s. Its database has hundreds of chips from many manufacturers.
 
 If you have an old board with a socketed ROM, you can use Firestarter to read that chip, keep a
 copy, and program a new one.
