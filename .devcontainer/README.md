@@ -33,6 +33,18 @@ uv venv --python 3.11 /tmp/py311
 /tmp/py311/bin/python -m pytest firestarter_app/tests -o addopts="" -q
 ```
 
+## Working on the UI
+
+The desktop UI is installed too: run `firestarter-ui`. It uses the editable CLI
+above. Its tests run headless:
+
+```bash
+cd firestarter_ui && QT_QPA_PLATFORM=offscreen python -m pytest -q
+```
+
+To see the window, the container needs a display. On a Linux host, forward X11 or
+run the UI on the host instead (`pip install -e firestarter_ui`).
+
 ## Working on the firmware
 
 ```bash
@@ -45,14 +57,14 @@ pio run -t monitor -e uno   # serial monitor, 250000 baud
 
 Swap `uno` for `leonardo` or `uno328pb` for the other boards.
 
-Build the py32f071 firmware with CMake. Set `RURP_BOARD` to `py32f071` or `micropetal_uno`:
+Build the MicroPetal Uno firmware (PY32F071, board `micropetal`) with CMake:
 
 ```bash
 cd firestarter_fw
-cmake -S platform/py32f071 -B /tmp/py32f071 -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DRURP_BOARD=py32f071
-cmake --build /tmp/py32f071
-FIRESTARTER_PY32_COMPILE_COMMANDS=/tmp/py32f071/compile_commands.json \
+cmake -S platform/py32f071 -B /tmp/micropetal -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DRURP_BOARD=micropetal
+cmake --build /tmp/micropetal
+FIRESTARTER_PY32_COMPILE_COMMANDS=/tmp/micropetal/compile_commands.json \
   python3 -m pytest tests -q
 ```
 
@@ -68,7 +80,7 @@ firestarter fw              # which firmware is on the board
 
 ## If something is missing
 
-**The `firestarter_fw/` or `firestarter_app/` folder is empty** — the submodules
+**The `firestarter_fw/`, `firestarter_app/` or `firestarter_ui/` folder is empty** — the submodules
 did not check out:
 
 ```bash

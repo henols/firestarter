@@ -4,3 +4,6 @@
 [submodule "firestarter_app"]
 	path = firestarter_app
 	url = git@github.com:henols/firestarter_app.git
+[submodule "firestarter_ui"]
+	path = firestarter_ui
+	url = git@github.com:henols/firestarter_ui.git

@@ -17,6 +17,71 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ## [Unreleased]
 
+### Added
+
+- **Firmware:** an optional DAC regulation of the VPP rail on MicroPetal Uno (CMake option
+  `RURP_MICROPETAL_VPP_DAC`, default OFF, empty-socket bench use only). On a DAC build, an EPROM
+  write and an Intel flash write set the rail to the chip's `vpp_mv` and check it before any
+  pulse. A regulation failure is an error that `--force` does not override. A DAC build refuses
+  erase, chip-ID check and automatic pre-erase unless the host sends a validated voltage for the
+  operation. Manual-potentiometer boards behave as before. Hardware gates stay open in
+  [#194](https://github.com/henols/firestarter/issues/194): no 25 V or 27 V claim.
+- **CLI, Firmware:** the command flag `0x400` (`FLAG_OP_VOLTAGE`) says that `vpp_mv` is the
+  voltage for this erase or chip-ID operation. The CLI sends it only for a chip whose database row
+  names that voltage. No shipped row does.
+- **CLI, Firmware:** `firestarter ram-test <chip>` tests a volatile SRAM (protocols `0x27`,
+  `0x28` and `0x29`) with the March C- algorithm. The firmware writes and reads every cell 40
+  times, on four data backgrounds, and reports the first bad cell: its address, the expected
+  value, the value read and the bad bits. The test overwrites all data, so it refuses a
+  non-volatile part (NVRAM, timekeeper RAM, FRAM) unless you give `--force`. The exit code is 0
+  for a pass, 1 for a bad cell and 2 when the test cannot run to the end.
+- **Firmware:** a build flag, `RAM_TEST`, is on by default. `-D RAM_TEST=0` removes the RAM
+  test from a custom build and saves about 720 B of flash.
+- **Firmware:** on `uno`, `uno328pb` and `leonardo`, a 4 s watchdog resets the board when a step
+  stalls. The board then starts again with every high-voltage route off.
+- **CLI, Firmware:** support for the MicroPetal Uno R1 (PY32F071) board, board id
+  `micropetal`. To install its firmware, set BOOT0 high, connect USB and run
+  `firestarter fw -i -b micropetal`. The CLI writes the image over the board's ROM USB-HID
+  loader, and keeps the saved configuration and the option bytes. The firmware image enables the
+  socket commands (read, write, erase and chip ID). Nobody has checked these commands on a real
+  board yet. Only pre-release builds show this board and include its firmware image.
+- **CLI:** `hidapi` installs with the CLI. The `micropetal` and `py32` extras are now empty, so
+  `pip install 'firestarter[micropetal]'` still works.
+
+### Changed
+
+- **Firmware:** reads and writes are faster on every chip family. The firmware keeps the
+  remapped high address bits from one byte to the next, and calculates the control-register
+  mask once for each command. A full W27C020 read takes 20.1 s on `leonardo` (was 27.4 s) and
+  24.1 s on `uno` (was 30.9 s). The RAM test of an 8 KB FM1608 takes 15.8 s on `uno` (was 19.8 s).
+- **Firmware:** on `uno` and `uno328pb`, each data chunk is about 55 ms faster. The fixed serial
+  delays around each chunk are removed.
+- **Firmware:** the data buffer is 1280 B on `uno` and `uno328pb` and 1792 B on `leonardo`. For
+  the page-write chips (`0x05` and `0x0D`), the chunk size is rounded down to whole pages.
+
+- **CLI:** `fw` has no `--pre` option. A pre-release CLI installs pre-release firmware by
+  default. `--stable` or `--firmware-version` selects a stable firmware. A stable CLI never
+  installs pre-release firmware.
+
+### Removed
+
+- **CLI, Firmware:** the `py32f071` board. It was a placeholder for a PCB that was never built.
+  Its USB DFU install, the `fw --usb-id` and `fw --dfu-probe` options and the `pyusb` dependency
+  are removed too.
+- **CLI, Firmware:** the board id `micropetal_uno`. It is now `micropetal`, and the CLI does not
+  accept the old id. A board that has firmware from an earlier pre-release reports
+  `micropetal_uno`: set BOOT0 high and run `firestarter fw -i -b micropetal`.
+
+### Fixed
+
+- **CLI:** a MicroPetal firmware image that does not fit the application region is refused with
+  an error message, not a Python traceback.
+- **CLI:** `blank` on an SRAM or FRAM stops with exit code 2 and does not use the board. These
+  parts have no blank state.
+- **CLI:** `dev test` verifies on the same port that it wrote to.
+- **CLI:** a VPP or VPE monitor tells the firmware to stop on every exit, including a timeout,
+  Ctrl+C or an error.
+
 ## [3.3.1] - 2026-11-12 (firmware)
 
 ### Changed
