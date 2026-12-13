@@ -101,7 +101,7 @@ if [[ "$VERIFY" == 1 ]]; then
         echo "Run tools/protocol/sync_to_subrepos.sh, then commit in each sub-repo." >&2
         exit 1
     fi
-    echo "OK: both sub-repos carry the command frame and EPROM rows the specs give."
+    echo "OK: both sub-repos carry the command frame, EPROM rows and protocol table the specs give."
     exit 0
 fi
 
