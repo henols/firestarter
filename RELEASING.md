@@ -22,6 +22,9 @@ Each sub-repository has one working branch, `main`. All work goes to `main` thro
 | A push of a tag `X.Y.Z` | A stable release, marked "Latest" only when it is the highest stable version. The app: also a PyPI release. The firmware: `.hex` files without dev tools. |
 | A push or a tag in the meta repository | Nothing. |
 
+`firestarter_ui` publishes in the same way from its own `release.yml`. Its
+[DEVELOPMENT.md](https://github.com/henols/firestarter_ui/blob/main/DEVELOPMENT.md) has the steps.
+
 **The tag is the version.** No file in a sub-repository holds the version, and no bot commits a
 version change.
 
@@ -81,9 +84,9 @@ git push origin 3.2.0b1
 ### 2.1 Before a stable release
 
 - [ ] The release entry in the meta [`CHANGELOG.md`](CHANGELOG.md) is written.
-- [ ] The wiki pages [Install](https://github.com/henols/firestarter/wiki/Install) and
-      [Known Issues](https://github.com/henols/firestarter/wiki/Known-Issues) agree with the
-      release.
+- [ ] The wiki page [Install](https://github.com/henols/firestarter/wiki/Install) agrees with the
+      release, and the [open issues](https://github.com/henols/firestarter/issues) hold no
+      blocker.
 - [ ] A pre-release of the same commit is green and was tested.
 
 ### 2.2 After a release
