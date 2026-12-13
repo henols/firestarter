@@ -31,8 +31,8 @@ To make a release, use the `release` skill. `RELEASING.md` is the runbook for a 
 Each sub-repo has one working branch, `main`. Branch from `main` and open pull requests to `main`.
 `main` is the 3.3 line: the binary command frame and the firmware offload. A merge to `main`
 publishes nothing. The tag is the version: no file holds it. The sub-repos release
-independently. `firestarter_ui` has no publish workflow yet, and the `release` skill does not
-cover it.
+independently. `firestarter_ui` publishes from its own `release.yml` (see its
+`DEVELOPMENT.md`); the `release` skill does not cover it.
 
 ## System Overview
 
