@@ -9,22 +9,26 @@
   // so firestarter_fw/, firestarter_app/ and firestarter_ui/ are top-level in the container.
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces,type=bind,consistency=cached",
 
-  // Run as root: the repository on the host is owned by root, so a non-root user cannot
-  // write to /workspaces. The named volumes below are mounted under /root for this reason.
-  "remoteUser": "root",
-  "containerUser": "root",
+  // Run as the image's non-root vscode user (uid 1000). The host workspace must be
+  // owned by uid 1000 so this user can write to /workspaces.
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
 
-  // Privileged + /dev mount needed for serial port access to Arduino hardware.
-  // Remove both if you only need to build and not flash/test against hardware.
-  "runArgs": ["--privileged"],
+  // Serial access to the board without --privileged: the /dev mount below makes boards
+  // plugged in later appear in the container, and these rules allow only USB serial
+  // devices (major 166 = /dev/ttyACM*, 188 = /dev/ttyUSB*). vscode is in dialout.
+  "runArgs": [
+    "--device-cgroup-rule=c 166:* rmw",
+    "--device-cgroup-rule=c 188:* rmw"
+  ],
   "mounts": [
     "source=/dev,target=/dev,type=bind,consistency=cached",
     // Named volumes — survive container rebuilds (Dockerfile changes, "Rebuild Container")
-    "source=firestarter-platformio,target=/root/.platformio,type=volume",
-    "source=firestarter-config,target=/root/.config,type=volume",
-    "source=firestarter-pip-cache,target=/root/.cache/pip,type=volume",
+    "source=firestarter-platformio,target=/home/vscode/.platformio,type=volume",
+    "source=firestarter-config,target=/home/vscode/.config,type=volume",
+    "source=firestarter-pip-cache,target=/home/vscode/.cache/pip,type=volume",
     // Claude Code auth + session state lives in ~/.claude, not ~/.config
-    "source=firestarter-claude,target=/root/.claude,type=volume"
+    "source=firestarter-claude,target=/home/vscode/.claude,type=volume"
   ],
 
   "features": {
@@ -32,9 +36,7 @@
     "ghcr.io/devcontainers/features/node:1": {
       "version": "22"
     },
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
-    // Docker CLI using the host Docker daemon (mounts the host socket).
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
 
   "customizations": {
@@ -73,12 +75,12 @@
   // Keep all Claude Code state in the firestarter-claude volume. Without this variable,
   // Claude Code writes ~/.claude.json outside the volume, and a rebuild deletes it.
   "containerEnv": {
-    "CLAUDE_CONFIG_DIR": "/root/.claude"
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
   },
 
   // ~/.local/bin is where pip installs user scripts (firestarter CLI entry point)
   "remoteEnv": {
-    "PATH": "${containerEnv:PATH}:/root/.local/bin"
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
   },
 
   // Opens the repo root so the whole meta repo is visible at the top level (firestarter_fw/,
