@@ -18,18 +18,21 @@ Each sub-repository has one working branch, `main`. All work goes to `main` thro
 | Event | What occurs |
 |---|---|
 | A merge or a push to `main` | CI only. Nothing publishes. |
-| A push of a tag `X.Y.ZbN` or `X.Y.ZrcN` | A pre-release. The app: a GitHub pre-release and a PyPI pre-release. The firmware: a GitHub pre-release with dev tools in each `.hex`, and the `py32f071` image. |
+| A push of a tag `X.Y.ZbN` or `X.Y.ZrcN` | A pre-release. The app: a GitHub pre-release and a PyPI pre-release. The firmware: a GitHub pre-release with dev tools in each `.hex`, including the `micropetal` image. |
 | A push of a tag `X.Y.Z` | A stable release, marked "Latest" only when it is the highest stable version. The app: also a PyPI release. The firmware: `.hex` files without dev tools. |
 | A push or a tag in the meta repository | Nothing. |
+
+`firestarter_ui` publishes in the same way from its own `release.yml`. Its
+[DEVELOPMENT.md](https://github.com/henols/firestarter_ui/blob/main/DEVELOPMENT.md) has the steps.
 
 **The tag is the version.** No file in a sub-repository holds the version, and no bot commits a
 version change.
 
 - App: `setuptools-scm` reads the tag when it builds the package.
 - Firmware: `version_from_git.py` reads the tag when PlatformIO builds the image. The workflow also
-  writes the tag into `include/version.h` for the CMake build of `py32f071`.
+  writes the tag into `include/version.h` for the CMake build of the PY32F071 port (`micropetal`).
 
-Between two tags, a build gets a development version, for example `3.2.0b2.dev5`. This is a PEP 440
+Between two tags, a build gets a development version, in the form `X.Y.ZbN.devM`. This is a PEP 440
 pre-release, so a development build behaves as a beta build.
 
 The release workflow (`.github/workflows/release.yml`) refuses a tag in these cases:
@@ -54,12 +57,12 @@ python3 $S/release.py <app|fw> <pre|regular|minor|major>          # dry run: che
 python3 $S/release.py <app|fw> <type> --yes --expect <VERSION>    # publish
 ```
 
-| Type | From a beta `3.2.7b3` | From a stable `3.2.6` |
+| Type | From a beta `X.Y.ZbN` | From a stable `X.Y.Z` |
 |---|---|---|
-| `pre` | `3.2.7b4` | `3.2.7b1` |
-| `regular` (stable) | `3.2.7` | refused: a stable release needs a beta of the same commit |
-| `minor` | `3.3.0b1` | `3.3.0b1` |
-| `major` | `4.0.0b1` | `4.0.0b1` |
+| `pre` | `X.Y.Zb(N+1)` | `X.Y.(Z+1)b1` |
+| `regular` (stable) | `X.Y.Z` | refused: a stable release needs a beta of the same commit |
+| `minor` | `X.(Y+1).0b1` | `X.(Y+1).0b1` |
+| `major` | `(X+1).0.0b1` | `(X+1).0.0b1` |
 
 1. Merge the pull requests for the release to `main`.
 2. Run the dry run. The script computes the version from the tags on origin. It checks that the
@@ -74,16 +77,16 @@ Without the meta checkout, you can push the tag yourself. `release.yml` still ch
 
 ```bash
 git fetch origin
-git tag -a 3.2.0b1 -m 3.2.0b1 origin/main
-git push origin 3.2.0b1
+git tag -a <X.Y.ZbN> -m <X.Y.ZbN> origin/main
+git push origin <X.Y.ZbN>
 ```
 
 ### 2.1 Before a stable release
 
 - [ ] The release entry in the meta [`CHANGELOG.md`](CHANGELOG.md) is written.
-- [ ] The wiki pages [Install](https://github.com/henols/firestarter/wiki/Install) and
-      [Known Issues](https://github.com/henols/firestarter/wiki/Known-Issues) agree with the
-      release.
+- [ ] The wiki page [Install](https://github.com/henols/firestarter/wiki/Install) agrees with the
+      release, and the [open issues](https://github.com/henols/firestarter/issues) hold no
+      blocker.
 - [ ] A pre-release of the same commit is green and was tested.
 
 ### 2.2 After a release
@@ -105,13 +108,14 @@ git push origin 3.2.0b1
 
 ## 3. Version numbers
 
-PEP 440 sets the order: `3.1.0b8` < `3.1.0` < `3.1.1b1` < `3.1.1`.
+PEP 440 sets the order: `X.Y.ZbN` < `X.Y.Z` < `X.Y.(Z+1)b1` < `X.Y.(Z+1)`.
 
-- A pre-release of the next version starts after the last stable release. After `3.1.0`, the next
-  pre-release is `3.1.1b1` or `3.2.0b1`, never `3.1.0b9`. `pip` and `firestarter fw` sort a
-  `3.1.0b9` below `3.1.0`, so they never offer it. The release script never gives such a version.
-- A firmware change that breaks the wire protocol increases `X.Y`. A 3.1 or later CLI refuses
-  firmware whose `X.Y` is higher than its own. This check is the only coupling between the two
+- A pre-release of the next version starts after the last stable release. After a stable `X.Y.Z`,
+  the next pre-release is `X.Y.(Z+1)b1` or `X.(Y+1).0b1`, never `X.Y.Zb(N+1)`. `pip` and
+  `firestarter fw` sort that below `X.Y.Z`, so they never offer it. The release script never gives
+  such a version.
+- A firmware change that breaks the wire protocol increases `X.Y`. The CLI refuses firmware whose
+  `X.Y` is higher than its own. This check is the only coupling between the two
   repositories. It operates at run time, not at release time.
 
 ---
@@ -136,8 +140,8 @@ The protection for older CLIs is the documentation:
 The meta repository publishes nothing. To mark a milestone:
 
 1. Open a pull request that moves the gitlinks to the commits that you want to record. Merge it.
-2. Push a bare tag only, for example `git tag v1.44 && git push origin v1.44`.
+2. Push a bare tag only: `git tag v<milestone> && git push origin v<milestone>`.
 
-**Never publish a GitHub Release from the meta repository.** A tag such as `v1.42` parses as the
-PEP 440 version `1.42`. `Version("3.1.1") >= Version("1.42")` is true. A CLI that reads firmware
+**Never publish a GitHub Release from the meta repository.** A milestone tag `vN.M` parses as the
+PEP 440 version `N.M`, which is lower than the current firmware versions. A CLI that reads firmware
 releases from the meta repository would then report "firmware up to date" for all time.

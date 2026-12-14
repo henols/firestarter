@@ -1,0 +1,110 @@
+# Firestarter protocol table (canonical source - meta-repo authoritative)
+#
+# One row per PROTO_* constant. The firmware dispatches on `protocol` alone
+# (configure_memory). The host takes its protocol sets from the same rows, so
+# the two sides cannot drift apart.
+#
+# Generation happens in the meta repo only. tools/protocol/sync_to_subrepos.sh
+# writes:
+#   firestarter_fw/include/proto_constants.h   (PROTO_* names and PROTO_TABLE)
+#   firestarter_app/firestarter/protocols.py    (rows and derived sets)
+#
+# Edit ONLY this file. Never edit a generated artifact by hand.
+#
+# protocol  the dispatch value (u8)
+# name      the C constant in the firmware
+# family    the handler family configure_memory selects:
+#           flash_5v_page, flash_nor_unlock, eprom, eeprom_28c, sram,
+#           flash_intel
+# vpp       where the programming voltage reaches the chip:
+#           none       no VPP
+#           eprom_row  27C EPROM; the route and the pulse values come from
+#                      eprom_rows.toml
+#           pin1       the regulator drives socket pin 1 (Intel 28F)
+#
+# phantom   optional, default false. A phantom row has a firmware handler and
+#           no database chip: the firmware keeps the dispatch, the host table
+#           leaves the row out.
+#
+# A value with no row has no handler: the firmware answers
+# MSG_ERR_PROTOCOL_NOT_IMPLEMENTED.
+
+[[rows]]
+protocol = 0x05
+name = "PROTO_FLASH_5V_PAGE"
+family = "flash_5v_page"
+vpp = "none"
+
+[[rows]]
+protocol = 0x06
+name = "PROTO_FLASH_NOR_UNLOCK"
+family = "flash_nor_unlock"
+vpp = "none"
+
+[[rows]]
+protocol = 0x07
+name = "PROTO_EPROM_28PIN"
+family = "eprom"
+vpp = "eprom_row"
+
+[[rows]]
+protocol = 0x08
+name = "PROTO_EPROM_32PIN"
+family = "eprom"
+vpp = "eprom_row"
+
+[[rows]]
+protocol = 0x0B
+name = "PROTO_EPROM_24PIN"
+family = "eprom"
+vpp = "eprom_row"
+
+[[rows]]
+protocol = 0x0D
+name = "PROTO_EEPROM_PARALLEL"
+family = "eeprom_28c"
+vpp = "none"
+
+[[rows]]
+protocol = 0x0E
+name = "PROTO_SRAM_32PIN"
+family = "sram"
+vpp = "none"
+
+[[rows]]
+protocol = 0x10
+name = "PROTO_FLASH_INTEL"
+family = "flash_intel"
+vpp = "pin1"
+
+[[rows]]
+protocol = 0x27
+name = "PROTO_SRAM_24PIN"
+family = "sram"
+vpp = "none"
+
+[[rows]]
+protocol = 0x28
+name = "PROTO_SRAM_28PIN"
+family = "sram"
+vpp = "none"
+
+[[rows]]
+protocol = 0x29
+name = "PROTO_SRAM_32PIN_NVRAM"
+family = "sram"
+vpp = "none"
+
+[[rows]]
+protocol = 0x35
+name = "PROTO_PHANTOM_0x35"
+family = "flash_5v_page"
+vpp = "none"
+phantom = true
+
+[[rows]]
+protocol = 0x39
+name = "PROTO_PHANTOM_0x39"
+family = "flash_5v_page"
+vpp = "none"
+phantom = true

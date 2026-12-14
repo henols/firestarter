@@ -43,6 +43,7 @@
                 "HARDWARE_REVISION",
                 "RURP_BOARD_NAME=\"uno\"",
                 "SERIAL_ON_IO",
+                "DATA_BUFFER_SIZE=1280",
                 "F_CPU=16000000L",
                 "ARDUINO_ARCH_AVR",
                 "ARDUINO=10808",

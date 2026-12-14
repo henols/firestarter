@@ -390,6 +390,22 @@ def _message_def(entry, severity_expr, wire_format):
 # 4. EMITTERS
 # ===========================================================================
 
+def _severity_id_range(messages, severity):
+    """Return (min, max) of the ids with `severity`; refuse a split range."""
+    ids = sorted(m["id"] for m in messages if m["severity"] == severity)
+    lo, hi = ids[0], ids[-1]
+    foreign = [
+        m["name"] for m in messages
+        if lo <= m["id"] <= hi and m["severity"] != severity
+    ]
+    if foreign or ids != list(range(lo, hi + 1)):
+        raise SystemExit(
+            f"{severity} ids must form one contiguous range; "
+            f"0x{lo:02X}-0x{hi:02X} is split ({foreign})"
+        )
+    return lo, hi
+
+
 def emit_cpp_header(catalog):
     """Render messages.h source text."""
     version = catalog["catalog"]["version"]
@@ -422,6 +438,12 @@ def emit_cpp_header(catalog):
         parts.append(
             f"#define MSG_SEVERITY_{sev:<6}0x{SEVERITY_CODES[sev]:02X}\n"
         )
+    parts.append("\n")
+    parts.append("// --- Severity id ranges (inclusive) ---\n")
+    for sev, tag in (("WARN", "WARN"), ("ERROR", "ERR")):
+        lo, hi = _severity_id_range(messages, sev)
+        parts.append(f"#define MSG_{tag}_ID_MIN 0x{lo:02X}\n")
+        parts.append(f"#define MSG_{tag}_ID_MAX 0x{hi:02X}\n")
     parts.append("\n")
     parts.append("// --- Message IDs (sorted ascending) ---\n")
     # Width: longest name + 2 chars for alignment.

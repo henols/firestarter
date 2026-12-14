@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Firestarter protocol sync: the command frame and the 27C EPROM rows.
+# Firestarter protocol sync: the command frame, the 27C EPROM rows and the protocol table.
 #
 # Generation happens HERE, in the meta repo, and nowhere else. This script
 # regenerates the command-frame layout, the golden vectors and the EPROM
@@ -9,12 +9,15 @@
 #
 # Authoritative sources: tools/protocol/{command_frame.toml,codegen.py}
 #                        tools/protocol/{eprom_rows.toml,eprom_rows.py}
+#                        tools/protocol/{protocols.toml,protocols.py}
 # Firmware artifacts:    firestarter_fw/include/command_frame.h
 #                        firestarter_fw/test/native/avr/test_command_decode/command_vectors.h
 #                        firestarter_fw/include/eprom_rows.h
+#                        firestarter_fw/include/proto_constants.h
 # Host artifacts:        firestarter_app/firestarter/command_frame.py
 #                        firestarter_app/tests/golden/command_vectors.json
 #                        firestarter_app/firestarter/eprom_rows.py
+#                        firestarter_app/firestarter/protocols.py
 #
 # Idempotent: re-running with no upstream change is a no-op.
 #
@@ -31,6 +34,7 @@ FS_ROOT="$SCRIPT_DIR/../../firestarter_fw"
 FA_ROOT="$SCRIPT_DIR/../../firestarter_app"
 GEN_FRAME=(python3 "$SCRIPT_DIR/codegen.py" --spec "$SCRIPT_DIR/command_frame.toml")
 GEN_ROWS=(python3 "$SCRIPT_DIR/eprom_rows.py" --spec "$SCRIPT_DIR/eprom_rows.toml")
+GEN_PROTOCOLS=(python3 "$SCRIPT_DIR/protocols.py" --spec "$SCRIPT_DIR/protocols.toml")
 
 VERIFY=0
 if [[ "${1:-}" == "--verify" ]]; then
@@ -39,6 +43,7 @@ fi
 
 "${GEN_FRAME[@]}" --check
 "${GEN_ROWS[@]}" --check
+"${GEN_PROTOCOLS[@]}" --check
 
 # Each artifact, as "<generator> <language> <path relative to FS_ROOT or FA_ROOT>".
 ARTIFACTS=(
@@ -48,6 +53,8 @@ ARTIFACTS=(
     "frame json-vectors app:tests/golden/command_vectors.json"
     "rows cpp fw:include/eprom_rows.h"
     "rows python app:firestarter/eprom_rows.py"
+    "protocols cpp fw:include/proto_constants.h"
+    "protocols python app:firestarter/protocols.py"
 )
 
 resolve() {
@@ -64,11 +71,11 @@ drift=0
 for entry in "${ARTIFACTS[@]}"; do
     read -r generator language rel <<<"$entry"
     generated="$out_dir/$(basename "${rel#*:}")"
-    if [[ "$generator" == "rows" ]]; then
-        "${GEN_ROWS[@]}" --language "$language" --target "$generated"
-    else
-        "${GEN_FRAME[@]}" --language "$language" --target "$generated"
-    fi
+    case "$generator" in
+        rows) "${GEN_ROWS[@]}" --language "$language" --target "$generated" ;;
+        protocols) "${GEN_PROTOCOLS[@]}" --language "$language" --target "$generated" ;;
+        *) "${GEN_FRAME[@]}" --language "$language" --target "$generated" ;;
+    esac
     if [[ "$language" == "python" ]]; then
         if command -v ruff >/dev/null 2>&1; then
             # Format from inside the app repo so its ruff config applies.
@@ -94,8 +101,8 @@ if [[ "$VERIFY" == 1 ]]; then
         echo "Run tools/protocol/sync_to_subrepos.sh, then commit in each sub-repo." >&2
         exit 1
     fi
-    echo "OK: both sub-repos carry the command frame and EPROM rows the specs give."
+    echo "OK: both sub-repos carry the command frame, EPROM rows and protocol table the specs give."
     exit 0
 fi
 
-echo "OK: command frame and EPROM rows synced to both sub-repos."
+echo "OK: command frame, EPROM rows and protocol table synced to both sub-repos."
