@@ -39,6 +39,25 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libwayland-cursor0 \
     && rm -rf /var/lib/apt/lists/*
 
+# GitHub CLI, Node.js 22 and Claude Code. They are installed here, not as devcontainer
+# features, because features are applied after all Dockerfile steps: a change to any
+# step would then reinstall them. Here they come from the build cache unless the apt
+# step above changes.
+RUN install -m 0755 -d /etc/apt/keyrings \
+    && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+        -o /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+        > /etc/apt/sources.list.d/github-cli.list \
+    && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+        | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main" \
+        > /etc/apt/sources.list.d/nodesource.list \
+    && apt-get update && apt-get install -y --no-install-recommends gh nodejs \
+    && rm -rf /var/lib/apt/lists/* \
+    && npm install -g @anthropic-ai/claude-code \
+    && npm cache clean --force \
+    && gh --version && node --version && claude --version
+
 # Add vscode user to dialout for serial port access
 RUN usermod -aG dialout vscode
 
@@ -54,9 +73,7 @@ RUN pip install --no-cache-dir uv
 # PATH for every shell -- including the non-interactive, non-login shell that Claude
 # Code's MCP launcher uses, since the plugin's .mcp.json declares the bare command name
 # "bun". Nothing is written to ~/.bun, which is not a named volume and would not survive
-# a rebuild. The node devcontainer feature's package manager is not available yet at
-# Dockerfile build time (it is applied after this image builds), so the official
-# installer script is used instead.
+# a rebuild. The official installer script is used.
 RUN curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash \
     && /usr/local/bin/bun --version
 
