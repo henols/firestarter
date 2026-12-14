@@ -28,7 +28,9 @@
     "source=firestarter-config,target=/home/vscode/.config,type=volume",
     "source=firestarter-pip-cache,target=/home/vscode/.cache/pip,type=volume",
     // Claude Code auth + session state lives in ~/.claude, not ~/.config
-    "source=firestarter-claude,target=/home/vscode/.claude,type=volume"
+    "source=firestarter-claude,target=/home/vscode/.claude,type=volume",
+    // VS Code CLI state: the tunnel's GitHub login and the servers it has downloaded
+    "source=firestarter-vscode-cli,target=/home/vscode/.vscode/cli,type=volume"
   ],
 
   "features": {
