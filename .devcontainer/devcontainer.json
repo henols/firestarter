@@ -17,7 +17,10 @@
   // Serial access to the board without --privileged: the /dev mount below makes boards
   // plugged in later appear in the container, and these rules allow only USB serial
   // devices (major 166 = /dev/ttyACM*, 188 = /dev/ttyUSB*). vscode is in dialout.
+  // A fixed hostname: the VS Code CLI encrypts its stored tunnel login with a key tied
+  // to the machine, and the default hostname (the container ID) changes on every rebuild.
   "runArgs": [
+    "--hostname=firestarter",
     "--device-cgroup-rule=c 166:* rmw",
     "--device-cgroup-rule=c 188:* rmw"
   ],
