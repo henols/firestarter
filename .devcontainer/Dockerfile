@@ -60,7 +60,22 @@ RUN pip install --no-cache-dir uv
 RUN curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash \
     && /usr/local/bin/bun --version
 
+# Install the standalone VS Code CLI at /usr/local/bin/code. devs-webadmin runs
+# `code tunnel` with it to give remote access to this container. Its login and
+# downloaded servers are in ~/.vscode/cli, which is a named volume (devcontainer.json).
+RUN case "$(dpkg --print-architecture)" in \
+        amd64) platform=x64 ;; \
+        arm64) platform=arm64 ;; \
+        *) echo "Unsupported architecture: $(dpkg --print-architecture)" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL --retry 2 "https://update.code.visualstudio.com/latest/cli-linux-$platform/stable" \
+        | tar -xzO code > /usr/local/bin/code \
+    && chmod 0755 /usr/local/bin/code \
+    && /usr/local/bin/code --version
+
 # Pre-create the persistent volume mount points owned by vscode, so Docker initialises
 # new named volumes with that ownership instead of root.
 RUN mkdir -p /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache/pip /home/vscode/.claude \
-    && chown -R vscode:vscode /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache/pip /home/vscode/.claude
+        /home/vscode/.vscode/cli \
+    && chown -R vscode:vscode /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache/pip /home/vscode/.claude \
+        /home/vscode/.vscode
