@@ -33,14 +33,6 @@
     "source=firestarter-vscode-cli,target=/home/vscode/.vscode/cli,type=volume"
   ],
 
-  "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "22"
-    },
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
-  },
-
   "customizations": {
     "vscode": {
       "extensions": [
