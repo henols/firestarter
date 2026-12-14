@@ -43,7 +43,6 @@ RUN uv pip install --system graphifyy
 RUN curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash \
     && /usr/local/bin/bun --version
 
-# Pre-create persistent volume mount points owned by vscode so Docker initialises
-# the named volumes with the correct ownership on first run (not as root).
-RUN mkdir -p /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache/pip /home/vscode/.claude \
-    && chown -R vscode:vscode /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache/pip /home/vscode/.claude
+# Pre-create the persistent volume mount points. The container runs as root (see
+# devcontainer.json), so the volumes are mounted under /root.
+RUN mkdir -p /root/.platformio /root/.config /root/.cache/pip /root/.claude

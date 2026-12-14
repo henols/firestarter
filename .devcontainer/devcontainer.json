@@ -9,17 +9,22 @@
   // so firestarter_fw/ and firestarter_app/ are top-level in the container.
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces,type=bind,consistency=cached",
 
+  // Run as root: the repository on the host is owned by root, so a non-root user cannot
+  // write to /workspaces. The named volumes below are mounted under /root for this reason.
+  "remoteUser": "root",
+  "containerUser": "root",
+
   // Privileged + /dev mount needed for serial port access to Arduino hardware.
   // Remove both if you only need to build and not flash/test against hardware.
   "runArgs": ["--privileged"],
   "mounts": [
     "source=/dev,target=/dev,type=bind,consistency=cached",
     // Named volumes — survive container rebuilds (Dockerfile changes, "Rebuild Container")
-    "source=firestarter-platformio,target=/home/vscode/.platformio,type=volume",
-    "source=firestarter-config,target=/home/vscode/.config,type=volume",
-    "source=firestarter-pip-cache,target=/home/vscode/.cache/pip,type=volume",
+    "source=firestarter-platformio,target=/root/.platformio,type=volume",
+    "source=firestarter-config,target=/root/.config,type=volume",
+    "source=firestarter-pip-cache,target=/root/.cache/pip,type=volume",
     // Claude Code auth + session state lives in ~/.claude, not ~/.config
-    "source=firestarter-claude,target=/home/vscode/.claude,type=volume"
+    "source=firestarter-claude,target=/root/.claude,type=volume"
   ],
 
   "features": {
@@ -52,9 +57,15 @@
     }
   },
 
+  // Keep all Claude Code state in the firestarter-claude volume. Without this variable,
+  // Claude Code writes ~/.claude.json outside the volume, and a rebuild deletes it.
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/root/.claude"
+  },
+
   // ~/.local/bin is where pip installs user scripts (firestarter CLI entry point)
   "remoteEnv": {
-    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+    "PATH": "${containerEnv:PATH}:/root/.local/bin"
   },
 
   // Opens the repo root so all of firestarter_prom is visible at the top level (firestarter_fw/,
