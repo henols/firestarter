@@ -94,5 +94,5 @@ RUN case "$(dpkg --print-architecture)" in \
 # new named volumes with that ownership instead of root.
 RUN mkdir -p /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache/pip /home/vscode/.claude \
         /home/vscode/.vscode/cli \
-    && chown -R vscode:vscode /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache/pip /home/vscode/.claude \
+    && chown -R vscode:vscode /home/vscode/.platformio /home/vscode/.config /home/vscode/.cache /home/vscode/.claude \
         /home/vscode/.vscode
