@@ -51,6 +51,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
+- **Firmware:** the MicroPetal Uno data buffer is 4096 bytes (was 512). The CLI sends data in
+  4096-byte chunks. A 64 KiB read is about 8% faster (1.73 s, was 1.88 s). A write does not
+  change, because the chip programming time sets it.
 - **CLI:** `info` and the refusal of a hardware command show the support status only, for
   example `2532: adapter-required`. They no longer show a reason text.
 - **CLI:** the `info` jumper notes are short and come from the pin map: "Adapter required." when
