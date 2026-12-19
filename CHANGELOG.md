@@ -51,6 +51,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
+- **CLI:** `info` and the refusal of a hardware command show the support status only, for
+  example `2532: adapter-required`. They no longer show a reason text.
+- **CLI:** the `info` jumper notes are short and come from the pin map: "Adapter required." when
+  VPP is on chip pin 21 of a 24-pin chip (Rev 0/1, Rev 2.0/2.1), "Cut JP5." when pin 1 carries A19
+  or higher (Rev 2.x). The Rev 2.2 block is now "Rev 2.2 and later".
+
 - **CLI:** `info -c` now prints only one JSON document, `{"database": ..., "pinmap": ...}`, so
   scripts can parse it. The titles and the pinout drawing are gone. The ambiguity note goes to
   stderr. This breaks a copy of the old output into `database.json` or `pin-maps.json`: copy the
@@ -89,6 +95,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   than the CLI.
 
 ### Fixed
+
+- **CLI:** the `info` drawing of the Rev 2.2 and later JP4 header had the 24-pin and 28-pin poles
+  swapped and the pins mirrored. The pole toward the board edge is for a 28-pin chip, and the pole
+  toward the ZIF socket is for a 24-pin chip.
+- **CLI:** the `info` pin drawing and the `info --adapter` table take every pin name from the pin
+  map. A pin shared by OE and VPP shows `OE/VPP`, the 2532 pin 20 shows `CE`, and the adapter
+  table no longer shows `WE` and `CE2` pins as `NC`.
 
 - **CLI:** a MicroPetal firmware image that does not fit the application region is refused with
   an error message, not a Python traceback.
