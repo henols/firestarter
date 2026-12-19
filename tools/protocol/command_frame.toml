@@ -223,7 +223,7 @@ text = "the config frame names an unknown or unsupported value"
 [[refusals]]
 code = 10
 name = "MISSING_FIELD"
-text = "a memory command lacks memory-size, algorithm, pin-count or vpp_mv"
+text = "a memory command lacks memory-size, algorithm or pin-count, or a high-voltage step has no vpp_mv"
 
 [[refusals]]
 code = 11
@@ -285,7 +285,14 @@ fields = { "memory-size" = 1048576, "address" = 0x1000, "algorithm" = 8, "pin-co
 name = "write_at28c256_sdp"
 cmd = 2
 flags = 0x0102
-fields = { "memory-size" = 32768, "algorithm" = 13, "pin-count" = 28, "vpp_mv" = 5000, "page-size" = 64, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15], "rw-pin" = 14 } }
+fields = { "memory-size" = 32768, "algorithm" = 13, "pin-count" = 28, "page-size" = 64, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15], "rw-pin" = 14 } }
+
+# A chip with no VPP sends no vpp_mv: the frame carries 0 and is accepted.
+[[vectors]]
+name = "read_sram_no_vpp"
+cmd = 1
+flags = 0
+fields = { "memory-size" = 32768, "algorithm" = 40, "pin-count" = 28, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] } }
 
 [[vectors]]
 name = "read_2716_vpp_line"
@@ -462,11 +469,6 @@ cmd = 2
 raw = {}
 refusal = "MISSING_FIELD"
 
-[[refused_vectors]]
-name = "memory_no_vpp"
-cmd = 1
-raw = { mem_size = 2048, protocol = 7, pins = 28 }
-refusal = "MISSING_FIELD"
 
 # A start address past the end is refused before configure_memory() touches
 # the bus. A read always covers the whole device; a write ends at region-end

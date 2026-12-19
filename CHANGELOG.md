@@ -20,6 +20,7 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the `0x0D` (28C EEPROM) protocol does the chip-ID check command.
 - **Firmware:** an optional DAC regulation of the VPP rail on MicroPetal Uno (CMake option
   `RURP_MICROPETAL_VPP_DAC`, default OFF, empty-socket bench use only). On a DAC build, an EPROM
   write and an Intel flash write set the rail to the chip's `vpp_mv` and check it before any
@@ -33,8 +34,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI, Firmware:** `firestarter ram-test <chip>` tests a volatile SRAM (protocols `0x27`,
   `0x28` and `0x29`) with the March C- algorithm. The firmware writes and reads every cell 40
   times, on four data backgrounds, and reports the first bad cell: its address, the expected
-  value, the value read and the bad bits. The test overwrites all data, so it refuses a
-  non-volatile part (NVRAM, timekeeper RAM, FRAM) unless you give `--force`. The exit code is 0
+  value, the value read and the bad bits. It also tests a non-volatile part (NVRAM, timekeeper
+  RAM, FRAM, protocol `0x0E`), and first says that all data on the part will be overwritten.
+  The exit code is 0
   for a pass, 1 for a bad cell and 2 when the test cannot run to the end.
 - **Firmware:** a build flag, `RAM_TEST`, is on by default. `-D RAM_TEST=0` removes the RAM
   test from a custom build and saves about 720 B of flash.
@@ -54,8 +56,31 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the MicroPetal Uno data buffer is 4096 bytes (was 512). The CLI sends data in
   4096-byte chunks. A 64 KiB read is about 8% faster (1.73 s, was 1.88 s). A write does not
   change, because the chip programming time sets it.
-- **CLI:** `info` and the refusal of a hardware command show the support status only, for
-  example `2532: adapter-required`. They no longer show a reason text.
+- **CLI:** the CLI refuses a chip only when the shield cannot do the operation. It calculates
+  each refusal from the facts of the chip: no protocol, a VPP above 25 V, CE, OE or an address
+  line on a pin that the shield cannot drive, or too few address lines. `info` shows the reason
+  on a `Cannot program:` line.
+- **CLI:** a chip with a VCC below 4.5 V (a 3.3 V part) is refused. `--force` continues, with a
+  warning that the shield supplies more than the chip's rating.
+- **CLI:** the chip database holds facts only. The rows have no `support_status`,
+  `unsupported_reason`, `verification_status`, `verification_note`, `source` or `provenance`
+  key. A row has `vpp_mv` only when its protocol uses a programming voltage (`0x07`, `0x08`,
+  `0x0B`, `0x10`) and its pin map has a VPP pin. For the other rows the CLI sends `vpp_mv` 0.
+  The generator no longer sets `algorithm` to 0 to block a chip.
+- **CLI:** the shield-revision check for VPP on chip pin 21 refuses only a Rev 0, Rev 1 or
+  Rev 2.1 shield. It does not refuse a Rev 2.0-class or an unknown revision, because the CLI
+  cannot see which JP4 header the board has.
+- **CLI:** the software data protection unlock of a `0x0D` chip comes from the chip's
+  `protect_on_after` fact (catalog flags bit 15), not from a list of chip names.
+- **CLI:** `lock-status` runs the probe for a chip that the lock table knows by another name.
+- **CLI:** `dev test` erases a page-write flash (`0x05`) chip, and does the blank check after
+  the software erase of a `0x05` or `0x0D` chip.
+- **CLI, Firmware:** `vpp_mv` 0 is a valid value in the command frame. A firmware step that
+  needs a programming voltage (an EPROM or Intel flash write or erase) refuses `vpp_mv` 0 with
+  `MSG_ERR_BAD_COMMAND`, reason `CF_REFUSE_MISSING_FIELD`. The 28C chip-ID check uses 12 V on
+  A9 when the host sends 0.
+- **UI:** the chip card shows VCC and VPP on separate lines, and no support status. The info
+  view shows the `Cannot program` reason.
 - **CLI:** the `info` jumper notes are short and come from the pin map: "Adapter required." when
   VPP is on chip pin 21 of a 24-pin chip (Rev 0/1, Rev 2.0/2.1), "Cut JP5." when pin 1 carries A19
   or higher (Rev 2.x). The Rev 2.2 block is now "Rev 2.2 and later".
@@ -85,6 +110,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   firmware. The Channel column shows which is which.
 
 ### Removed
+
+- **CLI:** the support-status refusals (`read-only`, `adapter-required`,
+  `protocol-not-implemented`) and the `[RO]` mark in `list`.
+- **CLI:** the JP5 confirmation for a chip with A19 on socket pin 1, and the refusal of 12 V on
+  pin 1 for a protocol `0x10` chip. The CLI cannot see if JP5 is cut.
+- **CLI:** the blank check before a write. The firmware checks each byte that it writes.
+  `write -b` is accepted and has no effect.
+- **CLI:** the refusal of `ram-test` on a non-volatile part.
 
 - **CLI, Firmware:** the `py32f071` board. It was a placeholder for a PCB that was never built.
   Its USB DFU install, the `fw --usb-id` and `fw --dfu-probe` options and the `pyusb` dependency
