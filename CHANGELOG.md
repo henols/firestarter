@@ -65,6 +65,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   write uses direct register writes, and the default read strobe is 1 µs (was 3 µs; AVR keeps
   3 µs). A 64 KiB read takes 1.23 s on a MicroPetal (was 1.73 s), 3.98 s on a Leonardo (was
   4.22 s) and 4.77 s on an Uno (was 5.13 s).
+- **Firmware:** on `uno` and `uno328pb`, the firmware sends a ready frame (`MSG_DATA_BOOT_READY`,
+  `0xE9`) at the end of its start-up. Opening the port resets these boards.
+- **CLI:** after it opens the port of an Uno, a USB-serial board or an unknown port, the CLI waits
+  for the firmware ready frame, for a maximum of 2 s. It then drains the input for 0.1 s (was
+  0.5 s). An `id` command on an Uno takes about 2.4 s (was 3.6 s). With firmware that does not
+  send the frame, the CLI waits 2 s as before. A CLI before this change that connects to firmware
+  that sends the frame logs one `Unknown message ID 0xe9` warning for each command.
 - **CLI:** the CLI refuses a chip only when the shield cannot do the operation. It calculates
   each refusal from the facts of the chip: no protocol, a VPP above 25 V, CE, OE or an address
   line on a pin that the shield cannot drive, or too few address lines. `info` shows the reason

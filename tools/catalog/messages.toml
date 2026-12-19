@@ -1033,6 +1033,18 @@ params      = [
 ]
 wire_format = "id_frame"
 
+# Sent once at the end of setup() on serial boards (SERIAL_ON_IO: uno, uno328pb).
+# Opening the port resets these boards, so the host waits for this frame
+# instead of a fixed delay. DATA, so the host logs it at DEBUG and expect_ack
+# ignores it: a reboot during a command cannot look like an ack.
+[[messages]]
+id          = 0xE9
+name        = "MSG_DATA_BOOT_READY"
+severity    = "DATA"
+format      = "Firmware ready"
+params      = []
+wire_format = "id_frame"
+
 # Debug channel main entry (B-01..B-04). sub_id in params[0] indexes DEBUG_CATALOG.
 # params[1] is the sub-payload decoded via DEBUG_CATALOG[sub_id].params.
 # Production-stripped via #ifdef SERIAL_DEBUG in firmware.
