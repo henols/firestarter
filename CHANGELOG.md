@@ -56,6 +56,15 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the MicroPetal Uno data buffer is 4096 bytes (was 512). The CLI sends data in
   4096-byte chunks. A 64 KiB read is about 8% faster (1.73 s, was 1.88 s). A write does not
   change, because the chip programming time sets it.
+- **CLI:** the CLI does not wait 2 s after it opens the port of a MicroPetal Uno or a Leonardo.
+  These boards do not reset when the port opens. The input drain after the open and at the end of
+  a command is 0.1 s on these boards (was 0.5 s). An Uno, a USB-serial board and an unknown port
+  keep the 2 s wait. A read command on a MicroPetal takes about 2.2 s (was 5.2 s).
+- **Firmware:** a faster bus path for each byte. On all boards, an address write skips the MSB
+  and control-register writes when only the low address byte changes. On MicroPetal Uno, a latch
+  write uses direct register writes, and the default read strobe is 1 µs (was 3 µs; AVR keeps
+  3 µs). A 64 KiB read takes 1.23 s on a MicroPetal (was 1.73 s), 3.98 s on a Leonardo (was
+  4.22 s) and 4.77 s on an Uno (was 5.13 s).
 - **CLI:** the CLI refuses a chip only when the shield cannot do the operation. It calculates
   each refusal from the facts of the chip: no protocol, a VPP above 25 V, CE, OE or an address
   line on a pin that the shield cannot drive, or too few address lines. `info` shows the reason
