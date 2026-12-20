@@ -148,6 +148,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **Firmware:** on ATmega328PB boards (`uno328pb`) the CPU runs at 8 MHz, the 16 MHz crystal
+  divided by 2. At 16 MHz a 328PB board restarted at random during reads, so the CLI waited
+  forever. It also sometimes switched VPP onto the chip in the socket, which erased a W27C512. A
+  full W27C512 read now takes about 6.6 s, not 4.8 s. The bootloader and `fw --install` do not
+  change. ([fw #171](https://github.com/henols/firestarter_fw/pull/171))
 - **CLI:** the `info` drawing of the Rev 2.2 and later JP4 header had the 24-pin and 28-pin poles
   swapped and the pins mirrored. The pole toward the board edge is for a 28-pin chip, and the pole
   toward the ZIF socket is for a 24-pin chip.
