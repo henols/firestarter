@@ -50,6 +50,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   board yet. Only pre-release builds show this board and include its firmware image.
 - **CLI:** `hidapi` installs with the CLI. The `micropetal` and `py32` extras are now empty, so
   `pip install 'firestarter[micropetal]'` still works.
+- **Firmware:** native test suites (`test_ds_*`) that check each programming protocol against
+  the datasheet of a real part. 18 tests find firmware behavior that the datasheet does not
+  allow, for example the 28F010 algorithm, the 2716 and 2732A program pulse and the W29C020C
+  lock decode. CI and the release build skip them. `pio test -e native_ds_strict` runs them.
+  The list is in `firestarter_fw/test/native/avr/DATASHEET_TESTS.md`. The ten new datasheets
+  are in `firestarter_app/datasheets/`.
 
 ### Changed
 
