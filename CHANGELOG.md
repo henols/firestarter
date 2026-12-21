@@ -52,11 +52,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   `pip install 'firestarter[micropetal]'` still works.
 - **Firmware:** native test suites (`test_ds_*`) that check each programming protocol against
   the datasheet of a real part. A pin-level model of each part records each break of a
-  datasheet rule, with the PDF page. The suites have 1053 tests for the parts of 138
-  datasheets. 408 tests find firmware behavior that the datasheet does not allow. Each of
-  them has an issue (50 issues), for example the 28F010 algorithm, the 27C pulse algorithms
+  datasheet rule, with the PDF page. The suites have 1052 tests for the parts of 138
+  datasheets. 407 tests find firmware behavior that the datasheet does not allow. Each of
+  them has an issue (49 issues), for example the 28F010 algorithm, the 27C pulse algorithms
   and the 28C software chip erase. CI and the release build skip them.
-  `pio test -e native_ds_strict` runs them. `test_ds_models` has 1712 tests of the models.
+  `pio test -e native_ds_strict` runs them. `test_ds_models` has 1713 tests of the models.
+  The only sources of the tests are the chip datasheets, the shield schematics and the host
+  pin maps and jumper rules. No test uses a value from the firmware or a bench result.
   The list is in `firestarter_fw/test/native/avr/DATASHEET_TESTS.md`. The datasheets are in
   `firestarter_app/datasheets/`.
 - **CLI:** `firestarter.api`, a library interface for the UI and for scripts. `Session` reads,
