@@ -51,14 +51,25 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** `hidapi` installs with the CLI. The `micropetal` and `py32` extras are now empty, so
   `pip install 'firestarter[micropetal]'` still works.
 - **Firmware:** native test suites (`test_ds_*`) that check each programming protocol against
-  the datasheet of a real part. 18 tests find firmware behavior that the datasheet does not
-  allow, for example the 28F010 algorithm, the 2716 and 2732A program pulse and the W29C020C
-  lock decode. CI and the release build skip them. `pio test -e native_ds_strict` runs them.
-  The list is in `firestarter_fw/test/native/avr/DATASHEET_TESTS.md`. The ten new datasheets
-  are in `firestarter_app/datasheets/`.
+  the datasheet of a real part. A pin-level model of each part records each break of a
+  datasheet rule, with the PDF page. The suites have 1053 tests for the parts of 138
+  datasheets. 408 tests find firmware behavior that the datasheet does not allow. Each of
+  them has an issue (50 issues), for example the 28F010 algorithm, the 27C pulse algorithms
+  and the 28C software chip erase. CI and the release build skip them.
+  `pio test -e native_ds_strict` runs them. `test_ds_models` has 1712 tests of the models.
+  The list is in `firestarter_fw/test/native/avr/DATASHEET_TESTS.md`. The datasheets are in
+  `firestarter_app/datasheets/`.
+- **CLI:** `firestarter.api`, a library interface for the UI and for scripts. `Session` reads,
+  writes, verifies, erases, does the chip-ID check, the RAM test, calibration, voltage reads
+  and the firmware update. Each method returns a value or raises a typed exception. It prints
+  nothing and reads no stdin: a question goes to a `confirm` or `choose` callback, and the
+  default answer is no. The CLI chip commands and `fw` use `Session`. Their output is the same.
 
 ### Changed
 
+- **CLI:** a negative `write -a` address exits with code 2, and the refusal is on stdout before
+  the port opens, as for `read`, `verify` and `blank`. Before, it exited with code 1 and the
+  error was on stderr.
 - **Firmware:** the MicroPetal Uno data buffer is 4096 bytes (was 512). The CLI sends data in
   4096-byte chunks. A 64 KiB read is about 8% faster (1.73 s, was 1.88 s). A write does not
   change, because the chip programming time sets it.
