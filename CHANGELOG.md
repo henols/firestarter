@@ -56,6 +56,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** firmware release helpers in `firestarter.api`: `is_newer_firmware`, `newer_release`,
   `default_release_channel` and `install_needs_empty_socket`. They open no port and use no
   network.
+- **CLI:** shell completion works after install, with no rc-file edit. The wheel installs the
+  bash, zsh and fish scripts under `share/`, and bash-completion loads the bash script for pip,
+  `--user`, venv and pipx installs. For other installs, the CLI writes the script for `$SHELL`
+  one time: zsh with oh-my-zsh to `$ZSH_CUSTOM/completions/`, fish to
+  `~/.config/fish/completions/`. Plain zsh needs `fpath+=(~/.zfunc)` or the `eval` line.
 - **Firmware:** a program argument selects the datasheet tests by name, for example
   `pio test -e native_ds -a "-f m27c512"`. `-f` runs the tests whose name includes the text,
   `-n` runs one test, `-x` leaves tests out, and `-l` lists the names.
