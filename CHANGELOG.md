@@ -34,6 +34,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   the bar shows the last warning or error. The levels are Debug, Info, Warning and Error. Debug
   shows the package log and runs the operations with the firmware verbose flag. Each line shows
   the time with milliseconds.
+- **Firmware:** a program argument selects the datasheet tests by name, for example
+  `pio test -e native_ds -a "-f m27c512"`. `-f` runs the tests whose name includes the text,
+  `-n` runs one test, `-x` leaves tests out, and `-l` lists the names.
 
 ### Changed
 
