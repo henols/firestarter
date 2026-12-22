@@ -57,6 +57,11 @@ tools/protocol/sync_to_subrepos.sh --verify   # write nothing; exit 1 if a sub-r
 python3 tools/catalog/codegen.py --catalog tools/catalog/messages.toml --check   # validate only
 ```
 
+`tools/pinmap/sync_to_subrepos.sh` writes the host pin maps of the firmware datasheet tests
+(`test/native/avr/_shared/host_pin_maps.h`) from the app chip database, for the parts in
+`tools/pinmap/ds_rows.toml`. Run `tools/pinmap/sync_to_subrepos.sh --verify` before each gitlink
+PR: drift means an app pin map change that the firmware suites do not have yet.
+
 In `tools/protocol/`, `codegen.py` makes the command frame, and `eprom_rows.py` and
 `protocols.py` make the other two outputs. Each takes `--spec <toml> --check`.
 

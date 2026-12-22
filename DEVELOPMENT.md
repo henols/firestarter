@@ -38,6 +38,7 @@ not have the generators.
 | `tools/protocol/command_frame.toml` | `include/command_frame.h`, `test/native/avr/test_command_decode/command_vectors.h` | `firestarter/command_frame.py`, `tests/golden/command_vectors.json` |
 | `tools/protocol/eprom_rows.toml` | `include/eprom_rows.h` | `firestarter/eprom_rows.py` |
 | `tools/protocol/protocols.toml` | `include/proto_constants.h` | `firestarter/protocols.py` |
+| `tools/pinmap/ds_rows.toml` and the CLI chip database | `test/native/avr/_shared/host_pin_maps.h` | none |
 
 To change one of them:
 
@@ -54,6 +55,26 @@ To change one of them:
 4. Commit the `.toml` change here, and point the gitlinks at the merged sub-repository commits.
 
 A second run with no change in a source writes nothing.
+
+### Host pin maps of the datasheet tests
+
+The firmware datasheet suites (`test/native/avr/test_ds_*`) take their pin maps from the CLI
+chip database. `tools/pinmap/ds_rows.toml` lists the parts that the suites test, one row each.
+`tools/pinmap/sync_to_subrepos.sh` resolves each part as the CLI does, and writes the bus that
+the CLI sends for that row into `test/native/avr/_shared/host_pin_maps.h` in `firestarter_fw`.
+It needs `python3` with the CLI dependencies.
+
+```bash
+tools/pinmap/sync_to_subrepos.sh            # write the header into firestarter_fw
+tools/pinmap/sync_to_subrepos.sh --verify   # write nothing; exit 1 on drift
+```
+
+Run `--verify` before each gitlink pull request. A pin map change in the CLI shows as drift.
+Then run the sync, commit the header in `firestarter_fw`, and run the datasheet suites. A known
+failure can start to pass, or a test can start to fail. `--verify` also fails when a suite builds
+a pin map by hand without the comment `not a host map:` and a reason.
+
+`FS_ROOT` and `FA_ROOT` set other paths for the two sub-repositories, for example worktrees.
 
 The CLI also has its own generators: `tools/build_db.py` for the chip database and
 `tools/gen_sdp_bus_config.py` for a firmware test header. The CLI
