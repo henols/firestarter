@@ -219,7 +219,7 @@ chip = "AT49F040"
 
 [[row]]
 id = "BQ4010Y"
-chip = "BQ4010YMA"
+chip = "BQ4010YMA(RW)"
 
 [[row]]
 id = "BQ4011Y"
@@ -259,11 +259,11 @@ chip = "DS1220(RW)"
 
 [[row]]
 id = "DS1225AB"
-chip = "DS1225"
+chip = "DS1225(RW)"
 
 [[row]]
 id = "DS1225Y"
-chip = "DS1225"
+chip = "DS1225(RW)"
 
 [[row]]
 id = "DS1230AB"
