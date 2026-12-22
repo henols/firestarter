@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Firestarter v1.2 log-message catalog codegen.
+Firestarter log-message catalog codegen.
 
 Reads tools/catalog/messages.toml (or a vendored copy in a sub-repo's
 tools/catalog/ directory) and emits one of two deterministic outputs:
@@ -9,14 +9,6 @@ tools/catalog/ directory) and emits one of two deterministic outputs:
                                          MSG_* ID defines)
   --language python     -> messages.py  (severity codes, MSG_* ID constants,
                                          MessageDef dataclass, CATALOG dict)
-
-An earlier revision emitted a third output
-(`--language cpp-table` -> messages.c) holding a 256-byte PROGMEM table
-backing a `MSG_PARAM_COUNT(id)` macro. The firmware never wired up a
-caller for it (every emit-site already passes its param_count explicitly),
-so the table cost ~256 B of Leonardo flash for no functional benefit.
-Dropped to reclaim that space; the cpp-table emitter and
-messages.c are gone from the codegen surface.
 
 Determinism contract: two consecutive runs against the same catalog
 file produce byte-identical output. Achieved by:
@@ -93,7 +85,7 @@ DEFAULT_RENDER_BY_TYPE = {
 
 VALID_WIRE_FORMATS = ("id_frame", "text")
 NAME_PATTERN = re.compile(r"^MSG_[A-Z][A-Z0-9_]*$")
-# Pattern for debug sub-ID names in the [debug] section (B-03).
+# Pattern for debug sub-ID names in the [debug] section.
 DBG_PATTERN = re.compile(r"^DBG_[A-Z][A-Z0-9_]*$")
 
 # printf-style specifier matcher. Matches one specifier (excluding "%%").
@@ -117,7 +109,7 @@ CPP_BANNER_TEMPLATE = (
     " *\n"
     " * Permission is hereby granted under MIT license.\n"
     " *\n"
-    " * Firestarter -- v1.2 log-message catalog ({side})\n"
+    " * Firestarter -- log-message catalog ({side})\n"
     " *\n"
     " * DO NOT EDIT, and do not regenerate from this repository.\n"
     " * Generated in the henols/firestarter meta repo by its\n"
@@ -136,7 +128,7 @@ PY_BANNER_TEMPLATE = (
     "\n"
     "Permission is hereby granted under MIT license.\n"
     "\n"
-    "Firestarter -- v1.2 log-message catalog (host side)\n"
+    "Firestarter -- log-message catalog (host side)\n"
     "\n"
     "DO NOT EDIT, and do not regenerate from this repository.\n"
     "Generated in the henols/firestarter meta repo by its\n"
@@ -522,7 +514,7 @@ def emit_python(catalog):
             m, f"SEVERITY_{m['severity']}", m.get("wire_format", "id_frame")))
     parts.append("}\n")
 
-    # --- Debug sub-ID constants and DEBUG_CATALOG (B-03) ---
+    # --- Debug sub-ID constants and DEBUG_CATALOG ---
     if debug_messages:
         parts.append("\n\n")
         parts.append("# --- Debug sub-ID constants (sorted ascending) ---\n")

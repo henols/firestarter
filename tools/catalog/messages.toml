@@ -1,14 +1,11 @@
-# Firestarter v1.2 log-message catalog (canonical source — meta-repo authoritative)
+# Firestarter log-message catalog (canonical source — meta-repo authoritative)
 #
 # DO NOT REORDER ENTRIES. Codegen sorts by id ascending; the source file order
 # is preserved for human-edit diff readability.
 #
-# Distribution: copied byte-identically into firestarter/tools/catalog/ and
-# firestarter_app/tools/catalog/ by tools/catalog/sync_to_subrepos.sh.
-# Edit ONLY this meta-repo copy; run the sync script after every edit.
-#
-# Schema reference: .planning/phases/06-logging-infrastructure/06-RESEARCH.md
-# §"Catalog Format + Schema" and §"Param Shape + Render Hints".
+# tools/catalog/sync_to_subrepos.sh generates messages.h (firmware) and
+# messages.py (host) from this file. Edit ONLY this file; run the sync script
+# after every edit.
 #
 # ERROR-severity band convention: 0xA0-0xBF is fully allocated (32 of 32 ids).
 # New ERROR-severity ids are minted starting at 0xC0, extending the band into
@@ -52,10 +49,10 @@ params      = []
 wire_format = "id_frame"
 
 # Special: FW-version handshake stays text-format so the host can read the
-# firmware version BEFORE loading the catalog (LFW-05). params MUST be [].
+# firmware version BEFORE loading the catalog. params MUST be [].
 # The firmware sends a plain text line; the host bootstrap path parses it.
 # ascii_str shape is documented here but wire_format=text means the validator
-# enforces params=[] (Rule 8). See P-01 in 08-CONTEXT.md.
+# enforces params=[] (Rule 8).
 [[messages]]
 id          = 0x03
 name        = "MSG_OK_FW_VERSION"
@@ -64,7 +61,7 @@ format      = "FW: {0}"
 params      = []
 wire_format = "text"
 
-# P-02: Fixed-shape u8 physical + u8 effective. effective=0xFF means no override.
+# Fixed-shape u8 physical + u8 effective. effective=0xFF means no override.
 # Host renders "Rev{physical}" or "Rev{effective}, Override HW: Rev{physical}".
 [[messages]]
 id          = 0x04
@@ -180,8 +177,8 @@ format      = "Number of retries: %d"
 params      = [{ type = "u8" }]
 wire_format = "id_frame"
 
-# No longer sent: MSG_INFO_REGISTERS (0x44) replaced 0x52-0x54. KEPT so the
-# ids are never reused.
+# Not sent (the firmware sends MSG_INFO_REGISTERS, 0x44). Do not reuse the
+# ids 0x52-0x54.
 [[messages]]
 id          = 0x52
 name        = "MSG_INFO_REG_HEADER"
@@ -316,12 +313,9 @@ format      = "SDP unlock: disabling write protection"
 params      = []
 wire_format = "id_frame"
 
-# D-15: the honesty lives in the message TEXT, not in a status code --
-# response_code is deliberately never written on the SDP path (117 D-05 /
-# 118 D-02). Phase 120 F-120-03 found this line lacked the caveat its 0x61
-# lock-done sibling carries and answered it host-side only (120 D-10);
-# Phase 121 D-15 closes it here so both directions carry the same
-# protection-state-is-not-readable guarantee.
+# The message TEXT carries the caveat, not a status code: the SDP path never
+# writes response_code. Like its 0x61 lock-done sibling, this line states
+# that the protection state is not readable.
 [[messages]]
 id          = 0x5F
 name        = "MSG_INFO_SDP_UNLOCK_DONE_US"
@@ -338,12 +332,11 @@ format      = "SDP lock: enabling write protection"
 params      = []
 wire_format = "id_frame"
 
-# D-12: the honesty lives in the message TEXT, not in a status code --
-# response_code is deliberately never written on the SDP path (117 D-05 /
-# 118 D-02), so an untouched path still reports OK. This is the ONE line
-# that must state BOTH that the sequence was emitted AND that the
-# protection state cannot be read back, so a host reading the id alone can
-# never infer a protection state from it.
+# The message TEXT carries the caveat, not a status code: the SDP path never
+# writes response_code, so an untouched path still reports OK. This line
+# must state BOTH that the sequence was emitted AND that the protection
+# state cannot be read back, so a host reading the id alone can never infer
+# a protection state from it.
 [[messages]]
 id          = 0x61
 name        = "MSG_INFO_SDP_LOCK_DONE_US"
@@ -352,12 +345,9 @@ format      = "SDP lock sequence emitted in %lu us; protection state is not read
 params      = [{ type = "u32", render = "dec" }]
 wire_format = "id_frame"
 
-# D-16: this is a MEASUREMENT, with no budget comparison attached -- a
-# per-byte runtime compare in the hot path is what 118 D-10 declined, and
-# D-16 preserves that declination. gh#11 is a completion/data-landed
-# CONFLATION bug (Phase 117's finding), never a sampling-rate or
-# timing-budget bug; this single report line exists so the page-load
-# loop's worst-case interval is visible without adding a runtime check.
+# This is a MEASUREMENT, with no budget comparison attached: the page-load
+# hot path has no per-byte runtime compare. This single report line makes
+# the page-load loop's worst-case interval visible without a runtime check.
 [[messages]]
 id          = 0x62
 name        = "MSG_INFO_PAGE_LOAD_WORST_US"
@@ -378,7 +368,7 @@ format      = "Rev0 does not support reading VPP/VPE"
 params      = []
 wire_format = "id_frame"
 
-# No longer sent: MSG_WARN_VPP_LOW_MV (0x8A) replaced it. KEPT, not reused.
+# Not sent (the firmware sends MSG_WARN_VPP_LOW_MV, 0x8A). Do not reuse this ID.
 [[messages]]
 id          = 0x81
 name        = "MSG_WARN_VPP_LOW"
@@ -392,7 +382,8 @@ params      = [
 ]
 wire_format = "id_frame"
 
-# No longer sent: MSG_WARN_VPP_HIGH_MV (0x8B) replaced it. KEPT, not reused.
+# Not sent (the firmware sends MSG_WARN_VPP_HIGH_MV, 0x8B). Do not reuse
+# this ID.
 [[messages]]
 id          = 0x82
 name        = "MSG_WARN_VPP_HIGH"
@@ -454,8 +445,8 @@ wire_format = "id_frame"
 # supply * 1100 / bandgap_true, so an impossible figure measures how far the
 # real per-chip bandgap is from the assumed 1100 mV -- and the same error is
 # multiplicative on every VPP/VPE reading. Payload is the reported millivolts.
-# No longer sent by the firmware: the host checks the VCC band itself and
-# prints this text. KEPT, not reused.
+# The firmware does not send this ID: the host checks the VCC band itself and
+# prints this text. Do not reuse this ID.
 [[messages]]
 id          = 0x88
 name        = "MSG_WARN_VCC_IMPLAUSIBLE"
@@ -477,8 +468,7 @@ format      = "Voltage readings are uncalibrated on this board. Run 'firestarter
 params      = []
 wire_format = "id_frame"
 
-# The firmware sends millivolts; the host formats them. These replace 0x81
-# and 0x82, which carried pre-rounded volts and tenths.
+# The firmware sends millivolts; the host formats them.
 [[messages]]
 id          = 0x8A
 name        = "MSG_WARN_VPP_LOW_MV"
@@ -518,11 +508,9 @@ format      = "Unsupported command frame"
 params      = []
 wire_format = "id_frame"
 
-# No emitter since the binary command frame: the JSON parser sent it for a
-# document without a "state" key, and the frame header always carries a
-# command. KEPT, not retired -- the host still renders it for JSON-era
-# firmware, and reusing the number would misread that firmware's logs. Not
-# free for reuse.
+# Not sent: the binary command frame header always carries a command. The
+# host renders it for JSON-protocol firmware. Do not reuse this ID: a reused
+# number would misread that firmware's logs.
 [[messages]]
 id          = 0xA1
 name        = "MSG_ERR_NO_CMD"
@@ -648,17 +636,9 @@ params      = [
 wire_format = "id_frame"
 
 [[messages]]
-# Orphaned as of 3.1.0, but not the plain way: its only firmware emit site
-# was inside mem_util_blank_check_region() (memory.cpp:502), retired along
-# with the write-init and erase-end blank-check machinery in 3.1.0 (v1.41
-# phase 205). Unlike the orphaned debug ids elsewhere in this file, 0xB0 is
-# NOT orphaned on the host -- a post-3.1.0 host still RECEIVES this id from
-# pre-3.1.0 firmware, which is exactly the skew phase 205's bench leg (plan
-# 07) puts on silicon. Retiring it from messages.py would make that real
-# "Not blank" refusal render as an unknown id instead of the sentence it
-# is. KEPT, and the host deliberately still renders it for pre-3.1.0
-# firmware. Reusing the number would make a replayed capture or an older
-# firmware's log stream silently misinterpreted. Not free for reuse.
+# Not sent by this firmware. The host still renders it: an older firmware
+# sends it as its "Not blank" refusal. Do not reuse this ID: a replayed
+# capture or an older firmware's log stream would be misinterpreted.
 id          = 0xB0
 name        = "MSG_ERR_NOT_BLANK"
 severity    = "ERROR"
@@ -737,7 +717,7 @@ format      = "Operation timed out"
 params      = []
 wire_format = "id_frame"
 
-# No longer sent: MSG_ERR_VPP_HIGH_MV (0xC4) replaced it. KEPT, not reused.
+# Not sent (the firmware sends MSG_ERR_VPP_HIGH_MV, 0xC4). Do not reuse this ID.
 [[messages]]
 id          = 0xB8
 name        = "MSG_ERR_VPP_HIGH"
@@ -855,8 +835,8 @@ wire_format = "id_frame"
 
 # A binary command frame with the right magic and a frame version this
 # firmware does not read. The parameter is the frame version the firmware
-# reads (CF_VERSION), so the host can tell which side is older. Every later
-# frame version must answer a mismatch with this id and this parameter.
+# reads (CF_VERSION), so the host can tell which side is older. Every frame
+# version must answer a mismatch with this id and this parameter.
 [[messages]]
 id          = 0xC3
 name        = "MSG_ERR_FRAME_VERSION"
@@ -865,7 +845,7 @@ format      = "Firmware reads command frame version %d"
 params      = [{ type = "u8", render = "dec" }]
 wire_format = "id_frame"
 
-# Replaces 0xB8: millivolts, formatted by the host.
+# Millivolts, formatted by the host.
 [[messages]]
 id          = 0xC4
 name        = "MSG_ERR_VPP_HIGH_MV"
@@ -909,11 +889,11 @@ params      = [
 ]
 wire_format = "id_frame"
 
-# Phase 151 / LOCK-02: CMD_LOCK_STATUS (16) response. Byte 0 is the raw byte
+# CMD_LOCK_STATUS (16) response. Byte 0 is the raw byte
 # read from silicon, unmodified. Byte 1 is a firmware decode code: 0x00
 # reads-as-unprotected, 0x01 reads-as-protected, 0xFF indeterminate/not-
 # obtainable (reuses hw_get_version's established 0xFF sentinel convention).
-# The raw byte rides the wire so D-03's probe legs can record the observation
+# The raw byte rides the wire so a probe can record the observation
 # independently of the decode -- a wrong decode must not destroy it. This is
 # an observation, not a state claim; the class token is produced on the host.
 [[messages]]
@@ -941,8 +921,8 @@ wire_format = "id_frame"
 # NEVER reaches the host on this path, so wire resolution here is a 100 mV
 # grid. Anything needing better than that -- calibration, a paired bench
 # reading -- must use MSG_DATA_ADC_RAW instead.
-# No longer sent: MSG_DATA_VPP_MV (0xE3) replaced 0xE4 and MSG_DATA_VPE_MV
-# (0xE8) replaced 0xE5. KEPT, not reused.
+# Not sent (the firmware sends MSG_DATA_VPP_MV, 0xE3, and MSG_DATA_VPE_MV,
+# 0xE8). Do not reuse 0xE4 or 0xE5.
 [[messages]]
 id          = 0xE4
 name        = "MSG_DATA_VPP_VOLTAGE"
@@ -980,7 +960,7 @@ params      = [
 ]
 wire_format = "id_frame"
 
-# Chip-read streaming wrapper. params[0] is the raw chip-byte payload (W-04).
+# Chip-read streaming wrapper. params[0] is the raw chip-byte payload.
 # format is documentation-only; host extracts raw bytes, never renders this string.
 # Raw ADC diagnostic readout (dev-gated CMD_DEV_ADC). 17 wire bytes:
 #   [mode u8][divider_adc u16][bandgap_adc u16][voltage_mv u16][vcc_mv u16]
@@ -1009,8 +989,7 @@ params      = [
 wire_format = "id_frame"
 
 # CMD_READ_VPP / CMD_READ_VPE sample: the rail and the internal VCC in
-# millivolts. They replace 0xE4/0xE5, which carried pre-rounded volts and
-# tenths, so the host could never show better than 100 mV.
+# millivolts.
 [[messages]]
 id          = 0xE3
 name        = "MSG_DATA_VPP_MV"
@@ -1045,7 +1024,7 @@ format      = "Firmware ready"
 params      = []
 wire_format = "id_frame"
 
-# Debug channel main entry (B-01..B-04). sub_id in params[0] indexes DEBUG_CATALOG.
+# Debug channel main entry. sub_id in params[0] indexes DEBUG_CATALOG.
 # params[1] is the sub-payload decoded via DEBUG_CATALOG[sub_id].params.
 # Production-stripped via #ifdef SERIAL_DEBUG in firmware.
 [[messages]]
@@ -1060,14 +1039,12 @@ params      = [
 wire_format = "id_frame"
 
 # ---------------------------------------------------------------------------
-# [debug] section — sub_id namespace for MSG_DEBUG (B-03)
+# [debug] section — sub_id namespace for MSG_DEBUG
 #
 # Each [[debug.messages]] entry declares one DBG_* sub-ID. The sub_id is
 # packed as params[0] of MSG_DEBUG on the wire. params here declare the
 # sub-payload shape that follows sub_id on the wire.
 #
-# Audit: 43 total debug() call-sites / 41 unique strings (phase 8 grep audit).
-# Note: CONTEXT.md B-01 cites 34 — actual count is 41 unique strings.
 # Shared strings: "Check chip ID" used at eprom.cpp:84 + :305 (one entry).
 #                 "Checking VPP voltage %u mV" used at eprom.cpp:230 + flash_intel.cpp:39.
 # ---------------------------------------------------------------------------
@@ -1123,14 +1100,10 @@ format = "Write EPROM"
 params = []
 
 [[debug.messages]]
-# Orphaned as of 3.1.0: its only emit site was the eprom_verify() wrapper
-# (LOG_DEBUG_ID_SUB(DBG_VERIFY_PROM)), retired along with the standalone
-# CMD_VERIFY command surface in 3.1.0 (v1.41 phase 204). Nothing else in
-# either repository emits this sub-id. KEPT, not retired (D-06) -- reusing
-# the number would make a replayed capture or an older firmware's log
-# stream silently misinterpreted, and retaining it costs nothing: this
-# entry has no format-string bytes on the AVR side (LOG_DEBUG_ID_SUB is
-# id-only). Not free for reuse.
+# Not sent. Do not reuse this sub-id: a replayed capture or an older
+# firmware's log stream would be misinterpreted. The entry costs nothing:
+# it has no format-string bytes on the AVR side (LOG_DEBUG_ID_SUB is
+# id-only).
 id     = 0x08
 name   = "DBG_VERIFY_PROM"
 format = "Verify PROM"
@@ -1149,14 +1122,10 @@ format = "Check Chip ID"
 params = []
 
 [[debug.messages]]
-# Orphaned as of 3.1.0: its only emit site was the eprom_blank_check()
-# wrapper (LOG_DEBUG_ID_SUB(DBG_BLANK_CHECK_PROM)), retired along with the
-# standalone CMD_BLANK_CHECK command surface in 3.1.0 (v1.41 phase 204).
-# Nothing else in either repository emits this sub-id. KEPT, not retired
-# (D-06) -- reusing the number would make a replayed capture or an older
-# firmware's log stream silently misinterpreted, and retaining it costs
-# nothing: this entry has no format-string bytes on the AVR side
-# (LOG_DEBUG_ID_SUB is id-only). Not free for reuse.
+# Not sent. Do not reuse this sub-id: a replayed capture or an older
+# firmware's log stream would be misinterpreted. The entry costs nothing:
+# it has no format-string bytes on the AVR side (LOG_DEBUG_ID_SUB is
+# id-only).
 id     = 0x0B
 name   = "DBG_BLANK_CHECK_PROM"
 format = "Blank check PROM"
@@ -1339,7 +1308,7 @@ format = "Check chip ID (28C)"
 params = []
 
 # ---------------------------------------------------------------------------
-# INFO emits in firestarter.cpp init_programmer + parse_json). Each is
+# Debug emits in firestarter.cpp. Each is
 # wrapped at the macro level by the SERIAL_DEBUG-gated LOG_DEBUG_ID_SUB_*
 # family — zero wire bytes in production builds.
 # ---------------------------------------------------------------------------
@@ -1350,9 +1319,8 @@ name   = "DBG_BUF_VAL"
 format = "Buf val: 0x%02x"
 params = [{ type = "u8", render = "hex_byte" }]
 
-# No emitter since the binary command frame: the JSON parser logged its jsmn
-# token count. KEPT, not retired -- reusing the number would misread a
-# JSON-era firmware's debug stream. Not free for reuse.
+# Not sent. Do not reuse this sub-id: a reused number would misread a
+# JSON-protocol firmware's debug stream (its jsmn token count).
 [[debug.messages]]
 id     = 0x2A
 name   = "DBG_TOKEN_COUNT"
@@ -1378,16 +1346,10 @@ format = "Skip erase: %u"
 params = [{ type = "u8" }]
 
 [[debug.messages]]
-# Orphaned as of 3.1.0: its only emit site was the flag dump in
-# firestarter.cpp:89 (a LOG_DEBUG_ID_SUB call on this sub-id), retired along
-# with the FLAG_SKIP_BLANK_CHECK bit's full retirement in 3.1.0 (v1.41 phase
-# 205, FWBLANK-04). Nothing else in either repository emits this sub-id.
-# The third orphaned debug id, alongside DBG_VERIFY_PROM (0x08) and
-# DBG_BLANK_CHECK_PROM (0x0B). KEPT, not retired -- reusing the number
-# would make a replayed capture or an older firmware's log stream silently
-# misinterpreted, and retaining it costs nothing: this entry has no
-# format-string bytes on the AVR side (LOG_DEBUG_ID_SUB is id-only).
-# Not free for reuse.
+# Not sent. Do not reuse this sub-id: a replayed capture or an older
+# firmware's log stream would be misinterpreted. The entry costs nothing:
+# it has no format-string bytes on the AVR side (LOG_DEBUG_ID_SUB is
+# id-only).
 id     = 0x2E
 name   = "DBG_FLAG_SKIP_BLANK"
 format = "Skip blank check: %u"
