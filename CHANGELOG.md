@@ -20,20 +20,6 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
-- **CLI:** `hidapi` installs with the CLI. The `micropetal` and `py32` extras are now empty, so
-  `pip install 'firestarter[micropetal]'` still works.
-- **CLI:** `firestarter.api`, a library interface for the UI and for scripts. `Session` reads,
-  writes, verifies, erases, does the chip-ID check, the RAM test, calibration, voltage reads
-  and the firmware update. Each method returns a value or raises a typed exception. It prints
-  nothing and reads no stdin: a question goes to a `confirm` or `choose` callback, and the
-  default answer is no. The CLI chip commands and `fw` use `Session`. Their output is the same.
-- **CLI:** `firestarter.api.jumper_settings(revision, chip)` gives the shield jumper headers
-  of a chip as data that a UI can draw. The revision in use (the override first, then the
-  detected revision) selects the headers, and the chip sets the jumpers. The data comes from the
-  same table as the `info` jumper notes.
-- **CLI:** `firestarter.api.Session(verbose=True)` sets the firmware verbose flag on every chip
-  operation. `firestarter.api.capture_log(on_line)` sends every log record, debug included, to
-  a callback until it is detached. The CLI's `-v` still sets only the log level.
 - **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
@@ -51,95 +37,16 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
-- **CLI:** a negative `write -a` address exits with code 2, and the refusal is on stdout before
-  the port opens, as for `read`, `verify` and `blank`. Before, it exited with code 1 and the
-  error was on stderr.
-- **CLI:** the CLI does not wait 2 s after it opens the port of a MicroPetal Uno or a Leonardo.
-  These boards do not reset when the port opens. The input drain after the open and at the end of
-  a command is 0.1 s on these boards (was 0.5 s). An Uno, a USB-serial board and an unknown port
-  keep the 2 s wait. A read command on a MicroPetal takes about 2.2 s (was 5.2 s).
-- **CLI:** after it opens the port of an Uno, a USB-serial board or an unknown port, the CLI waits
-  for the firmware ready frame, for a maximum of 2 s. It then drains the input for 0.1 s (was
-  0.5 s). An `id` command on an Uno takes about 2.4 s (was 3.6 s). With firmware that does not
-  send the frame, the CLI waits 2 s as before. A CLI before this change that connects to firmware
-  that sends the frame logs one `Unknown message ID 0xe9` warning for each command.
-- **CLI:** the CLI refuses a chip only when the shield cannot do the operation. It calculates
-  each refusal from the facts of the chip: no protocol, a VPP above 25 V, CE, OE or an address
-  line on a pin that the shield cannot drive, or too few address lines. `info` shows the reason
-  on a `Cannot program:` line.
-- **CLI:** a chip with a VCC below 4.5 V (a 3.3 V part) is refused. `--force` continues, with a
-  warning that the shield supplies more than the chip's rating.
-- **CLI:** the chip database holds facts only. The rows have no `support_status`,
-  `unsupported_reason`, `verification_status`, `verification_note`, `source` or `provenance`
-  key. A row has `vpp_mv` only when its protocol uses a programming voltage (`0x07`, `0x08`,
-  `0x0B`, `0x10`) and its pin map has a VPP pin. For the other rows the CLI sends `vpp_mv` 0.
-  The generator no longer sets `algorithm` to 0 to block a chip.
-- **CLI:** the shield-revision check for VPP on chip pin 21 refuses only a Rev 0, Rev 1 or
-  Rev 2.1 shield. It does not refuse a Rev 2.0-class or an unknown revision, because the CLI
-  cannot see which JP4 header the board has.
-- **CLI:** the software data protection unlock of a `0x0D` chip comes from the chip's
-  `protect_on_after` fact (catalog flags bit 15), not from a list of chip names.
-- **CLI:** `lock-status` runs the probe for a chip that the lock table knows by another name.
-- **CLI:** `dev test` erases a page-write flash (`0x05`) chip, and does the blank check after
-  the software erase of a `0x05` or `0x0D` chip.
 - **UI:** the chip card shows VCC and VPP on separate lines, and no support status. The info
   view shows the `Cannot program` reason.
-- **CLI:** the `info` jumper notes are short and come from the pin map: "Adapter required." when
-  VPP is on chip pin 21 of a 24-pin chip (Rev 0/1, Rev 2.0/2.1), "Cut JP5." when pin 1 carries A19
-  or higher (Rev 2.x). The Rev 2.2 block is now "Rev 2.2 and later".
-- **CLI:** `info -c` now prints only one JSON document, `{"database": ..., "pinmap": ...}`, so
-  scripts can parse it. The titles and the pinout drawing are gone. The ambiguity note goes to
-  stderr. This breaks a copy of the old output into `database.json` or `pin-maps.json`: copy the
-  `database` and `pinmap` parts separately. ([#209](https://github.com/henols/firestarter/issues/209))
-- **CLI:** `fw` has no `--pre` option. A pre-release CLI installs pre-release firmware by
-  default. To install a stable firmware with a pre-release CLI, give `--firmware-version X.Y.Z`.
-  A stable CLI never installs pre-release firmware.
-- **CLI:** on a stable CLI, `fw` has only the options `-i/--install`, `-b/--board` and
-  `-f/--force`. The options `--firmware-version`, `--list` and `--json` are on a pre-release CLI
-  only. A stable CLI refuses them with `No such option`, so a script that uses `fw --list` or
-  `fw --json` with a stable CLI must change.
-- **CLI:** on a pre-release CLI, `fw --list` always shows the stable and the pre-release
-  firmware. The Channel column shows which is which.
 - **UI:** every operation calls `firestarter.api` in a worker thread. The UI no longer runs
   the CLI as a subprocess. It needs `firestarter` 3.3.1b16 or later.
 - **UI:** the UI version follows the CLI line. The first 3.3 UI is `3.3.0b1` (before: `0.1.x`).
   Install it with `pip install --pre firestarter-ui`.
 - **UI:** Force is a check box. Pin layout replaces Chip info. The log has no Save button.
 
-### Removed
-
-- **CLI:** the support-status refusals (`read-only`, `adapter-required`,
-  `protocol-not-implemented`) and the `[RO]` mark in `list`.
-- **CLI:** the JP5 confirmation for a chip with A19 on socket pin 1, and the refusal of 12 V on
-  pin 1 for a protocol `0x10` chip. The CLI cannot see if JP5 is cut.
-- **CLI:** the blank check before a write. The firmware checks each byte that it writes.
-  `write -b` is accepted and has no effect.
-- **CLI:** the refusal of `ram-test` on a non-volatile part.
-- **CLI:** the `fw --stable` option. A stable CLI installs stable firmware. With a pre-release
-  CLI, give `--firmware-version X.Y.Z` to install a stable firmware.
-- **CLI:** the `fw --allow-newer-firmware` option. `fw` always refuses firmware that is newer
-  than the CLI.
-
 ### Fixed
 
-- **CLI:** the `info` drawing of the Rev 2.2 and later JP4 header had the 24-pin and 28-pin poles
-  swapped and the pins mirrored. The pole toward the board edge is for a 28-pin chip, and the pole
-  toward the ZIF socket is for a 24-pin chip.
-- **CLI:** the `info` pin drawing and the `info --adapter` table take every pin name from the pin
-  map. A pin shared by OE and VPP shows `OE/VPP`, the 2532 pin 20 shows `CE`, and the adapter
-  table no longer shows `WE` and `CE2` pins as `NC`.
-- **CLI:** a MicroPetal firmware image that does not fit the application region is refused with
-  an error message, not a Python traceback.
-- **CLI:** `blank` on an SRAM or FRAM stops with exit code 2 and does not use the board. These
-  parts have no blank state.
-- **CLI:** `dev test` verifies on the same port that it wrote to.
-- **CLI:** a VPP or VPE monitor tells the firmware to stop on every exit, including a timeout,
-  Ctrl+C or an error.
-- **CLI:** on a `leonardo`, the 1200-baud reset no longer follows the board to a port that is
-  another device: an Uno, a USB-serial adapter, Firestarter firmware or the sketch of a second
-  Leonardo. Before, where the operating system gives no USB location for the port, the CLI took
-  the first new port, and avrdude could flash the wrong board. A port that is already the
-  Leonardo bootloader is used without a reset.
 - **UI:** a `RAM test PASSED` line in the log shows as a success. The timing and speed at the
   end of a CLI line do not change how the UI shows the line.
 - **UI:** in Compare, Next and Previous difference find a difference at offset 0, and offsets
@@ -238,7 +145,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   full W27C512 read now takes about 6.6 s, not 4.8 s. The bootloader and `fw --install` do not
   change. ([fw #171](https://github.com/henols/firestarter_fw/pull/171))
 
-## [3.3.1] - 2026-11-12 (firmware)
+## [3.3.1] - 2026-11-12 (firmware), 2026-12-22 (CLI)
+
+The CLI 3.3.1 and the firmware 3.3.1 are two different releases with the same number.
 
 ### Changed
 
@@ -254,6 +163,105 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   `firestarter dev consistency-check` refuses `--read-settling` and `--read-strobe` above 1000
   as a usage error, before it creates the output directory.
 - **Firmware:** an undefined flag bit and a command frame with the wrong length are refused.
+- **CLI:** a negative `write -a` address exits with code 2, and the refusal is on stdout before
+  the port opens, as for `read`, `verify` and `blank`. Before, it exited with code 1 and the
+  error was on stderr.
+- **CLI:** the CLI does not wait 2 s after it opens the port of a MicroPetal Uno or a Leonardo.
+  These boards do not reset when the port opens. The input drain after the open and at the end of
+  a command is 0.1 s on these boards (was 0.5 s). An Uno, a USB-serial board and an unknown port
+  keep the 2 s wait. A read command on a MicroPetal takes about 2.2 s (was 5.2 s).
+- **CLI:** after it opens the port of an Uno, a USB-serial board or an unknown port, the CLI waits
+  for the firmware ready frame, for a maximum of 2 s. It then drains the input for 0.1 s (was
+  0.5 s). An `id` command on an Uno takes about 2.4 s (was 3.6 s). With firmware that does not
+  send the frame, the CLI waits 2 s as before. A CLI before this change that connects to firmware
+  that sends the frame logs one `Unknown message ID 0xe9` warning for each command.
+- **CLI:** the CLI refuses a chip only when the shield cannot do the operation. It calculates
+  each refusal from the facts of the chip: no protocol, a VPP above 25 V, CE, OE or an address
+  line on a pin that the shield cannot drive, or too few address lines. `info` shows the reason
+  on a `Cannot program:` line.
+- **CLI:** a chip with a VCC below 4.5 V (a 3.3 V part) is refused. `--force` continues, with a
+  warning that the shield supplies more than the chip's rating.
+- **CLI:** the chip database holds facts only. The rows have no `support_status`,
+  `unsupported_reason`, `verification_status`, `verification_note`, `source` or `provenance`
+  key. A row has `vpp_mv` only when its protocol uses a programming voltage (`0x07`, `0x08`,
+  `0x0B`, `0x10`) and its pin map has a VPP pin. For the other rows the CLI sends `vpp_mv` 0.
+  The generator no longer sets `algorithm` to 0 to block a chip.
+- **CLI:** the shield-revision check for VPP on chip pin 21 refuses only a Rev 0, Rev 1 or
+  Rev 2.1 shield. It does not refuse a Rev 2.0-class or an unknown revision, because the CLI
+  cannot see which JP4 header the board has.
+- **CLI:** the software data protection unlock of a `0x0D` chip comes from the chip's
+  `protect_on_after` fact (catalog flags bit 15), not from a list of chip names.
+- **CLI:** `lock-status` runs the probe for a chip that the lock table knows by another name.
+- **CLI:** `dev test` erases a page-write flash (`0x05`) chip, and does the blank check after
+  the software erase of a `0x05` or `0x0D` chip.
+- **CLI:** the `info` jumper notes are short and come from the pin map: "Adapter required." when
+  VPP is on chip pin 21 of a 24-pin chip (Rev 0/1, Rev 2.0/2.1), "Cut JP5." when pin 1 carries A19
+  or higher (Rev 2.x). The Rev 2.2 block is now "Rev 2.2 and later".
+- **CLI:** `info -c` now prints only one JSON document, `{"database": ..., "pinmap": ...}`, so
+  scripts can parse it. The titles and the pinout drawing are gone. The ambiguity note goes to
+  stderr. This breaks a copy of the old output into `database.json` or `pin-maps.json`: copy the
+  `database` and `pinmap` parts separately. ([#209](https://github.com/henols/firestarter/issues/209))
+- **CLI:** `fw` has no `--pre` option. A pre-release CLI installs pre-release firmware by
+  default. To install a stable firmware with a pre-release CLI, give `--firmware-version X.Y.Z`.
+  A stable CLI never installs pre-release firmware.
+- **CLI:** on a stable CLI, `fw` has only the options `-i/--install`, `-b/--board` and
+  `-f/--force`. The options `--firmware-version`, `--list` and `--json` are on a pre-release CLI
+  only. A stable CLI refuses them with `No such option`, so a script that uses `fw --list` or
+  `fw --json` with a stable CLI must change.
+- **CLI:** on a pre-release CLI, `fw --list` always shows the stable and the pre-release
+  firmware. The Channel column shows which is which.
+
+### Added
+
+- **CLI:** `hidapi` installs with the CLI. The `micropetal` and `py32` extras are now empty, so
+  `pip install 'firestarter[micropetal]'` still works.
+- **CLI:** `firestarter.api`, a library interface for the UI and for scripts. `Session` reads,
+  writes, verifies, erases, does the chip-ID check, the RAM test, calibration, voltage reads
+  and the firmware update. Each method returns a value or raises a typed exception. It prints
+  nothing and reads no stdin: a question goes to a `confirm` or `choose` callback, and the
+  default answer is no. The CLI chip commands and `fw` use `Session`. Their output is the same.
+- **CLI:** `firestarter.api.jumper_settings(revision, chip)` gives the shield jumper headers
+  of a chip as data that a UI can draw. The revision in use (the override first, then the
+  detected revision) selects the headers, and the chip sets the jumpers. The data comes from the
+  same table as the `info` jumper notes.
+- **CLI:** `firestarter.api.Session(verbose=True)` sets the firmware verbose flag on every chip
+  operation. `firestarter.api.capture_log(on_line)` sends every log record, debug included, to
+  a callback until it is detached. The CLI's `-v` still sets only the log level.
+
+### Removed
+
+- **CLI:** the support-status refusals (`read-only`, `adapter-required`,
+  `protocol-not-implemented`) and the `[RO]` mark in `list`.
+- **CLI:** the JP5 confirmation for a chip with A19 on socket pin 1, and the refusal of 12 V on
+  pin 1 for a protocol `0x10` chip. The CLI cannot see if JP5 is cut.
+- **CLI:** the blank check before a write. The firmware checks each byte that it writes.
+  `write -b` is accepted and has no effect.
+- **CLI:** the refusal of `ram-test` on a non-volatile part.
+- **CLI:** the `fw --stable` option. A stable CLI installs stable firmware. With a pre-release
+  CLI, give `--firmware-version X.Y.Z` to install a stable firmware.
+- **CLI:** the `fw --allow-newer-firmware` option. `fw` always refuses firmware that is newer
+  than the CLI.
+
+### Fixed
+
+- **CLI:** the `info` drawing of the Rev 2.2 and later JP4 header had the 24-pin and 28-pin poles
+  swapped and the pins mirrored. The pole toward the board edge is for a 28-pin chip, and the pole
+  toward the ZIF socket is for a 24-pin chip.
+- **CLI:** the `info` pin drawing and the `info --adapter` table take every pin name from the pin
+  map. A pin shared by OE and VPP shows `OE/VPP`, the 2532 pin 20 shows `CE`, and the adapter
+  table no longer shows `WE` and `CE2` pins as `NC`.
+- **CLI:** a MicroPetal firmware image that does not fit the application region is refused with
+  an error message, not a Python traceback.
+- **CLI:** `blank` on an SRAM or FRAM stops with exit code 2 and does not use the board. These
+  parts have no blank state.
+- **CLI:** `dev test` verifies on the same port that it wrote to.
+- **CLI:** a VPP or VPE monitor tells the firmware to stop on every exit, including a timeout,
+  Ctrl+C or an error.
+- **CLI:** on a `leonardo`, the 1200-baud reset no longer follows the board to a port that is
+  another device: an Uno, a USB-serial adapter, Firestarter firmware or the sketch of a second
+  Leonardo. Before, where the operating system gives no USB location for the port, the CLI took
+  the first new port, and avrdude could flash the wrong board. A port that is already the
+  Leonardo bootloader is used without a reset.
 
 ## [3.3.0] - 2026-11-12 (CLI)
 
