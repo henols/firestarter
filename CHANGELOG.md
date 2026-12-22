@@ -25,6 +25,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
   the hardware revision and the shield jumpers for the selected chip. Boards without Firestarter
   firmware are listed and marked. "Other port…" adds a port that the USB scan did not find.
+  The list names each board, never its serial port: a typed port is "Serial port" until its
+  board identifies itself. The panel shows the port.
 - **UI:** a result dialog after every operation: the result, the facts and the details. A verify
   mismatch shows the bad bytes and "Go to first difference". A chip-ID mismatch lists the chips
   with the read ID.
