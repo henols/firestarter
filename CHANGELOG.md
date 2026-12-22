@@ -73,6 +73,27 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   and the firmware update. Each method returns a value or raises a typed exception. It prints
   nothing and reads no stdin: a question goes to a `confirm` or `choose` callback, and the
   default answer is no. The CLI chip commands and `fw` use `Session`. Their output is the same.
+- **CLI:** `firestarter.api.jumper_settings(revision, chip)` gives the shield jumper headers
+  of a chip as data that a UI can draw. The revision in use (the override first, then the
+  detected revision) selects the headers, and the chip sets the jumpers. The data comes from the
+  same table as the `info` jumper notes.
+- **CLI:** `firestarter.api.Session(verbose=True)` sets the firmware verbose flag on every chip
+  operation. `firestarter.api.capture_log(on_line)` sends every log record, debug included, to
+  a callback until it is detached. The CLI's `-v` still sets only the log level.
+- **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
+  the facts and a drawing of the selected chip.
+- **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
+  the hardware revision and the shield jumpers for the selected chip. Boards without Firestarter
+  firmware are listed and marked. "Other port…" adds a port that the USB scan did not find.
+- **UI:** a result dialog after every operation: the result, the facts and the details. A verify
+  mismatch shows the bad bytes and "Go to first difference". A chip-ID mismatch lists the chips
+  with the read ID.
+- **UI:** a Pin layout window, and a Compare view that shows both files side by side with
+  linked scrolling.
+- **UI:** the log panel collapses to its bar (Ctrl+L) and keeps its size and level. Collapsed,
+  the bar shows the last warning or error. The levels are Debug, Info, Warning and Error. Debug
+  shows the package log and runs the operations with the firmware verbose flag. Each line shows
+  the time with milliseconds.
 
 ### Changed
 
@@ -150,6 +171,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   `fw --json` with a stable CLI must change.
 - **CLI:** on a pre-release CLI, `fw --list` always shows the stable and the pre-release
   firmware. The Channel column shows which is which.
+- **UI:** every operation calls `firestarter.api` in a worker thread. The UI no longer runs
+  the CLI as a subprocess. It needs `firestarter` 3.3.1b16 or later.
+- **UI:** the UI version follows the CLI line. The first 3.3 UI is `3.3.0b1` (before: `0.1.x`).
+  Install it with `pip install --pre firestarter-ui`.
+- **UI:** Force is a check box. Pin layout replaces Chip info. The log has no Save button.
 
 ### Removed
 
@@ -200,6 +226,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   Leonardo bootloader is used without a reset.
 - **UI:** a `RAM test PASSED` line in the log shows as a success. The timing and speed at the
   end of a CLI line do not change how the UI shows the line.
+- **UI:** in Compare, Next and Previous difference find a difference at offset 0, and offsets
+  past the end of the shorter file.
 
 ## [3.3.1] - 2026-11-12 (firmware)
 
