@@ -34,6 +34,28 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   the bar shows the last warning or error. The levels are Debug, Info, Warning and Error. Debug
   shows the package log and runs the operations with the firmware verbose flag. Each line shows
   the time with milliseconds.
+- **UI:** a Board settings dialog (programmer panel and Tools menu). It shows and changes what
+  the board stores: the shield revision override, the VPE divider R1 and R2, and the voltage
+  reference (Calibrate with a measured 5V pin, or Reset to nominal). OK writes the changes and
+  closes the dialog. Only a result that is not OK opens a dialog.
+- **UI:** a Firmware dialog (programmer panel and Tools menu) installs and updates the
+  programmer firmware. It works on a board with Firestarter firmware, on a board without
+  firmware (Uno, 328PB board, Leonardo), and on a MicroPetal in its ROM loader. It lists the
+  releases for the board, selects the newest, and names the action: Install, Update to,
+  Reinstall or Downgrade to. On the Uno and the 328PB board it asks you to remove the chip from
+  the ZIF socket first. The dialog cannot be closed while the firmware installs.
+- **UI:** after each probe the UI reads the firmware releases. The programmer panel shows
+  "update X available" for a newer release.
+- **UI:** a MicroPetal in its ROM loader is in the programmer list as "MicroPetal (loader)".
+  Only Firmware is available for it.
+- **UI:** Help → About Firestarter shows the versions of the UI, the CLI package, Python and Qt,
+  and the firmware channel. Copy puts them on the clipboard for a bug report.
+- **CLI:** `firestarter.api.Session.hardware_config()` reads what the board stores: the
+  revision override, R1, R2 and the voltage reference. `REVISION_OVERRIDES`, `R1_RANGE` and
+  `R2_RANGE` give the values that `set_hardware_config` accepts.
+- **CLI:** firmware release helpers in `firestarter.api`: `is_newer_firmware`, `newer_release`,
+  `default_release_channel` and `install_needs_empty_socket`. They open no port and use no
+  network.
 - **Firmware:** a program argument selects the datasheet tests by name, for example
   `pio test -e native_ds -a "-f m27c512"`. `-f` runs the tests whose name includes the text,
   `-n` runs one test, `-x` leaves tests out, and `-l` lists the names.
@@ -43,10 +65,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **UI:** the chip card shows VCC and VPP on separate lines, and no support status. The info
   view shows the `Cannot program` reason.
 - **UI:** every operation calls `firestarter.api` in a worker thread. The UI no longer runs
-  the CLI as a subprocess. It needs `firestarter` 3.3.1b16 or later.
+  the CLI as a subprocess. It needs `firestarter` 3.3.2b2 or later.
 - **UI:** the UI version follows the CLI line. The first 3.3 UI is `3.3.0b1` (before: `0.1.x`).
   Install it with `pip install --pre firestarter-ui`.
 - **UI:** Force is a check box. Pin layout replaces Chip info. The log has no Save button.
+- **UI:** a beta UI with a beta CLI package offers beta and stable firmware. A stable UI, or a
+  beta UI with a stable CLI package, offers stable firmware only. The version number tells
+  whether a release is a beta.
 - **Firmware:** the datasheet suites (`test_ds_*`) give every voltage its datasheet value. A pin is at
   one of four levels: `LOGIC_LOW`, `LOGIC_HIGH`, `VPP` or `VPE`. A test checks which level goes
   to which pin, not the value of a level. The routes of each shield come from its schematic, not
