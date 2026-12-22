@@ -114,7 +114,7 @@ No new mismatch was found beyond what `tools/datasheet_overrides.json` already r
 Checked `firestarter/data/chip_database.json` from firestarter_app (749 rows)
 against the gates in `tools/build_db.py`.
 
-- Status counts: 618 supported, 125 protocol-not-implemented, 6 adapter-required.
+- Status counts: 618 supported, 125 protocol-not-implemented, 6 refused (CE, OE or an address line on a pin the shield cannot drive).
 - Every supported row has a pin map with enough address lines for its size
   (0 short rows), and a pin count of 24, 28 or 32.
 - Supported rows have VPP of 12.0, 12.5, 13.0, 18, 21 or 25 V. The ceiling

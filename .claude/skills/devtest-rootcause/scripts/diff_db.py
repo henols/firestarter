@@ -139,7 +139,7 @@ _RATIONALES = {
         "Phase 66 DB inclusion + VPP correction changes.\n"
         "  DB-01: New chips with support_status=protocol-not-implemented included\n"
         "    (previously silently skipped). New top-level key: support_status + unsupported_reason.\n"
-        "  DB-02: 9 damage-hazard 24-pin EEPROMs included as support_status=adapter-required\n"
+        "  DB-02: 9 damage-hazard 24-pin EEPROMs included with a refused support_status\n"
         "    (previously silently skipped; DIP24 form only).\n"
         "  DB-03: NMOS high-VPP entries corrected: M2716/M2732=25V (vpp-exceeds-max),\n"
         "    M2732A=21V (supported at corrected voltage). vpp/vpp_mv fields updated.\n"

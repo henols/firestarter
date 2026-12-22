@@ -99,6 +99,15 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   28F001BX (RP# on pin 30), 32-pin SRAM, 8 KB NVRAM, and line 13 held high on every 24-pin map.
   The AT28C16 SDP trace tests expect line 13 high. `tools/gen_sdp_bus_config.py` in the CLI
   repository names each `bus_config_t` field, so a mask no longer goes into the wrong field.
+- **CLI:** a chip with CE, OE or an address line on a pin that the shield cannot drive is
+  refused with "The chip is not supported." The `info` jumper note for VPP on socket pin 25 on
+  Rev 0/1 and Rev 2.0/2.1 is "Not supported on this revision." Firestarter does not support
+  socket adapters, and no text tells the operator to use one.
+
+### Removed
+
+- **CLI:** the `info -a/--adapter` option and `EpromDatabase.get_adapter_table()`. The `info`
+  pin drawing shows the same pin names.
 
 ### Fixed
 

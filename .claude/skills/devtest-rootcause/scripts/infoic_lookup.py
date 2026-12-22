@@ -237,7 +237,7 @@ def main() -> int:
               "territory — upstream genuinely lacks it.", file=sys.stderr)
         return 1
     print(f"\n{hits} record(s). DIP is the package this project programs; "
-          "ignore PLCC/SOIC/TSOP rows unless an adapter is in play.")
+          "ignore PLCC/SOIC/TSOP rows.")
     return 0
 
 
