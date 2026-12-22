@@ -55,6 +55,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   firmware behavior that the datasheet does not allow (46 issues). Two new issues: protocols
   0x0B and 0x07 (rows above 17.38 V) give the program pulse with the rail at VPE (#310), and
   protocol 0x10 programs and erases at VPE (#311). The datasheets need VPP there.
+- **Firmware:** the datasheet test name filter matches only the test name, and `*` matches any
+  run of characters. The guard tests check that the command reached the part, the response
+  code, and that the regulator and every route are off at the end. The strict tests check
+  every datasheet rule.
 
 ### Fixed
 
