@@ -44,6 +44,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **UI:** the UI version follows the CLI line. The first 3.3 UI is `3.3.0b1` (before: `0.1.x`).
   Install it with `pip install --pre firestarter-ui`.
 - **UI:** Force is a check box. Pin layout replaces Chip info. The log has no Save button.
+- **Firmware:** the datasheet suites (`test_ds_*`) give every voltage its datasheet value. A pin is at
+  one of four levels: `LOGIC_LOW`, `LOGIC_HIGH`, `VPP` or `VPE`. A test checks which level goes
+  to which pin, not the value of a level. The routes of each shield come from its schematic, not
+  from the jumper settings. The suites run only on request (`pio test -e native_ds`) and in the
+  release of a beta tag. `pio test -e native` and the CI build do not run them. 404 tests find
+  firmware behavior that the datasheet does not allow (46 issues). Two new issues: protocols
+  0x0B and 0x07 (rows above 17.38 V) give the program pulse with the rail at VPE (#310), and
+  protocol 0x10 programs and erases at VPE (#311). The datasheets need VPP there.
 
 ### Fixed
 
