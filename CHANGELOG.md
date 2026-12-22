@@ -46,8 +46,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   `micropetal`. To install its firmware, set BOOT0 high, connect USB and run
   `firestarter fw -i -b micropetal`. The CLI writes the image over the board's ROM USB-HID
   loader, and keeps the saved configuration and the option bytes. The firmware image enables the
-  socket commands (read, write, erase and chip ID). Nobody has checked these commands on a real
-  board yet. Only pre-release builds show this board and include its firmware image.
+  socket commands (read, write, erase and chip ID). A stable CLI offers the board, and every
+  firmware release, stable or pre-release, includes `firestarter_micropetal.hex`. The board uses
+  the USB identity `1209:FE57`, which is requested from pid.codes and not allocated yet.
 - **CLI:** `hidapi` installs with the CLI. The `micropetal` and `py32` extras are now empty, so
   `pip install 'firestarter[micropetal]'` still works.
 - **Firmware:** native test suites (`test_ds_*`) that check each programming protocol against
