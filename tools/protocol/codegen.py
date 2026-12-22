@@ -288,7 +288,7 @@ def emit_cpp(spec: dict) -> str:
     for f in spec["config"][1:]:
         if f.get("retired"):
             # Left out of the mask, so the decoder refuses the bit as CONFIG_FIELD.
-            lines.append(f"/* 0x{f['present_bit']:02X} was {_c_name(f['name'])}: retired, refused */")
+            lines.append(f"/* 0x{f['present_bit']:02X} ({_c_name(f['name'])}) is reserved and refused */")
             continue
         lines.append(f"#define CF_CONFIG_PRESENT_{_c_name(f['name'])} 0x{f['present_bit']:02X}")
         mask |= f["present_bit"]

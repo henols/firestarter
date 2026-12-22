@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Firestarter v1.2 catalog sync.
+# Firestarter catalog sync.
 #
 # Generation happens HERE, in the meta repo, and nowhere else. This script
 # regenerates messages.h (firmware) and messages.py (host) from the canonical

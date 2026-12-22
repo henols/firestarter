@@ -103,6 +103,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   refused with "The chip is not supported." The `info` jumper note for VPP on socket pin 25 on
   Rev 0/1 and Rev 2.0/2.1 is "Not supported on this revision." Firestarter does not support
   socket adapters, and no text tells the operator to use one.
+- **CLI:** firmware below version 3 is refused with "Firmware X is too old for this CLI. Install
+  firmware 3.0.0 or later: 'firestarter fw --install'." The JP4 refusal for VPP on socket pin 21
+  names "RURP shield Rev 2.2 and later". The `write` and `erase` help and the moved pin-map
+  warnings state the current behaviour only.
+- **CLI, Firmware, UI:** comments, docstrings and test messages state what the code does, with no
+  planning tags, change history or issue numbers.
 
 ### Removed
 

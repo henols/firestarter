@@ -92,3 +92,7 @@ here. `chip_database.json` is generated: never edit it by hand.
 ## Writing Style (ASD-STE100)
 
 Use the `asd-ste100` skill when it is relevant.
+
+Comments, docstrings and messages carry no decision logs: no planning or phase tags, no change
+history, no rejected alternatives, no issue numbers. Each sub-repo `CLAUDE.md` has the full rule
+under "Comments and messages".
