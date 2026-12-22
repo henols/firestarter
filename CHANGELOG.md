@@ -84,9 +84,20 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   run of characters. The guard tests check that the command reached the part, the response
   code, and that the regulator and every route are off at the end. The strict tests check
   every datasheet rule.
+- **CLI:** every chip database row whose protocol uses a programming voltage (`0x07`, `0x08`,
+  `0x0B`, `0x10`) has `vpp_mv`. It is 0 when the pin map has no VPP pin: SST28SF040 and
+  SST28LF040. The CLI sends `vpp_mv` 0 for them, as before. `tools/build_db.py` writes a warning
+  for each row of these protocols that has no usable VPP.
 
 ### Fixed
 
+- **CLI:** seven pin map defects, found from catalog facts only. A 32-pin SRAM or NVRAM has WE
+  on pin 29 and A14/A15 on pins 3 and 31 (#314), and pin 30 held high on the smaller parts
+  (#287). A `0x05`/`0x06` part with pin 1 bonded and 18 or fewer address lines holds pin 1
+  (/RESET) high (#279). The 28F001BX holds RP# (pin 30) high (#267). AT29C256 and AT29LV256
+  have WE on pin 1 and A14 on pin 27 (#277). An 8 KB NVRAM does not hold pin 26 high (#286).
+  Every 24-pin map holds the VCC line high, so socket pin 28 has +5 V on a Rev 2.x shield
+  (#302).
 - **UI:** a `RAM test PASSED` line in the log shows as a success. The timing and speed at the
   end of a CLI line do not change how the UI shows the line.
 - **UI:** in Compare, Next and Previous difference find a difference at offset 0, and offsets
