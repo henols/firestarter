@@ -93,6 +93,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   `0x0B`, `0x10`) has `vpp_mv`. It is 0 when the pin map has no VPP pin: SST28SF040 and
   SST28LF040. The CLI sends `vpp_mv` 0 for them, as before. `tools/build_db.py` writes a warning
   for each row of these protocols that has no usable VPP.
+- **Firmware:** the datasheet suites use the corrected host pin maps: 29F002 (/RESET on pin 1),
+  28F001BX (RP# on pin 30), 32-pin SRAM, 8 KB NVRAM, and line 13 held high on every 24-pin map.
+  The AT28C16 SDP trace tests expect line 13 high. `tools/gen_sdp_bus_config.py` in the CLI
+  repository names each `bus_config_t` field, so a mask no longer goes into the wrong field.
 
 ### Fixed
 
