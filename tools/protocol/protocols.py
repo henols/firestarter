@@ -4,8 +4,8 @@ Firestarter protocol table codegen.
 
 Reads tools/protocol/protocols.toml and emits one of two outputs:
 
-  --language cpp     -> proto_constants.h  (firmware: PROTO_* names, PROTO_TABLE)
-  --language python  -> protocols.py       (host: rows and derived sets)
+  --language cpp     -> proto_constants.h  (firmware: PROTO_* names, PROTO_TABLE, RURP_VPP_* limits)
+  --language python  -> protocols.py       (host: rows, derived sets, VPP limits)
 
 Determinism: two runs against the same TOML produce byte-identical output
 (no timestamps, sorted iteration, LF line endings).
@@ -29,15 +29,31 @@ FAMILIES = (
     "flash_intel",
 )
 VPP_KINDS = ("none", "eprom_row", "pin1")
+# [vpp] key -> (C define, Python constant)
+VPP_LIMITS = {
+    "drop_path_max_mv": ("RURP_VPP_DROP_PATH_MAX_DELIVERABLE_MV", "VPP_DROP_PATH_MAX_MV"),
+    "high_headroom_pct": ("RURP_VPP_HIGH_HEADROOM_PCT", "VPP_HIGH_HEADROOM_PCT"),
+    "high_headroom_floor_mv": ("RURP_VPP_HIGH_HEADROOM_FLOOR_MV", "VPP_HIGH_HEADROOM_FLOOR_MV"),
+    "low_tolerance_pct": ("RURP_VPP_LOW_TOLERANCE_PCT", "VPP_LOW_TOLERANCE_PCT"),
+}
 
 
 class SpecError(Exception):
     pass
 
 
-def load(path: Path) -> list:
+def load(path: Path) -> tuple[list, dict]:
     with path.open("rb") as fh:
-        rows = tomllib.load(fh)["rows"]
+        spec = tomllib.load(fh)
+    rows = spec["rows"]
+    vpp = spec.get("vpp", {})
+    if set(vpp) != set(VPP_LIMITS):
+        raise SpecError(f"[vpp] must have exactly the keys {sorted(VPP_LIMITS)}")
+    for key, value in vpp.items():
+        if not isinstance(value, int) or not 0 < value <= 0xFFFF:
+            raise SpecError(f"[vpp] {key} {value!r} is out of range")
+        if key.endswith("_pct") and value >= 100:
+            raise SpecError(f"[vpp] {key} {value} must be below 100")
     seen_ids = set()
     seen_names = set()
     for r in rows:
@@ -58,10 +74,10 @@ def load(path: Path) -> list:
             raise SpecError(f"row 0x{p:02X}: unknown vpp {r['vpp']!r}")
         if not isinstance(r.get("phantom", False), bool):
             raise SpecError(f"row 0x{p:02X}: phantom must be true or false")
-    return sorted(rows, key=lambda r: r["protocol"])
+    return sorted(rows, key=lambda r: r["protocol"]), vpp
 
 
-def emit_cpp(rows: list) -> str:
+def emit_cpp(rows: list, vpp: dict) -> str:
     lines = [
         "/*",
         f" * {BANNER}",
@@ -69,6 +85,8 @@ def emit_cpp(rows: list) -> str:
         " * One PROTO_* constant for each protocol the firmware dispatches on.",
         " * PROTO_TABLE(X) lists every row as X(name, protocol, family) for the",
         " * preprocessor only: it adds no code and no data.",
+        " * The RURP_VPP_* values are the programming voltage limits: the route",
+        " * ceiling of the drop resistor and the acceptance window of a reading.",
         " */",
         "",
         "#ifndef __PROTO_CONSTANTS_H__",
@@ -82,6 +100,9 @@ def emit_cpp(rows: list) -> str:
     for i, r in enumerate(rows):
         cont = " \\" if i < len(rows) - 1 else ""
         lines.append(f"    X({r['name']}, 0x{r['protocol']:02X}, {r['family']}){cont}")
+    lines.append("")
+    for key, (c_name, _) in VPP_LIMITS.items():
+        lines.append(f"#define {c_name} {vpp[key]}")
     lines += ["", "#endif  // __PROTO_CONSTANTS_H__", ""]
     return "\n".join(lines)
 
@@ -91,7 +112,7 @@ def _ids(rows: list, pred) -> str:
     return "frozenset({" + ", ".join(ids) + "})"
 
 
-def emit_python(rows: list) -> str:
+def emit_python(rows: list, vpp: dict) -> str:
     # A phantom row has a firmware handler but no database chip, so the host
     # never sees it.
     rows = [r for r in rows if not r.get("phantom", False)]
@@ -115,6 +136,10 @@ def emit_python(rows: list) -> str:
         f"PIN1_VPP_PROTOCOL_IDS = {_ids(rows, lambda r: r['vpp'] == 'pin1')}",
         f"PROGRAMMING_VPP_PROTOCOL_IDS = {_ids(rows, lambda r: r['vpp'] != 'none')}",
         "",
+        "# The programming voltage limits: the route ceiling of the drop resistor and",
+        "# the acceptance window of a reading.",
+        *(f"{py_name} = {vpp[key]}" for key, (_, py_name) in VPP_LIMITS.items()),
+        "",
     ]
     return "\n".join(lines)
 
@@ -130,13 +155,13 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="validate the spec and exit")
     args = parser.parse_args()
     try:
-        rows = load(args.spec)
+        rows, vpp = load(args.spec)
         if args.check:
             print("OK: protocols.toml is valid.")
             return 0
         if not args.language or not args.target:
             parser.error("--language and --target are required unless --check is given")
-        args.target.write_text(EMITTERS[args.language](rows), newline="\n")
+        args.target.write_text(EMITTERS[args.language](rows, vpp), newline="\n")
     except SpecError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

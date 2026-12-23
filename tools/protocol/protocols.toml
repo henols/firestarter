@@ -108,3 +108,40 @@ name = "PROTO_PHANTOM_0x39"
 family = "flash_5v_page"
 vpp = "none"
 phantom = true
+
+# The programming voltage limits. They apply to every protocol with a vpp
+# other than "none".
+#
+# drop_path_max_mv  the highest VPP the drop-resistor route can deliver. A chip
+#                   with a higher VPP gets the direct VPE route.
+# high_headroom_pct, high_headroom_floor_mv
+#                   a write stops when the rail is above
+#                   target + max(high_headroom_floor_mv, target * high_headroom_pct / 100)
+# low_tolerance_pct the firmware warns when the rail is below
+#                   target * (100 - low_tolerance_pct) / 100
+#
+# Both bounds are sized against the measured post-calibration uncertainty of
+# the instrument (three boards, three shield revisions):
+#
+#   divider assumed nominal, measured 7.1974 vs 7.1364   0.85 %
+#   divider spread across boards (rails-off 136..138)    0.73 %
+#   calibration quantisation, one bandgap count          0.48 %
+#   operator meter accuracy, 3.5-digit DMM               0.50 %
+#   bandgap read jitter, +/-1 count                      0.45 %
+#   divider read quantisation, 1 count of ~341 at 12 V   0.29 %
+#   ------------------------------------------------------------
+#   RSS (typical) 1.42 %        linear sum (worst case) 3.30 %
+#
+# HIGH is a relative headroom with an absolute floor. A flat 500 mV is only
+# +2.0 % at a 25000 mV target: tighter than the instrument can resolve, so it
+# can reject a correctly set rail. The absolute floor protects lower-voltage
+# parts. LOW is 5 %, outside the worst case, so it raises no false warning and
+# still sees a real shortfall.
+#
+# drop_path_max_mv decides the route from what the path can deliver, never from
+# a reading. The other three values affect verification only.
+[vpp]
+drop_path_max_mv = 17380
+high_headroom_pct = 3
+high_headroom_floor_mv = 500
+low_tolerance_pct = 5

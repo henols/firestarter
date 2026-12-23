@@ -20,6 +20,11 @@
 #                    0 = no cap (u32)
 # fallback_pulse_us  the pulse width configure_eprom() uses when the command's
 #                    pulse-delay is 0 (u32)
+# vpp_path           the route of the programming voltage to the chip:
+#                    drop        VPE through the drop resistor, the VPP rail
+#                    direct_vpe  the regulator output directly, the VPE rail
+#                    A chip whose VPP is above vpp.drop_path_max_mv in
+#                    protocols.toml also gets the direct VPE route.
 
 [[rows]]
 protocol = 0x07
@@ -27,6 +32,7 @@ name = "PROTO_EPROM_28PIN"
 max_pulses = 25
 energy_cap_us = 0
 fallback_pulse_us = 1000
+vpp_path = "drop"
 
 [[rows]]
 protocol = 0x08
@@ -34,6 +40,7 @@ name = "PROTO_EPROM_32PIN"
 max_pulses = 25
 energy_cap_us = 0
 fallback_pulse_us = 100
+vpp_path = "drop"
 
 [[rows]]
 protocol = 0x0B
@@ -41,3 +48,4 @@ name = "PROTO_EPROM_24PIN"
 max_pulses = 255
 energy_cap_us = 50000
 fallback_pulse_us = 500
+vpp_path = "direct_vpe"
