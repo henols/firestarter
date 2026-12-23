@@ -85,6 +85,14 @@ into `test/native/avr/_shared/ds_groups.json` in `firestarter_fw`. A member that
 `tools/pinmap/ds_rows.toml` names its `HOST_<id>` row: a suite part with that row is a datasheet
 model of the group. A new chip of the database goes into the groups of its facts.
 
+A fact is a value that the host sends, or another field of the database record (for example
+`protect-on-after` or `non-volatile`). Two facts are added: `pinout`, and `needs-force` (the CLI
+runs the row only with `--force`, so it sends `FLAG_FORCE`). A key must name each fact that changes
+the command, or a decision of the host or the firmware, for its operation. The suites send no
+`FLAG_FORCE`, so a row of `ds_rows.toml` must not need `--force`. The generator stops when a chip
+name of `ds_rows.toml` is not a member name of its row, and when a name has a character that is
+not printable ASCII (the firmware reader reads no other characters).
+
 ```bash
 tools/dsgroups/sync_to_subrepos.sh            # write the groups into firestarter_fw
 tools/dsgroups/sync_to_subrepos.sh --verify   # write nothing; exit 1 on drift
