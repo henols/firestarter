@@ -39,6 +39,7 @@ not have the generators.
 | `tools/protocol/eprom_rows.toml` | `include/eprom_rows.h` | `firestarter/eprom_rows.py` |
 | `tools/protocol/protocols.toml` | `include/proto_constants.h` | `firestarter/protocols.py` |
 | `tools/pinmap/ds_rows.toml` and the CLI chip database | `test/native/avr/_shared/host_pin_maps.h` | none |
+| `tools/dsgroups/ds_ops.toml` and the CLI chip database | `test/native/avr/_shared/ds_groups.json` | none |
 
 To change one of them:
 
@@ -70,9 +71,27 @@ tools/pinmap/sync_to_subrepos.sh --verify   # write nothing; exit 1 on drift
 ```
 
 Run `--verify` before each gitlink pull request. A pin map change in the CLI shows as drift.
-Then run the sync, commit the header in `firestarter_fw`, and run the datasheet suites. A known
-failure can start to pass, or a test can start to fail. `--verify` also fails when a suite builds
-a pin map by hand without the comment `not a host map:` and a reason.
+Then run the sync, commit the header in `firestarter_fw`, and run the datasheet suites. A test
+can start to pass or to fail. `--verify` also fails when a suite builds a pin map by hand without
+the comment `not a host map:` and a reason.
+
+### Chip groups of the datasheet tests
+
+The datasheet suites run each operation once for each group of chips that get the same command.
+`tools/dsgroups/ds_ops.toml` lists the operations of each protocol, and the database facts that
+each operation depends on (its key). `tools/dsgroups/sync_to_subrepos.sh` puts each row of the CLI
+chip database that the CLI can program into one group for each operation, and writes the groups
+into `test/native/avr/_shared/ds_groups.json` in `firestarter_fw`. A member that is a row of
+`tools/pinmap/ds_rows.toml` names its `HOST_<id>` row: a suite part with that row is a datasheet
+model of the group. A new chip of the database goes into the groups of its facts.
+
+```bash
+tools/dsgroups/sync_to_subrepos.sh            # write the groups into firestarter_fw
+tools/dsgroups/sync_to_subrepos.sh --verify   # write nothing; exit 1 on drift
+```
+
+Run `--verify` before each gitlink pull request, with the pin map `--verify`. The firmware release
+job runs the same check (`ds_groups.py --check`) for a beta or a stable tag, and stops on drift.
 
 `FS_ROOT` and `FA_ROOT` set other paths for the two sub-repositories, for example worktrees.
 

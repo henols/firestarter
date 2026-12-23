@@ -1,0 +1,114 @@
+# The operations of the firmware datasheet suites, for each protocol, and the
+# chip database facts that a test of each operation depends on.
+#
+# tools/dsgroups/ds_groups.py puts each chip database row in one group for
+# each operation of its protocol. Two rows are in the same group when the
+# facts of the operation's key are equal. The suites run each operation once
+# for each group (firestarter_fw test/native/avr/_shared/ds_groups.json).
+#
+# [keys]  each key names facts of the row as the host sends it
+#         (firestarter_app EpromDatabase.convert_to_programmer). "pinout" is
+#         the pinout key of the row. A fact that the row does not have is
+#         left out of the key.
+# [ops]   for each protocol (hex), each operation name of the suites and the
+#         key that it uses. The names are the operation names of the suites:
+#         test_<part>_<operation>.
+#
+# To test two rows of a group apart, give the operation a key with the fact
+# that makes them different.
+
+[keys]
+read = ["algorithm", "pin-count", "pinout", "memory-size", "bus-config"]
+write = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "vpp_mv",
+    "pulse-delay",
+    "page-size",
+    "flags",
+]
+chip_id = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "vpp_mv",
+    "pulse-delay",
+    "page-size",
+    "flags",
+    "chip-id",
+]
+
+[ops."0x05"]
+write = "write"
+chip_erase = "write"
+check_chip_id = "chip_id"
+lock_status = "write"
+read = "read"
+
+[ops."0x06"]
+write = "write"
+chip_erase = "write"
+slow_chip_erase = "write"
+sector_erase = "write"
+chip_id = "chip_id"
+lock_status = "write"
+read = "read"
+
+[ops."0x07"]
+write = "write"
+write_in_page_7 = "write"
+write_at_25us = "write"
+check_chip_id = "chip_id"
+erase = "write"
+read = "read"
+
+[ops."0x08"]
+write = "write"
+write_in_page_7 = "write"
+write_at_25us = "write"
+check_chip_id = "chip_id"
+erase = "write"
+read = "read"
+
+[ops."0x0B"]
+write = "write"
+read = "read"
+
+[ops."0x0D"]
+write = "write"
+erase = "write"
+sdp_lock = "write"
+sdp_unlock = "write"
+read = "read"
+
+[ops."0x0E"]
+write_read = "write"
+write = "write"
+read = "read"
+
+[ops."0x10"]
+write = "write"
+erase = "write"
+boot_block_write = "write"
+check_chip_id = "chip_id"
+read = "read"
+
+[ops."0x27"]
+write_read = "write"
+write = "write"
+read = "read"
+
+[ops."0x28"]
+write_read = "write"
+write = "write"
+read = "read"
+
+[ops."0x29"]
+write_read = "write"
+write = "write"
+read = "read"
