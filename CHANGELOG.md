@@ -52,6 +52,16 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   Only Firmware is available for it.
 - **UI:** Help → About Firestarter shows the versions of the UI, the CLI package, Python and Qt,
   and the firmware channel. Copy puts them on the clipboard for a bug report.
+- **UI:** Erase opens an Erase dialog. It has Chip erase (the default), Sector erase with an
+  address in hex or decimal, and a blank check after the erase. Sector erase is available only
+  for the `flash_nor_unlock` chips (protocol 0x06). The address must not be 0, because at
+  address 0 the firmware erases the whole chip, and it must be in the chip. A sector erase has no
+  blank check, because the blank check covers the whole chip. Cancel is the default button.
+- **UI:** when an opened binary is not the size of the selected chip, a dialog shows both sizes.
+  You can pad the data at an offset with a fill byte, truncate it to the chip size, or keep it
+  as is. The file on disk does not change. Tools → Fit binary to chip shows the same dialog at
+  any time. Tools → Split binary saves the buffer as chip-sized parts, also as even and odd
+  bytes for a 16-bit pair, and asks before it replaces a file.
 - **CLI:** `firestarter.api.Session.hardware_config()` reads what the board stores: the
   revision override, R1, R2 and the voltage reference. `REVISION_OVERRIDES`, `R1_RANGE` and
   `R2_RANGE` give the values that `set_hardware_config` accepts.
@@ -79,6 +89,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **UI:** a beta UI with a beta CLI package offers beta and stable firmware. A stable UI, or a
   beta UI with a stable CLI package, offers stable firmware only. The version number tells
   whether a release is a beta.
+- **UI:** the programmer panel has one Hardware field: the revision in use, and the detected
+  revision in parentheses when an override is set. The Board settings dialog shows the detected
+  revision.
+- **UI:** the programmer list and its refresh button are in the programmer panel. The top bar
+  is removed: View → Toggle dark / light changes the theme. The jumper view has no caption.
 - **Firmware:** the datasheet suites (`test_ds_*`) give every voltage its datasheet value. A pin is at
   one of four levels: `LOGIC_LOW`, `LOGIC_HIGH`, `VPP` or `VPE`. A test checks which level goes
   to which pin, not the value of a level. The routes of each shield come from its schematic, not
