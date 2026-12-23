@@ -20,6 +20,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **UI:** write options in an Advanced… dialog next to Write: no verify, skip erase, skip SDP
+  unlock, pulse width and VPE as VPP. The dialog shows only the options that apply to the
+  selected chip. A label under the buttons shows the options that are set, and the options go
+  back to the defaults when another chip is selected.
 - **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
