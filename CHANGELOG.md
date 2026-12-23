@@ -66,6 +66,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** a program argument selects the datasheet tests by name, for example
   `pio test -e native_ds -a "-f m27c512"`. `-f` runs the tests whose name includes the text,
   `-n` runs one test, `-x` leaves tests out, and `-l` lists the names.
+- **Firmware:** a `[[same_spec]]` entry in `tools/pinmap/ds_rows.toml` puts a part into the
+  datasheet chip group of another model, for the operations whose rules the two datasheets give
+  the same. Each entry cites the datasheet pages. DS1245Y, M48T12, M48T18 and M48T59Y now share
+  the groups of DS1245AB, M48T02, M48T08 and M48T59.
 
 ### Changed
 
