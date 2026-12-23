@@ -29,6 +29,24 @@ datasheets), has no model: it is only in groups without a model, and those
 groups have no test. The suites send no FLAG_FORCE, so a row of ds_rows.toml
 must not need --force.
 
+A [[same_spec]] entry of ds_rows.toml gives a name or a model the datasheet
+rules of the model `as` for the operations `ops`, as the datasheets in `cite`
+show. For each of these operations the key model of the name is `as`:
+
+- `chip` is a ds_rows.toml id: each member whose model is that id. The member
+  keeps "hosts": ["<chip>"], and the group gets "same_spec": [{"host":
+  "<chip>", "cite": ...}]. The suites compare the specs of the two models for
+  the operation.
+- `chip` is a database name: each member with no model that the name selects
+  (an alias). The member has no "hosts".
+
+An entry stops the generator when its keys are wrong, when `as` is not an id,
+is `chip` or has an entry of its own for the operation, when a database name
+selects no member without a model, when an operation is not an operation of
+the protocol of `as`, when two entries give one name and one operation, and
+when the row facts of a declared member differ from those of `as` (the
+member is then not in the group of `as`).
+
 A row that the CLI refuses (ChipNotImplementedError) is in groups too: the
 suites show what the firmware does with it.
 
@@ -44,7 +62,7 @@ with another character stops the generator.
   ds_groups.py --spec ds_ops.toml --app <firestarter_app> --out <json>
   ds_groups.py --spec ds_ops.toml --app <firestarter_app> --check <json>
 
---check writes nothing. It exits 1 and shows the difference when <json> is
+--rows gives another ds_rows.toml. --check writes nothing. It exits 1 and shows the difference when <json> is
 not what the chip database gives.
 
 Determinism: two runs against the same spec and database give byte-identical
@@ -68,7 +86,8 @@ sys.path.insert(0, str(TOOLS / "pinmap"))
 import ds_pin_maps
 
 HOST_SPEC = TOOLS / "pinmap" / "ds_rows.toml"
-FORMAT = 1
+FORMAT = 2
+SAME_SPEC_KEYS = {"chip", "as", "ops", "cite"}
 
 
 class SpecError(Exception):
@@ -99,6 +118,49 @@ def load_spec(path: Path) -> tuple[dict[str, list[str]], dict[int, dict[str, str
     if not ops:
         raise SpecError(f"{path}: no [ops]")
     return keys, ops
+
+
+def load_same_spec(path: Path, spec_rows: list[dict]) -> list[dict]:
+    """The [[same_spec]] entries of ds_rows.toml, checked for their form."""
+    with path.open("rb") as handle:
+        entries = tomllib.load(handle).get("same_spec", [])
+    ids = {row["id"] for row in spec_rows}
+    previous: tuple[str, str] = ("", "")
+    for entry in entries:
+        if set(entry) != SAME_SPEC_KEYS:
+            raise SpecError(
+                f"{path}: same_spec {entry!r} must have exactly the keys "
+                f"{sorted(SAME_SPEC_KEYS)}"
+            )
+        chip, model, ops, cite = (entry[k] for k in ("chip", "as", "ops", "cite"))
+        where = f"{path}: same_spec chip {chip!r} as {model!r}"
+        if not isinstance(chip, str) or not chip:
+            raise SpecError(f"{where}: chip must be a name")
+        if (
+            not isinstance(ops, list)
+            or not ops
+            or not all(isinstance(op, str) for op in ops)
+            or len(set(ops)) != len(ops)
+        ):
+            raise SpecError(f"{where}: ops must be a list of operations, each one time")
+        if not isinstance(cite, str) or not cite.strip():
+            raise SpecError(f"{where}: cite must name the datasheets and their pages")
+        if model not in ids:
+            raise SpecError(f"{where}: as must be an id of a [[row]]")
+        if chip == model:
+            raise SpecError(f"{where}: chip and as are the same model")
+        if (chip, model) < previous:
+            raise SpecError(f"{where}: entries must be sorted by chip, then as")
+        previous = (chip, model)
+    for entry in entries:
+        for other in entries:
+            shared = set(entry["ops"]) & set(other["ops"])
+            if other["chip"] == entry["as"] and shared:
+                raise SpecError(
+                    f"{path}: same_spec chip {other['chip']!r} has an entry for "
+                    f"{sorted(shared)}, so it cannot be the as of {entry['chip']!r}"
+                )
+    return entries
 
 
 MODE = re.compile(r"\([^)]*\)")
@@ -199,16 +261,16 @@ def row_facts(db, data: dict) -> dict:
     return facts
 
 
-def check_host_rows(db, spec_rows: list[dict]) -> None:
+def check_host_rows(db, spec_rows: list[dict], rows_path: Path) -> None:
     """Each chip name of ds_rows.toml must select a database row that the CLI
     runs without --force: the suites send no FLAG_FORCE."""
     for row in spec_rows:
         config, manufacturer = db.get_eprom_config(row["chip"])
         if config is None:
-            raise SpecError(f"{HOST_SPEC}: {row['chip']!r} selects no row")
+            raise SpecError(f"{rows_path}: {row['chip']!r} selects no row")
         if needs_force(db._map_data(config, manufacturer)):
             raise SpecError(
-                f"{HOST_SPEC}: {row['chip']!r} needs --force (its VCC is below "
+                f"{rows_path}: {row['chip']!r} needs --force (its VCC is below "
                 "what the shield supplies). The suites send no FLAG_FORCE, so "
                 "they cannot test it as the CLI runs it."
             )
@@ -224,7 +286,9 @@ def model_of(name: str, host_chips: dict[str, str]) -> str | None:
     return models[0] if len(models) == 1 else None
 
 
-def check_host_names(spec_rows: list[dict], groups: list[dict]) -> None:
+def check_host_names(
+    spec_rows: list[dict], groups: list[dict], rows_path: Path
+) -> None:
     """Each chip name of ds_rows.toml must select a member with its host id,
     so that -c of the suites selects the row and its tests run. A chip name
     of two rows (one name for two datasheets) gives its names no model: those
@@ -240,12 +304,12 @@ def check_host_names(spec_rows: list[dict], groups: list[dict]) -> None:
         ]
         if not any(chip_matches(name, row["chip"]) for name in names):
             raise SpecError(
-                f"{HOST_SPEC}: {row['chip']!r} is not a member name of row "
+                f"{rows_path}: {row['chip']!r} is not a member name of row "
                 f"{row['id']!r}, so -c of the suites cannot select it"
             )
 
 
-def build(app_root: Path, spec_path: Path) -> dict:
+def build(app_root: Path, spec_path: Path, rows_path: Path = HOST_SPEC) -> dict:
     keys, ops = load_spec(spec_path)
     ds_pin_maps.load_app(app_root)
     from firestarter import chip_resolver
@@ -256,11 +320,51 @@ def build(app_root: Path, spec_path: Path) -> dict:
     logging.getLogger("Firestarter").setLevel(logging.ERROR)
     db = EpromDatabase(skip_local_override=True)
     ambiguous = db._ambiguous_aliases()
-    spec_rows = ds_pin_maps.load_spec(HOST_SPEC)
-    check_host_rows(db, spec_rows)
+    spec_rows = ds_pin_maps.load_spec(rows_path)
+    check_host_rows(db, spec_rows, rows_path)
     host_chips = {row["id"]: row["chip"] for row in spec_rows}
+    same_spec = load_same_spec(rows_path, spec_rows)
+    as_protocol = {}
+    for entry in same_spec:
+        config, manufacturer = db.get_eprom_config(host_chips[entry["as"]])
+        protocol = db._map_data(config, manufacturer).get("protocol-id", 0)
+        missing = [op for op in entry["ops"] if op not in ops.get(protocol, {})]
+        if missing:
+            raise SpecError(
+                f"{rows_path}: same_spec chip {entry['chip']!r} as {entry['as']!r}: "
+                f"{missing} are not operations of protocol {protocol:#04x} "
+                f"({spec_path})"
+            )
+        as_protocol[entry["as"]] = protocol
+
+    def declaration(name: str, model: str | None, op: str) -> dict | None:
+        """The [[same_spec]] entry that gives the member `name` (with the
+        model `model`) the model of another part for `op`, or None."""
+        found = [
+            entry
+            for entry in same_spec
+            if op in entry["ops"]
+            and (
+                entry["chip"] == model
+                if model
+                else entry["chip"] not in host_chips
+                and chip_matches(name, entry["chip"])
+            )
+        ]
+        if len(found) > 1:
+            raise SpecError(
+                f"{rows_path}: two same_spec entries give {name!r} a model for {op}: "
+                f"{[entry['chip'] for entry in found]}"
+            )
+        return found[0] if found else None
 
     groups: dict[tuple[int, str, str], list[dict]] = {}
+    # The key texts of each (protocol, op, model) from members that keep
+    # their own model, and from members that a same_spec entry gives it.
+    own_keys: dict[tuple[int, str, str], set[str]] = {}
+    declared_keys: dict[tuple[int, str, str], dict[str, str]] = {}
+    selected: dict[int, int] = {}
+    selected_with_model: dict[int, list[str]] = {}
     for manufacturer, ics in db.proms.items():
         for ic_config in ics:
             data = db._map_data(ic_config, manufacturer)
@@ -288,14 +392,59 @@ def build(app_root: Path, spec_path: Path) -> dict:
                     # The CLI resolves the bare name to this row: one part.
                     model = model_of(bare, host_chips)
                 member = {"chip": name, "hosts": [model] if model else []}
+                if model:
+                    for i, entry in enumerate(same_spec):
+                        if entry["chip"] not in host_chips and chip_matches(
+                            name, entry["chip"]
+                        ):
+                            selected_with_model.setdefault(i, []).append(name)
                 for op, key_name in ops[protocol].items():
                     key = {
                         fact: facts[fact] for fact in keys[key_name] if fact in facts
                     }
-                    if model:
-                        key["model"] = model
+                    entry = declaration(name, model, op)
+                    key_model = entry["as"] if entry else model
+                    if key_model:
+                        key["model"] = key_model
                     text = json.dumps(key, sort_keys=True, separators=(",", ":"))
                     groups.setdefault((protocol, op, text), []).append(member)
+                    if entry:
+                        if protocol != as_protocol[entry["as"]]:
+                            raise SpecError(
+                                f"{rows_path}: same_spec chip {entry['chip']!r} as "
+                                f"{entry['as']!r}: {name!r} has protocol "
+                                f"{protocol:#04x}, {entry['as']!r} has "
+                                f"{as_protocol[entry['as']]:#04x}"
+                            )
+                        i = same_spec.index(entry)
+                        selected[i] = selected.get(i, 0) + 1
+                        declared_keys.setdefault(
+                            (protocol, op, key_model), {}
+                        ).setdefault(text, name)
+                    elif model:
+                        own_keys.setdefault((protocol, op, model), set()).add(text)
+
+    for i, entry in enumerate(same_spec):
+        if entry["chip"] not in host_chips and not selected.get(i):
+            hint = ""
+            if selected_with_model.get(i):
+                hint = (
+                    f". It selects only names with a model "
+                    f"({sorted(set(selected_with_model[i]))}): give the [[row]] id as chip"
+                )
+            raise SpecError(
+                f"{rows_path}: same_spec chip {entry['chip']!r} selects no name "
+                f"without a model{hint}"
+            )
+    for (protocol, op, model), texts in sorted(declared_keys.items()):
+        own = own_keys.get((protocol, op, model), set())
+        for text, name in texts.items():
+            if text not in own:
+                raise SpecError(
+                    f"{rows_path}: same_spec gives {name!r} the model {model!r} for "
+                    f"{op}, but the row facts differ, so it is not in the group of "
+                    f"{model!r}: {text} is not {' or '.join(sorted(own)) or 'a key'}"
+                )
 
     out = []
     model_groups: set[tuple[int, str, str]] = set()
@@ -309,27 +458,37 @@ def build(app_root: Path, spec_path: Path) -> dict:
             if unique[chip]:
                 member["hosts"] = sorted(unique[chip])
             members.append(member)
-        models = {host for member in members for host in member.get("hosts", [])}
-        if len(models) > 1:
+        key = json.loads(text)
+        model = key.get("model")
+        hosts = {host for member in members for host in member.get("hosts", [])}
+        declared = [
+            {"host": entry["chip"], "cite": entry["cite"]}
+            for entry in same_spec
+            if entry["as"] == model and op in entry["ops"] and entry["chip"] in hosts
+        ]
+        others = hosts - {model} - {d["host"] for d in declared}
+        if others:
             raise SpecError(
-                f"the {op} group of {members[0]['chip']!r} has the models {sorted(models)}"
+                f"the {op} group of {members[0]['chip']!r} has the models "
+                f"{sorted(hosts | {model})}"
             )
-        for model in models:
+        if model:
             if (protocol, op, model) in model_groups:
                 raise SpecError(
                     f"the model {model!r} is in two {op} groups: rows with the name and "
                     "different facts. One test cannot stand for both."
                 )
             model_groups.add((protocol, op, model))
-        out.append(
-            {
-                "id": f"{op}:{members[0]['chip']}",
-                "protocol": protocol,
-                "operation": op,
-                "key": json.loads(text),
-                "members": members,
-            }
-        )
+        group = {
+            "id": f"{op}:{members[0]['chip']}",
+            "protocol": protocol,
+            "operation": op,
+            "key": key,
+            "members": members,
+        }
+        if declared:
+            group["same_spec"] = sorted(declared, key=lambda d: d["host"])
+        out.append(group)
     out.sort(key=lambda g: (g["protocol"], g["operation"], g["id"].lower(), g["id"]))
     seen = set()
     for group in out:
@@ -339,7 +498,7 @@ def build(app_root: Path, spec_path: Path) -> dict:
             raise SpecError(f"two groups have the id {group['id']!r}")
         seen.add(group["id"])
         check_ascii(group, f"group {group['id']!r}")
-    check_host_names(spec_rows, out)
+    check_host_names(spec_rows, out, rows_path)
     return {"format": FORMAT, "groups": out}
 
 
@@ -354,6 +513,9 @@ def render(document: dict) -> str:
         lines.append(f'      "operation": {json.dumps(group["operation"])},')
         key = json.dumps(group["key"], sort_keys=True, separators=(", ", ": "))
         lines.append(f'      "key": {key},')
+        if "same_spec" in group:
+            same = json.dumps(group["same_spec"], separators=(", ", ": "))
+            lines.append(f'      "same_spec": {same},')
         lines.append('      "members": [')
         members = group["members"]
         for j, member in enumerate(members):
@@ -372,6 +534,9 @@ def main() -> int:
     parser.add_argument(
         "--app", type=Path, required=True, help="the firestarter_app checkout"
     )
+    parser.add_argument(
+        "--rows", type=Path, default=HOST_SPEC, help="the ds_rows.toml to read"
+    )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--out", type=Path, help="write the groups here ('-' for stdout)")
     mode.add_argument(
@@ -382,7 +547,7 @@ def main() -> int:
     )
     args = parser.parse_args()
     try:
-        text = render(build(args.app, args.spec))
+        text = render(build(args.app, args.spec, args.rows))
     except (SpecError, ds_pin_maps.SpecError) as error:
         print(f"ds_groups: {error}", file=sys.stderr)
         return 1
