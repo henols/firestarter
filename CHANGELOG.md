@@ -88,9 +88,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   0x0B and 0x07 (rows above 17.38 V) give the program pulse with the rail at VPE (#310), and
   protocol 0x10 programs and erases at VPE (#311). The datasheets need VPP there.
 - **Firmware:** the datasheet test name filter matches only the test name, and `*` matches any
-  run of characters. The guard tests check that the command reached the part, the response
-  code, and that the regulator and every route are off at the end. The strict tests check
-  every datasheet rule.
+  run of characters. The guard tests check that the command reached the part. The strict tests
+  check every datasheet rule.
+- **Firmware:** the datasheet suites check only the rules of the datasheets and the schematics,
+  not the firmware design. They check the data in both directions for each part with a database
+  row: after a write the part holds each byte that the host sent, and after a read the host has
+  each byte that the part holds. Each part model has the truth table of its datasheet and a test
+  against it. The volatile SRAMs have a write and a read test again.
 - **CLI:** every chip database row whose protocol uses a programming voltage (`0x07`, `0x08`,
   `0x0B`, `0x10`) has `vpp_mv`. It is 0 when the pin map has no VPP pin: SST28SF040 and
   SST28LF040. The CLI sends `vpp_mv` 0 for them, as before. `tools/build_db.py` writes a warning
@@ -117,6 +121,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **Firmware:** a Rev 0 or Rev 1 shield is detected again. The revision pins A3 and A2 have no
+  pull-up on these shields, so the firmware reads them with the internal pull-up first. Before,
+  a floating A3 could show Rev 2.3 on a Rev 1 shield, and the firmware then used the wrong
+  control-register map.
 - **CLI:** seven pin map defects, found from catalog facts only. A 32-pin SRAM or NVRAM has WE
   on pin 29 and A14/A15 on pins 3 and 31 (#314), and pin 30 held high on the smaller parts
   (#287). A `0x05`/`0x06` part with pin 1 bonded and 18 or fewer address lines holds pin 1
