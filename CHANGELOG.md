@@ -121,6 +121,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** a `dev test` blank-check step on a chip that is not blank gives the address and the
+  value of the first byte that is not 0xFF. Before, the step showed `MSG_ERR_TIMEOUT` as its
+  error, which is the host's own stop of the read. A blank check that does not complete still
+  shows the firmware error. The SDP inhibited-write marginal reason does not tell you to update
+  the firmware.
 - **Firmware:** a Rev 0 or Rev 1 shield is detected again. The revision pins A3 and A2 have no
   pull-up on these shields, so the firmware reads them with the internal pull-up first. Before,
   a floating A3 could show Rev 2.3 on a Rev 1 shield, and the firmware then used the wrong

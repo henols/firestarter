@@ -636,9 +636,9 @@ params      = [
 wire_format = "id_frame"
 
 [[messages]]
-# Not sent by this firmware. The host still renders it: an older firmware
-# sends it as its "Not blank" refusal. Do not reuse this ID: a replayed
-# capture or an older firmware's log stream would be misinterpreted.
+# A flash erase sends it when the polled byte is not 0xFF after the erase
+# algorithm ends. The blank check does not send it: the host compares the
+# read-back with 0xFF. Do not reuse this ID.
 id          = 0xB0
 name        = "MSG_ERR_NOT_BLANK"
 severity    = "ERROR"
