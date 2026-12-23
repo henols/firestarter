@@ -76,6 +76,24 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** a program argument selects the datasheet tests by name, for example
   `pio test -e native_ds -a "-f m27c512"`. `-f` runs the tests whose name includes the text,
   `-n` runs one test, `-x` leaves tests out, and `-l` lists the names.
+- **CLI:** `firestarter.api.rail_target(chip)` gives the rail that the firmware uses for a chip
+  (VPP or VPE), the programming voltage of the chip, and its acceptance window. A chip with no
+  programming voltage gives `None`.
+- **UI:** Tools → Adjust voltage, and a Voltage… button in the programmer panel. The window reads
+  the VPP or VPE rail live while you turn the potentiometer. It shows the target and the
+  acceptance window of the selected chip, and the reading is red outside the window. The button
+  is off for a selected chip with no programming voltage. The Tools entry is always on.
+- **UI:** a RAM test button for SRAM and NVRAM chips. A failure shows the first bad cell. A
+  non-volatile part asks first, because the test overwrites its data.
+- **UI:** Start and Size fields in the programmer panel for Read, Write, Verify and Blank check.
+  Empty fields mean the whole chip. A result names the range used.
+- **UI:** an Advanced… dialog next to Write: verify after the write, skip the erase, skip the SDP
+  unlock, the pulse width and VPE as VPP. It shows only the options that apply to the chip, and
+  the options reset to the defaults when the chip changes.
+- **UI:** the hex view edits the data: type in the hex or the ASCII column, paste, fill, undo and
+  redo. The title shows `*` for unsaved changes. The CRC32 and the checksum follow each edit.
+- **UI:** open, save and compare Intel HEX and S-record files. Drag a file onto the window to open
+  it. File → Open recent lists the last files.
 
 ### Changed
 
@@ -136,6 +154,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   warnings state the current behaviour only.
 - **CLI, Firmware, UI:** comments, docstrings and test messages state what the code does, with no
   planning tags, change history or issue numbers.
+- **Firmware:** the VPP route of each 27C row and the VPP limits (the drop-path ceiling, the
+  headroom and the low tolerance) come from the shared protocol tables. The values do not change.
 
 ### Removed
 
@@ -164,6 +184,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   end of a CLI line do not change how the UI shows the line.
 - **UI:** in Compare, Next and Previous difference find a difference at offset 0, and offsets
   past the end of the shorter file.
+- **CLI:** a write with a start address is refused before the port opens when the data goes past
+  the end of the chip.
 
 ## [3.3.2] - 2026-12-22 (firmware)
 
