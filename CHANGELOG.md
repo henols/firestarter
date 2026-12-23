@@ -95,6 +95,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   row: after a write the part holds each byte that the host sent, and after a read the host has
   each byte that the part holds. Each part model has the truth table of its datasheet and a test
   against it. The volatile SRAMs have a write and a read test again.
+- **Firmware:** the 64 NOR flash part models of the datasheet suites have the truth tables of
+  their datasheets, with the hardware autoselect rows and the reset rows.
 - **CLI:** every chip database row whose protocol uses a programming voltage (`0x07`, `0x08`,
   `0x0B`, `0x10`) has `vpp_mv`. It is 0 when the pin map has no VPP pin: SST28SF040 and
   SST28LF040. The CLI sends `vpp_mv` 0 for them, as before. `tools/build_db.py` writes a warning
