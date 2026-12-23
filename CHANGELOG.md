@@ -97,6 +97,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   against it. The volatile SRAMs have a write and a read test again.
 - **Firmware:** the 64 NOR flash part models of the datasheet suites have the truth tables of
   their datasheets, with the hardware autoselect rows and the reset rows.
+- **Firmware:** each part of the datasheet suites has the pinout of its datasheet, and a pin-map
+  test compares the bus of its host row with it. A pin that the shield cannot serve gives a
+  warning, not a failure.
+- **Firmware:** parts with the same bus cycles for an operation share one test. The first part
+  of the group runs it and checks that the other parts still have the same command frame and
+  wiring. The hand-written suites use part tables, and some of their tests have new names.
 - **CLI:** every chip database row whose protocol uses a programming voltage (`0x07`, `0x08`,
   `0x0B`, `0x10`) has `vpp_mv`. It is 0 when the pin map has no VPP pin: SST28SF040 and
   SST28LF040. The CLI sends `vpp_mv` 0 for them, as before. `tools/build_db.py` writes a warning

@@ -51,12 +51,13 @@ generated="$out_dir/host_pin_maps.h"
 target="$FS_ROOT/$REL"
 
 # Each pin_map( call in a datasheet suite, with no marker on its line or the
-# line above it.
+# line above it. A longer name that ends in pin_map (assert_pin_map) is not a
+# pin map.
 unmarked="$(
     for file in "$SUITES"/test_ds_*/*.cpp "$SUITES"/test_ds_*/*.h; do
         [[ -e "$file" ]] || continue
         awk -v f="${file#"$FS_ROOT"/}" '
-            /pin_map\(/ && $0 !~ /not a host map:/ && prev !~ /not a host map:/ { print f ":" FNR ": " $0 }
+            /(^|[^_A-Za-z0-9])pin_map\(/ && $0 !~ /not a host map:/ && prev !~ /not a host map:/ { print f ":" FNR ": " $0 }
             { prev = $0 }
         ' "$file"
     done
