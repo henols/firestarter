@@ -58,6 +58,19 @@ line = [
 24 = "OE"
 32 = "VCC"
 
+# Memory_Datasheets/16/A29001.pdf p.2 Pin Configurations, DIP: pin 1
+# RESET, "NC on A290011"; pin 30 NC.
+[[pinout]]
+id = "A29001T"
+cite = "Memory_Datasheets/16/A29001.pdf p.2 Pin Configurations (DIP)"
+pins = [
+    "RESET", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["A29001T", "A29001U"]
+
 # Memory_Datasheets/16/A290021.pdf p.2 Pin Configurations, DIP: pin 1
 # RESET, "NC on A290021".
 [[pinout]]
@@ -502,6 +515,19 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
 ]
 chips = ["AT29C512"]
+
+# Memory_Datasheets/12/AT49F001.pdf p.1 Pin Configurations, DIP Top View:
+# pin 1 RESET, a DC on the AT49F001N(T) (p.2, p.6 note 6); pin 30 NC.
+[[pinout]]
+id = "AT49F001"
+cite = "Memory_Datasheets/12/AT49F001.pdf p.1 Pin Configurations (DIP Top View)"
+pins = [
+    "RESET", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["AT49F001", "AT49F001T"]
 
 # Memory_Datasheets/12/AT49F002.pdf p.1 Pin Configurations, DIP Top View:
 # pin 1 RESET, "a DC on the AT49F002N(T)" (p.1 note, p.2).

@@ -38,6 +38,14 @@ id = "28C16A"
 chip = "28C16A"
 
 [[row]]
+id = "A29001T"
+chip = "A29001T"
+
+[[row]]
+id = "A29001U"
+chip = "A29001U"
+
+[[row]]
 id = "A290021T"
 chip = "A290021T"
 
@@ -196,6 +204,22 @@ chip = "AT29C256"
 [[row]]
 id = "AT29C512"
 chip = "AT29C512"
+
+[[row]]
+id = "AT49F001"
+chip = "AT49F001"
+
+[[row]]
+id = "AT49F001A"
+chip = "AT49F001A"
+
+[[row]]
+id = "AT49F001AT"
+chip = "AT49F001AT"
+
+[[row]]
+id = "AT49F001T"
+chip = "AT49F001T"
 
 [[row]]
 id = "AT49F002"
