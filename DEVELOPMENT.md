@@ -40,6 +40,7 @@ not have the generators.
 | `tools/protocol/protocols.toml` | `include/proto_constants.h` | `firestarter/protocols.py` |
 | `tools/pinmap/ds_rows.toml` and the CLI chip database | `test/native/avr/_shared/host_pin_maps.h` | none |
 | `tools/dsgroups/ds_ops.toml` and the CLI chip database | `test/native/avr/_shared/ds_groups.json` | none |
+| `tools/pinmap/pinouts.toml` | `test/native/avr/_shared/ds_pinouts.h` | `tests/golden/datasheet_pinouts.json` |
 
 To change one of them:
 
@@ -75,6 +76,22 @@ Then run the sync, commit the header in `firestarter_fw`, and run the datasheet 
 can start to pass or to fail. `--verify` also fails when a suite builds a pin map by hand without
 the comment `not a host map:` and a reason.
 
+### Datasheet pinouts
+
+`tools/pinmap/pinouts.toml` holds the DIP pinout of each datasheet, pin by pin, with its citation,
+and the socket of the shield (the bus line or the fixed net of each socket pin). Each pinout lists
+the database chip names that it covers in `chips`. `tools/pinmap/sync_pinouts.sh` writes it into
+`test/native/avr/_shared/ds_pinouts.h` in `firestarter_fw`, where the datasheet models take their
+wiring from it, and into `tests/golden/datasheet_pinouts.json` in `firestarter_app`, where
+`tests/test_datasheet_pinouts.py` checks the pin map of each database row that a pinout names. It
+needs `python3` only.
+
+```bash
+tools/pinmap/sync_pinouts.sh            # write the header and the golden file
+tools/pinmap/sync_pinouts.sh --verify   # write nothing; exit 1 on drift
+python3 tools/pinmap/pinouts.py --spec tools/pinmap/pinouts.toml --check   # validate only
+```
+
 ### Chip groups of the datasheet tests
 
 The datasheet suites run each operation once for each group of chips that get the same command.
@@ -102,6 +119,19 @@ Run `--verify` before each gitlink pull request, with the pin map `--verify`. Th
 job runs the same check (`ds_groups.py --check`) for a beta or a stable tag, and stops on drift.
 
 `FS_ROOT` and `FA_ROOT` set other paths for the two sub-repositories, for example worktrees.
+
+`tools/dsgroups/ds_coverage.py` reads the generated groups and tells, for each chip name and
+operation, whether a suite tests it. `tested`: the group has a datasheet model. `coverable`: a
+group with a model has the same facts, so a `[[same_spec]]` entry can put the name into it.
+`needs-force`: the row needs `--force`, so no model can have it. `untested`: the name needs a
+model of its own. `--app` marks the names that the datasheet library lists in `Missing.txt`.
+It writes nothing.
+
+```bash
+python3 tools/dsgroups/ds_coverage.py --groups firestarter_fw/test/native/avr/_shared/ds_groups.json \
+    --app firestarter_app --summary            # the counts only
+python3 tools/dsgroups/ds_coverage.py --groups ... --names names.txt   # only these names
+```
 
 The CLI also has its own generators: `tools/build_db.py` for the chip database and
 `tools/gen_sdp_bus_config.py` for a firmware test header. The CLI

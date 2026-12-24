@@ -98,6 +98,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   redo. The title shows `*` for unsaved changes. The CRC32 and the checksum follow each edit.
 - **UI:** open, save and compare Intel HEX and S-record files. Drag a file onto the window to open
   it. File → Open recent lists the last files.
+- **Firmware:** a `[[same_spec]]` entry in `tools/pinmap/ds_rows.toml` puts a part into the
+  datasheet chip group of another model, for the operations whose rules the two datasheets give
+  the same. Each entry cites the datasheet pages. DS1245Y, M48T12, M48T18 and M48T59Y now share
+  the groups of DS1245AB, M48T02, M48T08 and M48T59.
+- **Firmware:** the datasheet suites cover the AT49F001 and AT49F001A families and the AMIC
+  A29001T and A29001U, and the 28C04A and 28C04AF EEPROMs. `tools/dsgroups/ds_coverage.py`
+  reports which chip names the suites test.
 
 ### Changed
 

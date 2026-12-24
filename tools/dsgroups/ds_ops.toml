@@ -104,13 +104,6 @@ sram = [
     "non-volatile",
     "needs-force",
 ]
-# The pin map of the row against the DIP pinout of the datasheet.
-pins = [
-    "pin-count",
-    "pinout",
-    "memory-size",
-    "bus-config",
-]
 # A chip-ID check, with the chip-ID voltage of operation-voltages.
 chip_id = [
     "algorithm",
@@ -133,7 +126,6 @@ chip_erase = "write"
 check_chip_id = "chip_id"
 lock_status = "status"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x06"]
 write = "write"
@@ -143,7 +135,6 @@ sector_erase = "write"
 chip_id = "chip_id"
 lock_status = "status"
 read = "read_id"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x07"]
 write = "write"
@@ -152,7 +143,6 @@ write_at_25us = "write"
 check_chip_id = "chip_id"
 erase = "write"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x08"]
 write = "write"
@@ -161,12 +151,10 @@ write_at_25us = "write"
 check_chip_id = "chip_id"
 erase = "write"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x0B"]
 write = "write"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x0D"]
 write = "eeprom28c"
@@ -174,13 +162,11 @@ erase = "eeprom28c"
 sdp_lock = "eeprom28c"
 sdp_unlock = "eeprom28c"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x0E"]
 write_read = "sram"
 write = "sram"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x10"]
 write = "write"
@@ -188,22 +174,18 @@ erase = "write"
 boot_block_write = "write"
 check_chip_id = "chip_id"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x27"]
 write_read = "sram"
 write = "sram"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x28"]
 write_read = "sram"
 write = "sram"
 read = "read"
-pin_map_matches_the_datasheet = "pins"
 
 [ops."0x29"]
 write_read = "sram"
 write = "sram"
 read = "read"
-pin_map_matches_the_datasheet = "pins"

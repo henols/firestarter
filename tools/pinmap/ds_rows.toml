@@ -8,6 +8,18 @@
 #   chip  the name an operator gives the CLI for the part. Add @MANUFACTURER
 #         when the name selects rows that program differently. A part with no
 #         row of its own names the row that an operator selects for it.
+#
+# A [[same_spec]] entry, after the rows, puts a part into the chip group of
+# another model, because the datasheets give the two parts the same rules.
+# tools/dsgroups/ds_groups.py reads the entries. Sort them by chip, then as.
+#
+#   chip  the id of a row (a model), or a database name that has no model.
+#   as    the id of the row whose chip group the part joins.
+#   ops   the operations of ds_ops.toml that have the same rules.
+#   cite  the datasheets and the pages that give the same rules.
+#
+# The generator stops when the row facts of the part and of `as` differ, and
+# when the part needs --force. The suites run the tests of a model in the group of `as`, with the tests of `as`.
 
 [[row]]
 id = "2716"
@@ -22,8 +34,24 @@ id = "2732A"
 chip = "2732A"
 
 [[row]]
+id = "28C04A"
+chip = "28C04A"
+
+[[row]]
+id = "28C04AF"
+chip = "28C04AF"
+
+[[row]]
 id = "28C16A"
 chip = "28C16A"
+
+[[row]]
+id = "A29001T"
+chip = "A29001T"
+
+[[row]]
+id = "A29001U"
+chip = "A29001U"
 
 [[row]]
 id = "A290021T"
@@ -184,6 +212,22 @@ chip = "AT29C256"
 [[row]]
 id = "AT29C512"
 chip = "AT29C512"
+
+[[row]]
+id = "AT49F001"
+chip = "AT49F001"
+
+[[row]]
+id = "AT49F001A"
+chip = "AT49F001A"
+
+[[row]]
+id = "AT49F001AT"
+chip = "AT49F001AT"
+
+[[row]]
+id = "AT49F001T"
+chip = "AT49F001T"
 
 [[row]]
 id = "AT49F002"
@@ -732,3 +776,27 @@ chip = "X2864AP"
 [[row]]
 id = "X28C256"
 chip = "X28C256"
+
+[[same_spec]]
+chip = "DS1245Y"
+as = "DS1245AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
+
+[[same_spec]]
+chip = "M48T12"
+as = "M48T02"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/39/M48T02.pdf p.6, p.8, p.11-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
+
+[[same_spec]]
+chip = "M48T18"
+as = "M48T08"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/39/M48T08.pdf p.4, p.8, p.11, p.14-17: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
+
+[[same_spec]]
+chip = "M48T59Y"
+as = "M48T59"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/39/M48T59.pdf p.2, p.4-5, p.9, p.12-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
