@@ -79,6 +79,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** `firestarter.api.rail_target(chip)` gives the rail that the firmware uses for a chip
   (VPP or VPE), the programming voltage of the chip, and its acceptance window. A chip with no
   programming voltage gives `None`.
+- **CLI:** `firestarter.api.chip_operations(chip)` tells whether a chip supports erase, blank
+  check and chip ID, and gives the reason when it does not. Erase follows the rule of the `erase`
+  command. Blank check is for an electrically erasable chip or a UV-EPROM, not for an SRAM or
+  FRAM. Chip ID needs a chip ID in the database.
 - **UI:** Tools → Adjust voltage, and a Voltage… button in the programmer panel. The window reads
   the VPP or VPE rail live while you turn the potentiometer. It shows the target and the
   acceptance window of the selected chip, and the reading is red outside the window. The button
