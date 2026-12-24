@@ -805,7 +805,7 @@ cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for bot
 chip = "M48T08Y"
 as = "M48T08"
 ops = ["write_read", "write", "read"]
-cite = "Memory_Datasheets/39/M48T08.pdf p.4, p.8, p.11, p.14-17, p.24: one datasheet for both parts, with one pin assignment (the SOIC connections of the M48T08Y are the DIP connections), one mode table, one table of AC timings and one clock register map; p.24: the supply and VPFD of the M48T08Y are those of the M48T18"
+cite = "Memory_Datasheets/39/M48T08.pdf p.4, p.8, p.11, p.14-17: one datasheet for both parts, with one pin assignment (the SOIC connections of the M48T08Y are the DIP connections), one mode table, one table of AC timings and one clock register map"
 
 [[same_spec]]
 chip = "M48T12"

@@ -574,7 +574,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "NC", "WE", "VCC",
 ]
-chips = ["BQ4010YMA(RW)", "BQ4010YMA(TEST)"]
+chips = ["BQ4010YMA(RW)"]
 
 [[pinout]]
 id = "BQ4011"
