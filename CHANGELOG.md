@@ -20,7 +20,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
-- **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
+- **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names: the E and F
+  options of AT28C16, AT28C17, AT28C64 and AT28C256, 28C16AF, UPD28C04, X2804A and CAT28C512.
+  Each one cites its datasheet pages. AT28C256E, AT28C010E and X2804AI share the spec of their
+  base part.
+ It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
   the hardware revision and the shield jumpers for the selected chip. Boards without Firestarter

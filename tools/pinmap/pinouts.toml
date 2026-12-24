@@ -384,7 +384,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
 ]
-chips = ["AT28C010"]
+chips = ["AT28C010", "AT28C010E"]
 
 [[pinout]]
 id = "AT28C040"
@@ -405,7 +405,7 @@ pins = [
     "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
     "DQ7", "CE", "A10", "OE", "WE", "A9", "A8", "VCC",
 ]
-chips = ["AT28C16"]
+chips = ["AT28C16", "AT28C16E"]
 
 # The AT28C17 (Memory_Datasheets/33/AT28C17.pdf p.1 PDIP, SOIC): the
 # 28-pin pinout of a 2 KB part with RDY/BUSY on pin 1 and NC on pins 2, 23
@@ -419,7 +419,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "NC", "A9",
     "A8", "NC", "WE", "VCC",
 ]
-chips = ["AT28C17"]
+chips = ["AT28C17", "AT28C17E"]
 
 # The 28-pin pinout of a 32 KB part, pin by pin from the DIP drawing of each
 # datasheet that uses it: AT28C256.pdf p.4 (and the p.5 Table 2-1 pin
@@ -434,7 +434,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = ["AT28C256"]
+chips = ["AT28C256", "AT28C256E", "AT28C256F"]
 
 [[pinout]]
 id = "AT28C64"
@@ -445,7 +445,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "NC", "WE", "VCC",
 ]
-chips = ["AT28C64"]
+chips = ["AT28C64", "AT28C64E"]
 
 # The 28-pin pinout of an 8 KB part, pin by pin from the DIP drawing of each
 # datasheet that uses it: AT28C64B.pdf p.2, CAT28C64B.pdf p.2, X2864A.pdf
@@ -619,6 +619,17 @@ pins = [
     "A8", "A13", "WE", "VCC",
 ]
 chips = ["CAT28C256"]
+
+[[pinout]]
+id = "CAT28C512"
+cite = "Memory_Datasheets/44/CAT28C512.pdf p.2 Pin Configuration (DIP Package)"
+pins = [
+    "NC", "NC", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["CAT28C512"]
 
 [[pinout]]
 id = "CAT28C64B"
@@ -1168,6 +1179,9 @@ pins = [
 ]
 chips = ["MBM28F010"]
 
+# The 24-pin pinout of a 512-byte part, pin by pin from the DIP drawing of
+# each datasheet that uses it: 28C04A.pdf p.1, UPD28C04.pdf p.1 and
+# X2804A.pdf p.1.
 [[pinout]]
 id = "MC28C04A"
 cite = "Memory_Datasheets/44/28C04A.pdf p.1 Pin Configurations (DIP)"
@@ -1176,7 +1190,7 @@ pins = [
     "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
     "DQ7", "CE", "NC", "OE", "WE", "NC", "A8", "VCC",
 ]
-chips = ["28C04A", "28C04AF"]
+chips = ["28C04A", "28C04AF", "UPD28C04", "X2804A", "X2804AI"]
 
 # The 24-pin pinout of a 2 KB part, pin by pin from the DIP drawing of each
 # datasheet that uses it: 28C16A.pdf p.1, AT28C16.pdf p.1 and X2816A.pdf
@@ -1189,7 +1203,7 @@ pins = [
     "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
     "DQ7", "CE", "A10", "OE", "WE", "A9", "A8", "VCC",
 ]
-chips = ["28C16A"]
+chips = ["28C16A", "28C16AF"]
 
 [[pinout]]
 id = "MX26C1000A"

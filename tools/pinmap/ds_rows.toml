@@ -46,6 +46,10 @@ id = "28C16A"
 chip = "28C16A"
 
 [[row]]
+id = "28C16AF"
+chip = "28C16AF"
+
+[[row]]
 id = "A29001T"
 chip = "A29001T"
 
@@ -178,12 +182,24 @@ id = "AT28C16"
 chip = "AT28C16"
 
 [[row]]
+id = "AT28C16E"
+chip = "AT28C16E"
+
+[[row]]
 id = "AT28C17"
 chip = "AT28C17"
 
 [[row]]
+id = "AT28C17E"
+chip = "AT28C17E"
+
+[[row]]
 id = "AT28C256"
 chip = "AT28C256"
+
+[[row]]
+id = "AT28C256F"
+chip = "AT28C256F"
 
 [[row]]
 id = "AT28C64"
@@ -192,6 +208,10 @@ chip = "AT28C64"
 [[row]]
 id = "AT28C64B"
 chip = "AT28C64B"
+
+[[row]]
+id = "AT28C64E"
+chip = "AT28C64E"
 
 [[row]]
 id = "AT29C010A"
@@ -284,6 +304,10 @@ chip = "BQ4014YMA(RW)"
 [[row]]
 id = "CAT28C256"
 chip = "CAT28C256"
+
+[[row]]
+id = "CAT28C512"
+chip = "CAT28C512"
 
 [[row]]
 id = "CAT28C64B"
@@ -734,6 +758,10 @@ id = "UPD2764"
 chip = "UPD2764"
 
 [[row]]
+id = "UPD28C04"
+chip = "UPD28C04"
+
+[[row]]
 id = "V29C51002B"
 chip = "V29C51002B"
 
@@ -766,6 +794,10 @@ id = "W49F002U"
 chip = "W49F002U"
 
 [[row]]
+id = "X2804A"
+chip = "X2804A"
+
+[[row]]
 id = "X2816A"
 chip = "X2816A"
 
@@ -776,6 +808,18 @@ chip = "X2864AP"
 [[row]]
 id = "X28C256"
 chip = "X28C256"
+
+[[same_spec]]
+chip = "AT28C010E"
+as = "AT28C010"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/31/AT28C010.pdf p.10, p.11: one datasheet for both parts; the E option changes only the endurance (100K cycles), the write time stays 10 ms"
+
+[[same_spec]]
+chip = "AT28C256E"
+as = "AT28C256"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "AT28C256.pdf p.21, p.29: one datasheet for both parts; the E option changes only the endurance (100K cycles at 10 ms)"
 
 [[same_spec]]
 chip = "DS1245Y"
@@ -800,3 +844,9 @@ chip = "M48T59Y"
 as = "M48T59"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T59.pdf p.2, p.4-5, p.9, p.12-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
+
+[[same_spec]]
+chip = "X2804AI"
+as = "X2804A"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/44/X2804A.pdf p.1, p.2, p.3, p.4: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings; the I part has a wider temperature and VCC range"
