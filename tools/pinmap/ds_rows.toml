@@ -810,12 +810,20 @@ id = "V29C51002T"
 chip = "V29C51002T"
 
 [[row]]
+id = "W27C010"
+chip = "W27C010"
+
+[[row]]
 id = "W27C020"
 chip = "W27C020"
 
 [[row]]
 id = "W27C512"
 chip = "W27C512"
+
+[[row]]
+id = "W27E040"
+chip = "W27E040"
 
 [[row]]
 id = "W29C020C"
@@ -896,3 +904,15 @@ chip = "TMS27PC040"
 as = "TMS27C040"
 ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
 cite = "Memory_Datasheets/47/TMS27C040.pdf p.1, p.2: the same data sheet and the same modes"
+
+[[same_spec]]
+chip = "W27E010"
+as = "W27C010"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/W27E010.pdf p.3 Table of Operating Modes, p.7, p.10, p.11: the W27C010 modes, codes DAh 01h, timings and algorithms"
+
+[[same_spec]]
+chip = "W27E020"
+as = "W27C020"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/W27E020.pdf p.3 Table of Operating Modes, p.7, p.10, p.11: the W27C020 modes, codes DAh 85h, timings and algorithms"
