@@ -1,10 +1,11 @@
 # The operations of the firmware datasheet suites, for each protocol, and the
 # chip database facts that a test of each operation depends on.
 #
-# tools/dsgroups/ds_groups.py puts each chip database row in one group for
-# each operation of its protocol. Two rows are in the same group when the
-# facts of the operation's key are equal. The suites run each operation once
-# for each group (firestarter_fw test/native/avr/_shared/ds_groups.json).
+# tools/dsgroups/ds_groups.py puts each chip name of the database in one group
+# for each operation of its protocol. Two names are in the same group when the
+# facts of the operation's key are equal and they have the same datasheet
+# model (tools/pinmap/ds_rows.toml). The suites run the tests of each group
+# with a model (firestarter_fw test/native/avr/_shared/ds_groups.json).
 #
 # [keys]  each key names facts of the row. A fact is a value that the host
 #         sends (firestarter_app EpromDatabase.convert_to_programmer), else a
@@ -103,6 +104,13 @@ sram = [
     "non-volatile",
     "needs-force",
 ]
+# The pin map of the row against the DIP pinout of the datasheet.
+pins = [
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+]
 # A chip-ID check, with the chip-ID voltage of operation-voltages.
 chip_id = [
     "algorithm",
@@ -125,6 +133,7 @@ chip_erase = "write"
 check_chip_id = "chip_id"
 lock_status = "status"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x06"]
 write = "write"
@@ -134,6 +143,7 @@ sector_erase = "write"
 chip_id = "chip_id"
 lock_status = "status"
 read = "read_id"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x07"]
 write = "write"
@@ -142,6 +152,7 @@ write_at_25us = "write"
 check_chip_id = "chip_id"
 erase = "write"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x08"]
 write = "write"
@@ -150,10 +161,12 @@ write_at_25us = "write"
 check_chip_id = "chip_id"
 erase = "write"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x0B"]
 write = "write"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x0D"]
 write = "eeprom28c"
@@ -161,11 +174,13 @@ erase = "eeprom28c"
 sdp_lock = "eeprom28c"
 sdp_unlock = "eeprom28c"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x0E"]
 write_read = "sram"
 write = "sram"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x10"]
 write = "write"
@@ -173,18 +188,22 @@ erase = "write"
 boot_block_write = "write"
 check_chip_id = "chip_id"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x27"]
 write_read = "sram"
 write = "sram"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x28"]
 write_read = "sram"
 write = "sram"
 read = "read"
+pin_map_matches_the_datasheet = "pins"
 
 [ops."0x29"]
 write_read = "sram"
 write = "sram"
 read = "read"
+pin_map_matches_the_datasheet = "pins"

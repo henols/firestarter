@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Generate the chip groups of the firmware datasheet suites from the CLI chip database.
 
-Each row of the firestarter_app chip database that the host can program goes
-into one group for each operation of its protocol (tools/dsgroups/ds_ops.toml).
-Two rows are in the same group of an operation when the database facts of the
-operation's key are equal: the host sends them the same command and makes the
-same decisions for them. A row can be in a different group for each operation.
+Each chip name of a firestarter_app chip database row goes into one group
+for each operation of its protocol (tools/dsgroups/ds_ops.toml). All members
+of a group have the same specs for the tests of the operation, so each result
+applies to every member. Two names are in the same group of an operation when
+the database facts of the operation's key are equal (the host sends them the
+same command and makes the same decisions for them) and they have the same
+datasheet model. A name can be in a different group for each operation.
 
 The facts of a row are the values that the host sends
 (EpromDatabase.convert_to_programmer), the other fields of its database record
@@ -13,18 +15,28 @@ The facts of a row are the values that the host sends
 "needs-force" (true when the operating VCC is below what the shield supplies:
 the CLI then runs the row only with --force, and sends FLAG_FORCE).
 
-The suites (firestarter_fw test/native/avr/test_ds_*) run each operation once
-for each group, on a part of the group that has a datasheet model. A member
-whose row is a row of tools/pinmap/ds_rows.toml has "hosts": ["<id>", ...],
-the HOST_<id> rows of _shared/host_pin_maps.h. A part of a suite with one of
-these host rows is a model of the group. The suites send no FLAG_FORCE, so a
-row of ds_rows.toml must not need --force.
+The datasheet model of a name is the row of tools/pinmap/ds_rows.toml whose
+chip name selects that name, on each database row with the name. A name with
+a mode annotation ("DS1230AB(RW)") has the model of the name without it, when
+the CLI resolves that name to the same row. Such a
+member has "hosts": ["<id>"], the HOST_<id> row of _shared/host_pin_maps.h,
+and the key of its groups has "model": "<id>". A group has at most one model,
+and a model has one group for each operation. The suites (firestarter_fw
+test/native/avr/test_ds_*) run the tests of each group with a model on the
+part of the suite with that host row. A name that no ds_rows.toml chip name
+selects (an alias with no model), or that two select (one name for two
+datasheets), has no model: it is only in groups without a model, and those
+groups have no test. The suites send no FLAG_FORCE, so a row of ds_rows.toml
+must not need --force.
+
+A row that the CLI refuses (ChipNotImplementedError) is in groups too: the
+suites show what the firmware does with it.
 
 A member lists each name that the CLI takes for the row: each alias, an alias
 that also selects rows that program differently as ALIAS@MANUFACTURER, and an
 alias without its mode annotation ("DS1230AB" for "DS1230AB(RW)") when the CLI
 resolves that name to this row. Each chip name of ds_rows.toml must be a member
-name of its row, when the CLI can program the row.
+name of its row.
 
 The firmware reader (ds_groups.h) reads printable ASCII only. A name or a value
 with another character stops the generator.
@@ -187,10 +199,9 @@ def row_facts(db, data: dict) -> dict:
     return facts
 
 
-def host_rows(db, spec_rows: list[dict]) -> dict[int, list[str]]:
-    """The ds_rows.toml ids of each database row that a datasheet suite
-    models, keyed by the id() of the row. Two ids can select the same row."""
-    hosts: dict[int, list[str]] = {}
+def check_host_rows(db, spec_rows: list[dict]) -> None:
+    """Each chip name of ds_rows.toml must select a database row that the CLI
+    runs without --force: the suites send no FLAG_FORCE."""
     for row in spec_rows:
         config, manufacturer = db.get_eprom_config(row["chip"])
         if config is None:
@@ -201,22 +212,33 @@ def host_rows(db, spec_rows: list[dict]) -> dict[int, list[str]]:
                 "what the shield supplies). The suites send no FLAG_FORCE, so "
                 "they cannot test it as the CLI runs it."
             )
-        hosts.setdefault(id(config), []).append(row["id"])
-    return hosts
+
+
+def model_of(name: str, host_chips: dict[str, str]) -> str | None:
+    """The ds_rows.toml id whose datasheet model has the specs of the member
+    `name`: the one host row whose chip name selects `name`. The model belongs
+    to the part number, so it applies on each database row that has the name.
+    None when no host chip name selects it (an alias with no model), or when
+    two do (one name for two datasheets)."""
+    models = [host for host, chip in host_chips.items() if chip_matches(name, chip)]
+    return models[0] if len(models) == 1 else None
 
 
 def check_host_names(spec_rows: list[dict], groups: list[dict]) -> None:
     """Each chip name of ds_rows.toml must select a member with its host id,
-    so that -c of the suites selects the row. A row that the CLI cannot
-    program is in no group: its tests run for the part only."""
+    so that -c of the suites selects the row and its tests run. A chip name
+    of two rows (one name for two datasheets) gives its names no model: those
+    rows have no member and no test."""
     for row in spec_rows:
+        if sum(other["chip"] == row["chip"] for other in spec_rows) > 1:
+            continue
         names = [
             member["chip"]
             for group in groups
             for member in group["members"]
             if row["id"] in member.get("hosts", [])
         ]
-        if names and not any(chip_matches(name, row["chip"]) for name in names):
+        if not any(chip_matches(name, row["chip"]) for name in names):
             raise SpecError(
                 f"{HOST_SPEC}: {row['chip']!r} is not a member name of row "
                 f"{row['id']!r}, so -c of the suites cannot select it"
@@ -235,7 +257,8 @@ def build(app_root: Path, spec_path: Path) -> dict:
     db = EpromDatabase(skip_local_override=True)
     ambiguous = db._ambiguous_aliases()
     spec_rows = ds_pin_maps.load_spec(HOST_SPEC)
-    hosts = host_rows(db, spec_rows)
+    check_host_rows(db, spec_rows)
+    host_chips = {row["id"]: row["chip"] for row in spec_rows}
 
     groups: dict[tuple[int, str, str], list[dict]] = {}
     for manufacturer, ics in db.proms.items():
@@ -253,17 +276,29 @@ def build(app_root: Path, spec_path: Path) -> dict:
                     db,
                     force=True,
                 )
-            except (ChipNotFoundError, ChipNotImplementedError):
+            except ChipNotImplementedError:
+                pass
+            except ChipNotFoundError:
                 continue
             facts = row_facts(db, data)
-            row_hosts = hosts.get(id(ic_config), [])
-            members = [{"chip": name, "hosts": row_hosts} for name in names]
-            for op, key_name in ops[protocol].items():
-                key = {fact: facts[fact] for fact in keys[key_name] if fact in facts}
-                text = json.dumps(key, sort_keys=True, separators=(",", ":"))
-                groups.setdefault((protocol, op, text), []).extend(members)
+            for name in names:
+                model = model_of(name, host_chips)
+                bare = MODE.sub("", name).strip()
+                if model is None and bare != name and bare in names:
+                    # The CLI resolves the bare name to this row: one part.
+                    model = model_of(bare, host_chips)
+                member = {"chip": name, "hosts": [model] if model else []}
+                for op, key_name in ops[protocol].items():
+                    key = {
+                        fact: facts[fact] for fact in keys[key_name] if fact in facts
+                    }
+                    if model:
+                        key["model"] = model
+                    text = json.dumps(key, sort_keys=True, separators=(",", ":"))
+                    groups.setdefault((protocol, op, text), []).append(member)
 
     out = []
+    model_groups: set[tuple[int, str, str]] = set()
     for (protocol, op, text), members in groups.items():
         unique: dict[str, set[str]] = {}
         for member in members:
@@ -274,6 +309,18 @@ def build(app_root: Path, spec_path: Path) -> dict:
             if unique[chip]:
                 member["hosts"] = sorted(unique[chip])
             members.append(member)
+        models = {host for member in members for host in member.get("hosts", [])}
+        if len(models) > 1:
+            raise SpecError(
+                f"the {op} group of {members[0]['chip']!r} has the models {sorted(models)}"
+            )
+        for model in models:
+            if (protocol, op, model) in model_groups:
+                raise SpecError(
+                    f"the model {model!r} is in two {op} groups: rows with the name and "
+                    "different facts. One test cannot stand for both."
+                )
+            model_groups.add((protocol, op, model))
         out.append(
             {
                 "id": f"{op}:{members[0]['chip']}",
