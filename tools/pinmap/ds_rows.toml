@@ -20,6 +20,11 @@
 #
 # The generator stops when the row facts of the part and of `as` differ, and
 # when the part needs --force. The suites run the tests of a model in the group of `as`, with the tests of `as`.
+#
+# A (TEST) name is the protocol 0x29 row of the part that its (RW) name gives
+# on protocol 0x0E. "TEST" is a database row label, not a mode of the part. The
+# row of a (TEST) name uses the spec of the datasheet of the part, as the row of
+# its (RW) name does.
 
 [[row]]
 id = "2716"
@@ -799,7 +804,7 @@ cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for bot
 chip = "DS1245Y(TEST)"
 as = "DS1245AB_TEST"
 ops = ["write_read", "write", "read"]
-cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
+cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.1, p.2, p.3, p.8: DS1245Y(TEST) and DS1245AB(TEST) are the DS1245Y and the DS1245AB on their protocol 0x29 rows. One datasheet for both parts, with one pin assignment, one mode table and one table of AC timings. The datasheet has no test mode"
 
 [[same_spec]]
 chip = "M48T12"

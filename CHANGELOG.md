@@ -105,8 +105,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover the AT49F001 and AT49F001A families and the AMIC
   A29001T and A29001U, and the 28C04A and 28C04AF EEPROMs. `tools/dsgroups/ds_coverage.py`
   reports which chip names the suites test.
-- **Firmware:** the datasheet suites cover the protocol 0x29 rows BQ4013YMA(TEST),
-  BQ4014YMA(TEST), DS1245AB(TEST) and DS1245Y(TEST), with the datasheets of their (RW) rows.
+- **Firmware:** the SRAM datasheet suite runs write_read and read on the protocol 0x29 rows
+  BQ4013YMA(TEST), BQ4014YMA(TEST) and DS1245AB(TEST), with the BQ4013, BQ4014 and DS1245Y/AB
+  datasheet specs. DS1245Y(TEST) is in the groups of DS1245AB(TEST).
 
 ### Changed
 
