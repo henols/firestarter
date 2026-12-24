@@ -94,8 +94,16 @@ id = "AM2732B"
 chip = "AM2732B"
 
 [[row]]
+id = "AM27C010"
+chip = "AM27C010"
+
+[[row]]
 id = "AM27C020"
 chip = "AM27C020"
+
+[[row]]
+id = "AM27C040"
+chip = "AM27C040"
 
 [[row]]
 id = "AM27C080"
@@ -112,6 +120,10 @@ chip = "AM27C256"
 [[row]]
 id = "AM27C64"
 chip = "AM27C64"
+
+[[row]]
+id = "AM27H010"
+chip = "AM27H010"
 
 [[row]]
 id = "AM28F010"

@@ -164,6 +164,17 @@ pins = [
 chips = ["AM2732B"]
 
 [[pinout]]
+id = "AM27C010"
+cite = "Memory_Datasheets/47/AM27C010.pdf p.2 CONNECTION DIAGRAMS (DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["AM27C010"]
+
+[[pinout]]
 id = "AM27C020"
 cite = "Memory_Datasheets/24/AM27C020.pdf p.2 CONNECTION DIAGRAMS (DIP)"
 pins = [
@@ -173,6 +184,17 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
 ]
 chips = ["AM27C020"]
+
+[[pinout]]
+id = "AM27C040"
+cite = "Memory_Datasheets/47/AM27C040.pdf p.2 CONNECTION DIAGRAMS (DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE/PGM", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["AM27C040"]
 
 [[pinout]]
 id = "AM27C080"
@@ -217,6 +239,17 @@ pins = [
     "A8", "NC", "PGM", "VCC",
 ]
 chips = ["AM27C64"]
+
+[[pinout]]
+id = "AM27H010"
+cite = "Memory_Datasheets/47/AM27H010.pdf p.2 CONNECTION DIAGRAMS (DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["AM27H010"]
 
 # 28F010.pdf p.3 Figure 2 28F010 Pin Configurations (P28F010 32-lead PDIP).
 # Memory_Datasheets/35/AM28F010.pdf p.3 Connection Diagrams (PDIP).
