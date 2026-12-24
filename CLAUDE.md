@@ -62,6 +62,11 @@ python3 tools/catalog/codegen.py --catalog tools/catalog/messages.toml --check  
 `tools/pinmap/ds_rows.toml`. Run `tools/pinmap/sync_to_subrepos.sh --verify` before each gitlink
 PR: drift means an app pin map change that the firmware suites do not have yet.
 
+`tools/dsgroups/sync_to_subrepos.sh` writes the chip groups of the firmware datasheet tests
+(`test/native/avr/_shared/ds_groups.json`) from the app chip database and
+`tools/dsgroups/ds_ops.toml`. Run its `--verify` before each gitlink PR too. The firmware release
+job runs `ds_groups.py --check` and stops on drift.
+
 In `tools/protocol/`, `codegen.py` makes the command frame, and `eprom_rows.py` and
 `protocols.py` make the other two outputs. Each takes `--spec <toml> --check`.
 

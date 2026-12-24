@@ -184,6 +184,18 @@ def render(rows: list[dict]) -> str:
             f"    pin_map({{{lines}}}, 0x{row['rw']:02X}, 0x{row['vpp']:02X}, 0x{row['mask']:X}u)}};"
         )
         out.append("")
+    out.append("/* Each HOST_<id> with its id, as the chip groups name it")
+    out.append(' * (_shared/ds_groups.json, "host"). */')
+    out.append("struct HostRowId {")
+    out.append("    const char* id;")
+    out.append("    const HostRow* row;")
+    out.append("};")
+    out.append("")
+    out.append("static const HostRowId kHostRows[] = {")
+    for row in rows:
+        out.append(f'    {{"{row["id"]}", &HOST_{row["id"]}}},')
+    out.append("};")
+    out.append("")
     return "\n".join(out)
 
 

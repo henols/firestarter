@@ -1,0 +1,190 @@
+# The operations of the firmware datasheet suites, for each protocol, and the
+# chip database facts that a test of each operation depends on.
+#
+# tools/dsgroups/ds_groups.py puts each chip database row in one group for
+# each operation of its protocol. Two rows are in the same group when the
+# facts of the operation's key are equal. The suites run each operation once
+# for each group (firestarter_fw test/native/avr/_shared/ds_groups.json).
+#
+# [keys]  each key names facts of the row. A fact is a value that the host
+#         sends (firestarter_app EpromDatabase.convert_to_programmer), else a
+#         field of the database record (EpromDatabase._map_data). Two more
+#         facts: "pinout" is the pinout key of the row, and "needs-force" is
+#         true when the CLI runs the row only with --force (VCC below the 5V
+#         of the shield), so the host sends FLAG_FORCE. A fact that the row
+#         does not have is left out of the key.
+# [ops]   for each protocol (hex), each operation name of the suites and the
+#         key that it uses. The names are the operation names of the suites:
+#         test_<part>_<operation>.
+#
+# A key names each fact that changes the command, or a decision of the host
+# or the firmware, for the operation. To test two rows of a group apart, give
+# the operation a key with the fact that makes them different.
+
+[keys]
+# A read with no chip-ID check.
+read = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+]
+# A read that checks the chip ID first (0x06). FLAG_FORCE makes a
+# mismatch a warning.
+read_id = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "chip-id",
+    "needs-force",
+]
+# A protection status read: no chip-ID check.
+status = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "vpp_mv",
+    "pulse-delay",
+    "page-size",
+    "flags",
+]
+# A write or an erase. The firmware checks the chip ID first, and
+# FLAG_FORCE makes a mismatch a warning. An erase uses the erase voltage of
+# operation-voltages.
+write = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "vpp_mv",
+    "pulse-delay",
+    "page-size",
+    "flags",
+    "chip-id",
+    "operation-voltages",
+    "needs-force",
+]
+# A 0x0D write, erase or SDP command. For a part without SDP
+# (protect-on-after false), the host skips the SDP unlock of a write and
+# refuses the SDP commands.
+eeprom28c = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "vpp_mv",
+    "pulse-delay",
+    "page-size",
+    "flags",
+    "chip-id",
+    "operation-voltages",
+    "needs-force",
+    "protect-on-after",
+]
+# An SRAM write. A non-volatile part gets write_read and a volatile part
+# gets write, and the host asks before it overwrites a non-volatile part.
+sram = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "vpp_mv",
+    "pulse-delay",
+    "page-size",
+    "flags",
+    "non-volatile",
+    "needs-force",
+]
+# A chip-ID check, with the chip-ID voltage of operation-voltages.
+chip_id = [
+    "algorithm",
+    "pin-count",
+    "pinout",
+    "memory-size",
+    "bus-config",
+    "vpp_mv",
+    "pulse-delay",
+    "page-size",
+    "flags",
+    "chip-id",
+    "operation-voltages",
+    "needs-force",
+]
+
+[ops."0x05"]
+write = "write"
+chip_erase = "write"
+check_chip_id = "chip_id"
+lock_status = "status"
+read = "read"
+
+[ops."0x06"]
+write = "write"
+chip_erase = "write"
+slow_chip_erase = "write"
+sector_erase = "write"
+chip_id = "chip_id"
+lock_status = "status"
+read = "read_id"
+
+[ops."0x07"]
+write = "write"
+write_in_page_7 = "write"
+write_at_25us = "write"
+check_chip_id = "chip_id"
+erase = "write"
+read = "read"
+
+[ops."0x08"]
+write = "write"
+write_in_page_7 = "write"
+write_at_25us = "write"
+check_chip_id = "chip_id"
+erase = "write"
+read = "read"
+
+[ops."0x0B"]
+write = "write"
+read = "read"
+
+[ops."0x0D"]
+write = "eeprom28c"
+erase = "eeprom28c"
+sdp_lock = "eeprom28c"
+sdp_unlock = "eeprom28c"
+read = "read"
+
+[ops."0x0E"]
+write_read = "sram"
+write = "sram"
+read = "read"
+
+[ops."0x10"]
+write = "write"
+erase = "write"
+boot_block_write = "write"
+check_chip_id = "chip_id"
+read = "read"
+
+[ops."0x27"]
+write_read = "sram"
+write = "sram"
+read = "read"
+
+[ops."0x28"]
+write_read = "sram"
+write = "sram"
+read = "read"
+
+[ops."0x29"]
+write_read = "sram"
+write = "sram"
+read = "read"
