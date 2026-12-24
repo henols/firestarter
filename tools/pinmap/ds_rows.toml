@@ -182,6 +182,14 @@ id = "AT27C011"
 chip = "AT27C011"
 
 [[row]]
+id = "AT27C020"
+chip = "AT27C020"
+
+[[row]]
+id = "AT27C040"
+chip = "AT27C040"
+
+[[row]]
 id = "AT28C010"
 chip = "AT28C010"
 
