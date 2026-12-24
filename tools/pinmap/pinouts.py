@@ -50,7 +50,9 @@ class SpecError(Exception):
 
 def _check_text(path: Path, where: str, value) -> None:
     if not isinstance(value, str) or not value or not value.isascii() or '"' in value:
-        raise SpecError(f"{path}: {where} must be a non-empty ASCII string without '\"'")
+        raise SpecError(
+            f"{path}: {where} must be a non-empty ASCII string without '\"'"
+        )
     if "\\" in value:
         raise SpecError(f"{path}: {where} must not hold a backslash")
 
@@ -58,7 +60,9 @@ def _check_text(path: Path, where: str, value) -> None:
 def load_socket(path: Path, socket: dict) -> dict:
     keys = set(socket)
     if keys != SOCKET_KEYS:
-        raise SpecError(f"{path}: [socket] must have exactly the keys {sorted(SOCKET_KEYS)}")
+        raise SpecError(
+            f"{path}: [socket] must have exactly the keys {sorted(SOCKET_KEYS)}"
+        )
     _check_text(path, "[socket] cite", socket["cite"])
     lines = socket["line"]
     if len(lines) != SOCKET_PINS:
@@ -66,9 +70,13 @@ def load_socket(path: Path, socket: dict) -> dict:
     used = set()
     for index, line in enumerate(lines, start=1):
         if not isinstance(line, int) or not (line == NO_LINE or 0 <= line < 32):
-            raise SpecError(f"{path}: socket pin {index}: line {line!r} is not -1 or 0..31")
+            raise SpecError(
+                f"{path}: socket pin {index}: line {line!r} is not -1 or 0..31"
+            )
         if line != NO_LINE and line in used:
-            raise SpecError(f"{path}: socket pin {index}: line {line} is given two times")
+            raise SpecError(
+                f"{path}: socket pin {index}: line {line} is given two times"
+            )
         used.add(line)
     nets = {}
     for key, net in socket["net"].items():
@@ -78,7 +86,11 @@ def load_socket(path: Path, socket: dict) -> dict:
         if lines[int(key) - 1] != NO_LINE:
             raise SpecError(f"{path}: socket pin {key} has a bus line and a fixed net")
         nets[int(key)] = net
-    return {"cite": socket["cite"], "line": list(lines), "net": dict(sorted(nets.items()))}
+    return {
+        "cite": socket["cite"],
+        "line": list(lines),
+        "net": dict(sorted(nets.items())),
+    }
 
 
 def load_pinouts(path: Path, entries: list) -> list[dict]:
@@ -100,21 +112,29 @@ def load_pinouts(path: Path, entries: list) -> list[dict]:
             or not ident.isascii()
             or ident.upper() != ident
         ):
-            raise SpecError(f"{path}: PINOUT_{ident} must be an upper-case C identifier")
+            raise SpecError(
+                f"{path}: PINOUT_{ident} must be an upper-case C identifier"
+            )
         if ident in seen:
             raise SpecError(f"{path}: id {ident!r} is given two times")
         if ident < previous:
-            raise SpecError(f"{path}: ids must be sorted; {ident!r} comes after {previous!r}")
+            raise SpecError(
+                f"{path}: ids must be sorted; {ident!r} comes after {previous!r}"
+            )
         seen.add(ident)
         previous = ident
         _check_text(path, f"{ident} cite", entry["cite"])
         pins = entry["pins"]
         if len(pins) not in PACKAGES:
-            raise SpecError(f"{path}: {ident}: {len(pins)} pins; a package has 24, 28 or 32")
+            raise SpecError(
+                f"{path}: {ident}: {len(pins)} pins; a package has 24, 28 or 32"
+            )
         for number, name in enumerate(pins, start=1):
             _check_text(path, f"{ident} pin {number}", name)
             if any(not token for token in name.split("/")):
-                raise SpecError(f"{path}: {ident} pin {number}: empty token in {name!r}")
+                raise SpecError(
+                    f"{path}: {ident} pin {number}: empty token in {name!r}"
+                )
         window = entry.get("window", 0)
         if not isinstance(window, int) or window < 0:
             raise SpecError(f"{path}: {ident}: window must be a byte count")
@@ -182,7 +202,11 @@ def render_header(socket: dict, pinouts: list[dict]) -> str:
             for line in socket["line"][first : first + 8]
         ]
         out.append(f"    {', '.join(cells)}, /* socket {first + 1}..{first + 8} */")
-    out += ["};", "", "/* The fixed net of each socket pin (index 1..32), nullptr for a bus line. */"]
+    out += [
+        "};",
+        "",
+        "/* The fixed net of each socket pin (index 1..32), nullptr for a bus line. */",
+    ]
     out.append("static const char* const kSocketNet[33] = {")
     out.append("    nullptr,")
     for first in range(1, SOCKET_PINS + 1, 8):
