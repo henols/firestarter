@@ -748,23 +748,23 @@ chip = "X28C256"
 [[same_spec]]
 chip = "DS1245Y"
 as = "DS1245AB"
-ops = ["write_read", "write", "read", "pin_map_matches_the_datasheet"]
+ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
 
 [[same_spec]]
 chip = "M48T12"
 as = "M48T02"
-ops = ["write_read", "write", "read", "pin_map_matches_the_datasheet"]
+ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T02.pdf p.6, p.8, p.11-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
 
 [[same_spec]]
 chip = "M48T18"
 as = "M48T08"
-ops = ["write_read", "write", "read", "pin_map_matches_the_datasheet"]
+ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T08.pdf p.4, p.8, p.11, p.14-17: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
 
 [[same_spec]]
 chip = "M48T59Y"
 as = "M48T59"
-ops = ["write_read", "write", "read", "pin_map_matches_the_datasheet"]
+ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T59.pdf p.2, p.4-5, p.9, p.12-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
