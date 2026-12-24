@@ -105,6 +105,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover the AT49F001 and AT49F001A families and the AMIC
   A29001T and A29001U, and the 28C04A and 28C04AF EEPROMs. `tools/dsgroups/ds_coverage.py`
   reports which chip names the suites test.
+- **Firmware:** the 0x27 datasheet suite has a part for each datasheet of DS1220(TEST), the DS1220AB
+  and the DS1220Y. Until the database names each datasheet separately, these parts fail with
+  `no chip group`.
 
 ### Changed
 

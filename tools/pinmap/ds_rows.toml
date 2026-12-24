@@ -302,8 +302,16 @@ id = "DS1220AB"
 chip = "DS1220(RW)"
 
 [[row]]
+id = "DS1220AB_TEST"
+chip = "DS1220(TEST)"
+
+[[row]]
 id = "DS1220Y"
 chip = "DS1220(RW)"
+
+[[row]]
+id = "DS1220Y_TEST"
+chip = "DS1220(TEST)"
 
 [[row]]
 id = "DS1225AB"
