@@ -596,7 +596,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "WE", "NC", "A15", "VCC",
 ]
-chips = ["BQ4013YMA(RW)"]
+chips = ["BQ4013YMA(RW)", "BQ4013YMA(TEST)"]
 
 [[pinout]]
 id = "BQ4014"
@@ -607,7 +607,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "WE", "A17", "A15", "VCC",
 ]
-chips = ["BQ4014YMA(RW)"]
+chips = ["BQ4014YMA(RW)", "BQ4014YMA(TEST)"]
 
 [[pinout]]
 id = "CAT28C256"
@@ -716,7 +716,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "WE", "NC", "A15", "VCC",
 ]
-chips = ["DS1245AB(RW)", "DS1245Y(RW)"]
+chips = ["DS1245AB(RW)", "DS1245AB(TEST)", "DS1245Y(RW)", "DS1245Y(TEST)"]
 
 # Memory_Datasheets/17/EN29F010.pdf p.4 Figure 2 PDIP.
 [[pinout]]

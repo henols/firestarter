@@ -278,8 +278,16 @@ id = "BQ4013Y"
 chip = "BQ4013YMA(RW)"
 
 [[row]]
+id = "BQ4013Y_TEST"
+chip = "BQ4013YMA(TEST)"
+
+[[row]]
 id = "BQ4014Y"
 chip = "BQ4014YMA(RW)"
+
+[[row]]
+id = "BQ4014Y_TEST"
+chip = "BQ4014YMA(TEST)"
 
 [[row]]
 id = "CAT28C256"
@@ -324,6 +332,10 @@ chip = "DS1230Y"
 [[row]]
 id = "DS1245AB"
 chip = "DS1245AB(RW)"
+
+[[row]]
+id = "DS1245AB_TEST"
+chip = "DS1245AB(TEST)"
 
 [[row]]
 id = "DS1245Y"
@@ -780,6 +792,12 @@ chip = "X28C256"
 [[same_spec]]
 chip = "DS1245Y"
 as = "DS1245AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
+
+[[same_spec]]
+chip = "DS1245Y(TEST)"
+as = "DS1245AB_TEST"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
 
