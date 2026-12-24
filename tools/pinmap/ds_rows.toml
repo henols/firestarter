@@ -422,12 +422,20 @@ id = "M27C1001"
 chip = "M27C1001"
 
 [[row]]
+id = "M27C2001"
+chip = "M27C2001"
+
+[[row]]
 id = "M27C256B"
 chip = "M27C256B"
 
 [[row]]
 id = "M27C256B_2"
 chip = "M27C256B(2)"
+
+[[row]]
+id = "M27C4001"
+chip = "M27C4001"
 
 [[row]]
 id = "M27C512"
