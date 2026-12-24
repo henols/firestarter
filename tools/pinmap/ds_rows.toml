@@ -790,8 +790,8 @@ cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for bot
 [[same_spec]]
 chip = "HN482764G-3"
 as = "HN482764G"
-ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
-cite = "Memory_Datasheets/47/HN482764G.pdf p.1-4: one datasheet for HN482764G-2, HN482764G and HN482764G-3, with one pin arrangement, one mode table and one table of programming timings; the grades differ in read access time only"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/HN482764G.pdf p.1-4: one datasheet for HN482764G-2, HN482764G and HN482764G-3, with one pin arrangement, one mode table and one table of programming timings; the grades differ in the read AC values tACC, tCE, tOE and tDF (p.2)"
 
 [[same_spec]]
 chip = "M48T12"
