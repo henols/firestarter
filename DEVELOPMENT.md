@@ -120,6 +120,19 @@ job runs the same check (`ds_groups.py --check`) for a beta or a stable tag, and
 
 `FS_ROOT` and `FA_ROOT` set other paths for the two sub-repositories, for example worktrees.
 
+`tools/dsgroups/ds_coverage.py` reads the generated groups and tells, for each chip name and
+operation, whether a suite tests it. `tested`: the group has a datasheet model. `coverable`: a
+group with a model has the same facts, so a `[[same_spec]]` entry can put the name into it.
+`needs-force`: the row needs `--force`, so no model can have it. `untested`: the name needs a
+model of its own. `--app` marks the names that the datasheet library lists in `Missing.txt`.
+It writes nothing.
+
+```bash
+python3 tools/dsgroups/ds_coverage.py --groups firestarter_fw/test/native/avr/_shared/ds_groups.json \
+    --app firestarter_app --summary            # the counts only
+python3 tools/dsgroups/ds_coverage.py --groups ... --names names.txt   # only these names
+```
+
 The CLI also has its own generators: `tools/build_db.py` for the chip database and
 `tools/gen_sdp_bus_config.py` for a firmware test header. The CLI
 [DEVELOPMENT.md](https://github.com/henols/firestarter_app/blob/main/DEVELOPMENT.md) tells you how
