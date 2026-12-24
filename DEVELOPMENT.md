@@ -40,6 +40,7 @@ not have the generators.
 | `tools/protocol/protocols.toml` | `include/proto_constants.h` | `firestarter/protocols.py` |
 | `tools/pinmap/ds_rows.toml` and the CLI chip database | `test/native/avr/_shared/host_pin_maps.h` | none |
 | `tools/dsgroups/ds_ops.toml` and the CLI chip database | `test/native/avr/_shared/ds_groups.json` | none |
+| `tools/pinmap/pinouts.toml` | `test/native/avr/_shared/ds_pinouts.h` | `tests/golden/datasheet_pinouts.json` |
 
 To change one of them:
 
@@ -74,6 +75,22 @@ Run `--verify` before each gitlink pull request. A pin map change in the CLI sho
 Then run the sync, commit the header in `firestarter_fw`, and run the datasheet suites. A test
 can start to pass or to fail. `--verify` also fails when a suite builds a pin map by hand without
 the comment `not a host map:` and a reason.
+
+### Datasheet pinouts
+
+`tools/pinmap/pinouts.toml` holds the DIP pinout of each datasheet, pin by pin, with its citation,
+and the socket of the shield (the bus line or the fixed net of each socket pin). Each pinout lists
+the database chip names that it covers in `chips`. `tools/pinmap/sync_pinouts.sh` writes it into
+`test/native/avr/_shared/ds_pinouts.h` in `firestarter_fw`, where the datasheet models take their
+wiring from it, and into `tests/golden/datasheet_pinouts.json` in `firestarter_app`, where
+`tests/test_datasheet_pinouts.py` checks the pin map of each database row that a pinout names. It
+needs `python3` only.
+
+```bash
+tools/pinmap/sync_pinouts.sh            # write the header and the golden file
+tools/pinmap/sync_pinouts.sh --verify   # write nothing; exit 1 on drift
+python3 tools/pinmap/pinouts.py --spec tools/pinmap/pinouts.toml --check   # validate only
+```
 
 ### Chip groups of the datasheet tests
 
