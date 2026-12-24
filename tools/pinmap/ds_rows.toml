@@ -18,8 +18,8 @@
 #   ops   the operations of ds_ops.toml that have the same rules.
 #   cite  the datasheets and the pages that give the same rules.
 #
-# The generator stops when the row facts of the part and of `as` differ. The
-# suites run the tests of a model in the group of `as`, with the tests of `as`.
+# The generator stops when the row facts of the part and of `as` differ, and
+# when the part needs --force. The suites run the tests of a model in the group of `as`, with the tests of `as`.
 
 [[row]]
 id = "2716"

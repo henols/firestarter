@@ -43,9 +43,9 @@ show. For each of these operations the key model of the name is `as`:
 An entry stops the generator when its keys are wrong, when `as` is not an id,
 is `chip` or has an entry of its own for the operation, when a database name
 selects no member without a model, when an operation is not an operation of
-the protocol of `as`, when two entries give one name and one operation, and
-when the row facts of a declared member differ from those of `as` (the
-member is then not in the group of `as`).
+the protocol of `as`, when two entries give one name and one operation, when a
+declared member needs --force, and when the row facts of a declared member
+differ from those of `as` (the member is then not in the group of `as`).
 
 A row that the CLI refuses (ChipNotImplementedError) is in groups too: the
 suites show what the firmware does with it.
@@ -415,6 +415,14 @@ def build(app_root: Path, spec_path: Path, rows_path: Path = HOST_SPEC) -> dict:
                                 f"{entry['as']!r}: {name!r} has protocol "
                                 f"{protocol:#04x}, {entry['as']!r} has "
                                 f"{as_protocol[entry['as']]:#04x}"
+                            )
+                        if facts["needs-force"]:
+                            raise SpecError(
+                                f"{rows_path}: same_spec chip {entry['chip']!r} as "
+                                f"{entry['as']!r}: {name!r} needs --force (its VCC "
+                                "is below what the shield supplies). The suites send "
+                                "no FLAG_FORCE, so they cannot test it as the CLI "
+                                "runs it."
                             )
                         i = same_spec.index(entry)
                         selected[i] = selected.get(i, 0) + 1
