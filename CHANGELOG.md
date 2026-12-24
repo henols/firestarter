@@ -108,6 +108,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
+- **UI:** Erase, Blank check and Chip ID are on only for a chip that supports the operation
+  (`firestarter.api.chip_operations`). A button that is off shows the reason as its tooltip,
+  for example "A UV-EPROM is erased with UV light." It needs `firestarter` 3.3.2b4 or later.
 - **UI:** the chip card shows VCC and VPP on separate lines, and no support status. The info
   view shows the `Cannot program` reason.
 - **UI:** every operation calls `firestarter.api` in a worker thread. The UI no longer runs
