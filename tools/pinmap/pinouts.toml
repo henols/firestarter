@@ -438,6 +438,17 @@ pins = [
 ]
 chips = ["AT27C040"]
 
+[[pinout]]
+id = "AT27C080"
+cite = "Memory_Datasheets/47/AT27C080.pdf p.1 PDIP Top View"
+pins = [
+    "A19", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE/VPP",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["AT27C080"]
+
 # The 32-pin pinout of the AT28C010 (p.1 PDIP) and the AT28C040 (p.1 Side
 # Braze, Flatpack: the datasheet has no PDIP). Pin 1 and pin 30 are NC on the
 # AT28C010, A18 and A17 on the AT28C040.
@@ -1475,6 +1486,28 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
 ]
 chips = ["MX29F022B", "MX29F022T"]
+
+[[pinout]]
+id = "NM27C010"
+cite = "Memory_Datasheets/47/NM27C010.pdf p.2 DIP pin configurations"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["NM27C010"]
+
+[[pinout]]
+id = "NM27C040"
+cite = "Memory_Datasheets/47/NM27C040.pdf p.2 DIP pin configurations"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["NM27C040"]
 
 [[pinout]]
 id = "NMC27C16"

@@ -190,6 +190,10 @@ id = "AT27C040"
 chip = "AT27C040"
 
 [[row]]
+id = "AT27C080"
+chip = "AT27C080"
+
+[[row]]
 id = "AT28C010"
 chip = "AT28C010"
 
@@ -644,6 +648,14 @@ chip = "MX29F022NT"
 [[row]]
 id = "MX29F022T"
 chip = "MX29F022T"
+
+[[row]]
+id = "NM27C010"
+chip = "NM27C010"
+
+[[row]]
+id = "NM27C040"
+chip = "NM27C040"
 
 [[row]]
 id = "NMC27C16"
