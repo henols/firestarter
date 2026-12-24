@@ -554,6 +554,10 @@ id = "MX26C4000"
 chip = "MX26C4000"
 
 [[row]]
+id = "MX27C1000"
+chip = "MX27C1000"
+
+[[row]]
 id = "MX27C1000A"
 chip = "MX27C1000A"
 
