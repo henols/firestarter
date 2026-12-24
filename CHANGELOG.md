@@ -23,6 +23,7 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover the 0x08 EPROM parts ST M27C2001 and M27C4001, AMD
   AM27C010, AM27H010 and AM27C040, Macronix MX27C1000, MX27C2000 and MX27C4000, and Atmel AT27C010,
   AT27C010L, AT27C020 and AT27C040. Each part has its own datasheet model, pin map and chip group.
+- **Firmware:** the datasheet suites cover more 0x08 EPROMs from Winbond, Intel, Macronix, National, Texas Instruments and Atmel.
 - **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
