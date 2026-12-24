@@ -586,6 +586,10 @@ id = "MX27C2000"
 chip = "MX27C2000"
 
 [[row]]
+id = "MX27C2000A"
+chip = "MX27C2000A"
+
+[[row]]
 id = "MX27C4000"
 chip = "MX27C4000"
 
@@ -596,6 +600,10 @@ chip = "MX27C4000A"
 [[row]]
 id = "MX27C8000"
 chip = "MX27C8000"
+
+[[row]]
+id = "MX27C8000A"
+chip = "MX27C8000A"
 
 [[row]]
 id = "MX28F1000P"
