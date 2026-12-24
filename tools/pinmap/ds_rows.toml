@@ -904,6 +904,18 @@ ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T59.pdf p.2, p.4-5, p.9, p.12-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
 
 [[same_spec]]
+chip = "SMJ27C010A"
+as = "TMS27C010A"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/SMJ27C010A.pdf p.1 pin 30 NC, p.2 Function table, p.3 SNAP! Pulse programming and signature 97D6h: the TMS27C010A modes, codes and algorithm"
+
+[[same_spec]]
+chip = "SMJ27C040"
+as = "TMS27C040"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/SMJ27C040.pdf p.2 Table 2 and device code 50h, p.3 SNAP! Pulse programming and signature 9750h: the TMS27C040 modes, codes and algorithm"
+
+[[same_spec]]
 chip = "TMS27PC010A"
 as = "TMS27C010A"
 ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
