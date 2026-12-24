@@ -16,7 +16,9 @@ The facts of a row are the values that the host sends
 the CLI then runs the row only with --force, and sends FLAG_FORCE).
 
 The datasheet model of a name is the row of tools/pinmap/ds_rows.toml whose
-chip name selects that name, on each database row with the name. Such a
+chip name selects that name, on each database row with the name. A name with
+a mode annotation ("DS1230AB(RW)") has the model of the name without it, when
+the CLI resolves that name to the same row. Such a
 member has "hosts": ["<id>"], the HOST_<id> row of _shared/host_pin_maps.h,
 and the key of its groups has "model": "<id>". A group has at most one model,
 and a model has one group for each operation. The suites (firestarter_fw
@@ -281,6 +283,10 @@ def build(app_root: Path, spec_path: Path) -> dict:
             facts = row_facts(db, data)
             for name in names:
                 model = model_of(name, host_chips)
+                bare = MODE.sub("", name).strip()
+                if model is None and bare != name and bare in names:
+                    # The CLI resolves the bare name to this row: one part.
+                    model = model_of(bare, host_chips)
                 member = {"chip": name, "hosts": [model] if model else []}
                 for op, key_name in ops[protocol].items():
                     key = {
