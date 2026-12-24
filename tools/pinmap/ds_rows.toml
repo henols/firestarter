@@ -34,6 +34,14 @@ id = "2732A"
 chip = "2732A"
 
 [[row]]
+id = "28C04A"
+chip = "28C04A"
+
+[[row]]
+id = "28C04AF"
+chip = "28C04AF"
+
+[[row]]
 id = "28C16A"
 chip = "28C16A"
 

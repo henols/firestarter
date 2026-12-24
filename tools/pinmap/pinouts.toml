@@ -1168,6 +1168,16 @@ pins = [
 ]
 chips = ["MBM28F010"]
 
+[[pinout]]
+id = "MC28C04A"
+cite = "Memory_Datasheets/44/28C04A.pdf p.1 Pin Configurations (DIP)"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "NC", "OE", "WE", "NC", "A8", "VCC",
+]
+chips = ["28C04A", "28C04AF"]
+
 # The 24-pin pinout of a 2 KB part, pin by pin from the DIP drawing of each
 # datasheet that uses it: 28C16A.pdf p.1, AT28C16.pdf p.1 and X2816A.pdf
 # p.1.
