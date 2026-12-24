@@ -585,7 +585,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = ["BQ4011YMA"]
+chips = ["BQ4011YMA", "BQ4011YMA(RW)"]
 
 [[pinout]]
 id = "BQ4013"
@@ -694,7 +694,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = ["DS1230AB", "DS1230Y"]
+chips = ["DS1230AB", "DS1230AB(RW)", "DS1230Y", "DS1230Y(RW)"]
 
 [[pinout]]
 id = "DS1230W"
