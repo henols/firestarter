@@ -226,6 +226,10 @@ id = "AT29C256"
 chip = "AT29C256"
 
 [[row]]
+id = "AT29C257"
+chip = "AT29C257"
+
+[[row]]
 id = "AT29C512"
 chip = "AT29C512"
 
@@ -746,6 +750,14 @@ id = "SST29EE010"
 chip = "SST29EE010"
 
 [[row]]
+id = "SST29EE020"
+chip = "SST29EE020"
+
+[[row]]
+id = "SST29EE512"
+chip = "SST29EE512"
+
+[[row]]
 id = "SST29SF010"
 chip = "SST29SF010"
 
@@ -822,16 +834,40 @@ id = "W27C512"
 chip = "W27C512"
 
 [[row]]
+id = "W29C011A"
+chip = "W29C011A"
+
+[[row]]
+id = "W29C020"
+chip = "W29C020"
+
+[[row]]
 id = "W29C020C"
 chip = "W29C020C"
+
+[[row]]
+id = "W29C022"
+chip = "W29C022"
 
 [[row]]
 id = "W29C040"
 chip = "W29C040"
 
 [[row]]
+id = "W29C042"
+chip = "W29C042"
+
+[[row]]
 id = "W29EE011"
 chip = "W29EE011"
+
+[[row]]
+id = "W29EE012"
+chip = "W29EE012"
+
+[[row]]
+id = "W29EE512"
+chip = "W29EE512"
 
 [[row]]
 id = "W39F010"
@@ -854,10 +890,34 @@ id = "X28C256"
 chip = "X28C256"
 
 [[same_spec]]
+chip = "BQ4011YMA(TEST)"
+as = "BQ4011Y"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/40/BQ4011.pdf p.1, p.2, p.4, p.6, p.8, p.10: the bq4011Y in the MA package (p.10 Ordering Information), with one pin assignment, one truth table, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "DS1230AB(TEST)"
+as = "DS1230AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/40/DS1230AB.pdf p.1, p.2, p.4-5, p.8: the datasheet of the DS1230AB, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "DS1230Y(TEST)"
+as = "DS1230Y"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/40/DS1230AB.pdf p.1, p.2, p.4-5, p.8: the datasheet of the DS1230Y, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
+
+[[same_spec]]
 chip = "DS1245Y"
 as = "DS1245AB"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
+
+[[same_spec]]
+chip = "M48T08Y"
+as = "M48T08"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/39/M48T08.pdf p.4, p.8, p.11, p.14-17: one datasheet for both parts, with one pin assignment (the SOIC connections of the M48T08Y are the DIP connections), one mode table, one table of AC timings and one clock register map"
 
 [[same_spec]]
 chip = "M48T12"
