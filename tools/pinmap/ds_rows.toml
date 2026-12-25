@@ -210,6 +210,10 @@ id = "AT29C256"
 chip = "AT29C256"
 
 [[row]]
+id = "AT29C257"
+chip = "AT29C257"
+
+[[row]]
 id = "AT29C512"
 chip = "AT29C512"
 
@@ -694,6 +698,14 @@ id = "SST29EE010"
 chip = "SST29EE010"
 
 [[row]]
+id = "SST29EE020"
+chip = "SST29EE020"
+
+[[row]]
+id = "SST29EE512"
+chip = "SST29EE512"
+
+[[row]]
 id = "SST29SF010"
 chip = "SST29SF010"
 
@@ -746,16 +758,40 @@ id = "W27C512"
 chip = "W27C512"
 
 [[row]]
+id = "W29C011A"
+chip = "W29C011A"
+
+[[row]]
+id = "W29C020"
+chip = "W29C020"
+
+[[row]]
 id = "W29C020C"
 chip = "W29C020C"
+
+[[row]]
+id = "W29C022"
+chip = "W29C022"
 
 [[row]]
 id = "W29C040"
 chip = "W29C040"
 
 [[row]]
+id = "W29C042"
+chip = "W29C042"
+
+[[row]]
 id = "W29EE011"
 chip = "W29EE011"
+
+[[row]]
+id = "W29EE012"
+chip = "W29EE012"
+
+[[row]]
+id = "W29EE512"
+chip = "W29EE512"
 
 [[row]]
 id = "W39F010"
