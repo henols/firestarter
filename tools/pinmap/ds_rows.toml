@@ -20,6 +20,11 @@
 #
 # The generator stops when the row facts of the part and of `as` differ, and
 # when the part needs --force. The suites run the tests of a model in the group of `as`, with the tests of `as`.
+#
+# A (TEST) name is the protocol 0x29 row of the part that its (RW) name gives
+# on protocol 0x0E. "TEST" is a database row label, not a mode of the part. The
+# row of a (TEST) name uses the spec of the datasheet of the part, as the row of
+# its (RW) name does.
 
 [[row]]
 id = "2716"
@@ -44,6 +49,14 @@ chip = "28C04AF"
 [[row]]
 id = "28C16A"
 chip = "28C16A"
+
+[[row]]
+id = "A290011T"
+chip = "A290011T"
+
+[[row]]
+id = "A290011U"
+chip = "A290011U"
 
 [[row]]
 id = "A29001T"
@@ -150,8 +163,16 @@ id = "AM28F512"
 chip = "AM28F512"
 
 [[row]]
+id = "AM29F002BB"
+chip = "AM29F002BB"
+
+[[row]]
 id = "AM29F002BT"
 chip = "AM29F002BT"
+
+[[row]]
+id = "AM29F002NBB"
+chip = "AM29F002NBB"
 
 [[row]]
 id = "AM29F002NBT"
@@ -238,6 +259,10 @@ id = "AT29C256"
 chip = "AT29C256"
 
 [[row]]
+id = "AT29C257"
+chip = "AT29C257"
+
+[[row]]
 id = "AT29C512"
 chip = "AT29C512"
 
@@ -294,6 +319,10 @@ id = "AT49F040"
 chip = "AT49F040"
 
 [[row]]
+id = "AT49F040T"
+chip = "AT49F040T"
+
+[[row]]
 id = "BQ4010Y"
 chip = "BQ4010YMA(RW)"
 
@@ -306,8 +335,16 @@ id = "BQ4013Y"
 chip = "BQ4013YMA(RW)"
 
 [[row]]
+id = "BQ4013Y_TEST"
+chip = "BQ4013YMA(TEST)"
+
+[[row]]
 id = "BQ4014Y"
 chip = "BQ4014YMA(RW)"
+
+[[row]]
+id = "BQ4014Y_TEST"
+chip = "BQ4014YMA(TEST)"
 
 [[row]]
 id = "CAT28C256"
@@ -354,6 +391,10 @@ id = "DS1245AB"
 chip = "DS1245AB(RW)"
 
 [[row]]
+id = "DS1245AB_TEST"
+chip = "DS1245AB(TEST)"
+
+[[row]]
 id = "DS1245Y"
 chip = "DS1245Y(RW)"
 
@@ -372,6 +413,22 @@ chip = "EN29F512"
 [[row]]
 id = "ETC2732"
 chip = "ETC2732"
+
+[[row]]
+id = "F29C51001B"
+chip = "F29C51001B"
+
+[[row]]
+id = "F29C51001T"
+chip = "F29C51001T"
+
+[[row]]
+id = "F29C51004B"
+chip = "F29C51004B"
+
+[[row]]
+id = "F29C51004T"
+chip = "F29C51004T"
 
 [[row]]
 id = "F49B002UA"
@@ -412,6 +469,10 @@ chip = "628128"
 [[row]]
 id = "HN28F101"
 chip = "HN28F101P"
+
+[[row]]
+id = "HN482764G"
+chip = "HN482764G"
 
 [[row]]
 id = "HY29F002T"
@@ -734,12 +795,28 @@ id = "PM39F040"
 chip = "PM39F040"
 
 [[row]]
+id = "S29C51001B"
+chip = "S29C51001B"
+
+[[row]]
+id = "S29C51001T"
+chip = "S29C51001T"
+
+[[row]]
 id = "S29C51002B"
 chip = "S29C51002B"
 
 [[row]]
 id = "S29C51002T"
 chip = "S29C51002T"
+
+[[row]]
+id = "S29C51004B"
+chip = "S29C51004B"
+
+[[row]]
+id = "S29C51004T"
+chip = "S29C51004T"
 
 [[row]]
 id = "SST27SF010"
@@ -766,6 +843,14 @@ id = "SST29EE010"
 chip = "SST29EE010"
 
 [[row]]
+id = "SST29EE020"
+chip = "SST29EE020"
+
+[[row]]
+id = "SST29EE512"
+chip = "SST29EE512"
+
+[[row]]
 id = "SST29SF010"
 chip = "SST29SF010"
 
@@ -780,6 +865,14 @@ chip = "SST29SF040"
 [[row]]
 id = "SST29SF512"
 chip = "SST29SF512"
+
+[[row]]
+id = "SST39SF010A"
+chip = "SST39SF010A"
+
+[[row]]
+id = "SST39SF020A"
+chip = "SST39SF020A"
 
 [[row]]
 id = "SST39SF040"
@@ -818,12 +911,28 @@ id = "UPD2764"
 chip = "UPD2764"
 
 [[row]]
+id = "V29C51001B"
+chip = "V29C51001B"
+
+[[row]]
+id = "V29C51001T"
+chip = "V29C51001T"
+
+[[row]]
 id = "V29C51002B"
 chip = "V29C51002B"
 
 [[row]]
 id = "V29C51002T"
 chip = "V29C51002T"
+
+[[row]]
+id = "V29C51004B"
+chip = "V29C51004B"
+
+[[row]]
+id = "V29C51004T"
+chip = "V29C51004T"
 
 [[row]]
 id = "W27C010"
@@ -842,16 +951,40 @@ id = "W27E040"
 chip = "W27E040"
 
 [[row]]
+id = "W29C011A"
+chip = "W29C011A"
+
+[[row]]
+id = "W29C020"
+chip = "W29C020"
+
+[[row]]
 id = "W29C020C"
 chip = "W29C020C"
+
+[[row]]
+id = "W29C022"
+chip = "W29C022"
 
 [[row]]
 id = "W29C040"
 chip = "W29C040"
 
 [[row]]
+id = "W29C042"
+chip = "W29C042"
+
+[[row]]
 id = "W29EE011"
 chip = "W29EE011"
+
+[[row]]
+id = "W29EE012"
+chip = "W29EE012"
+
+[[row]]
+id = "W29EE512"
+chip = "W29EE512"
 
 [[row]]
 id = "W39F010"
@@ -880,10 +1013,46 @@ ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_pag
 cite = "Memory_Datasheets/47/AT27C010.pdf p.1, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode table and one programming algorithm; the L part has a lower active read current (p.1, p.4: ICC 25 mA against 35 mA at 5 MHz)"
 
 [[same_spec]]
+chip = "BQ4011YMA(TEST)"
+as = "BQ4011Y"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/40/BQ4011.pdf p.1, p.2, p.4, p.6, p.8, p.10: the bq4011Y in the MA package (p.10 Ordering Information), with one pin assignment, one truth table, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "DS1230AB(TEST)"
+as = "DS1230AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/40/DS1230AB.pdf p.1, p.2, p.4-5, p.8: the datasheet of the DS1230AB, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "DS1230Y(TEST)"
+as = "DS1230Y"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/40/DS1230AB.pdf p.1, p.2, p.4-5, p.8: the datasheet of the DS1230Y, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
+
+[[same_spec]]
 chip = "DS1245Y"
 as = "DS1245AB"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
+
+[[same_spec]]
+chip = "DS1245Y(TEST)"
+as = "DS1245AB_TEST"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.1, p.2, p.3, p.8: DS1245Y(TEST) and DS1245AB(TEST) are the DS1245Y and the DS1245AB on their protocol 0x29 rows. One datasheet for both parts, with one pin assignment, one mode table and one table of AC timings. The datasheet has no test mode"
+
+[[same_spec]]
+chip = "HN482764G-3"
+as = "HN482764G"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/HN482764G.pdf p.1-4: one datasheet for HN482764G-2, HN482764G and HN482764G-3, with one pin arrangement, one mode table and one table of programming timings; the grades differ in the read AC values tACC, tCE, tOE and tDF (p.2)"
+
+[[same_spec]]
+chip = "M48T08Y"
+as = "M48T08"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/39/M48T08.pdf p.4, p.8, p.11, p.14-17: one datasheet for both parts, with one pin assignment (the SOIC connections of the M48T08Y are the DIP connections), one mode table, one table of AC timings and one clock register map"
 
 [[same_spec]]
 chip = "M48T12"
