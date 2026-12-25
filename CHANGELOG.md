@@ -145,6 +145,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet test name filter matches only the test name, and `*` matches any
   run of characters. The guard tests check that the command reached the part. The strict tests
   check every datasheet rule.
+- **Firmware:** a failing datasheet test starts each violation in its message with the rule key,
+  for example `{tDH}`. After six violations the message gives only the keys of the others, so it
+  shows each key. `test/native/avr/DATASHEET_TESTS.md` gives the finding of each key that the
+  failing tests of the new 0x08 parts print.
 - **Firmware:** the datasheet suites check only the rules of the datasheets and the schematics,
   not the firmware design. They check the data in both directions for each part with a database
   row: after a write the part holds each byte that the host sent, and after a read the host has
