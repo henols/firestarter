@@ -426,6 +426,10 @@ id = "HN28F101"
 chip = "HN28F101P"
 
 [[row]]
+id = "HN482764G"
+chip = "HN482764G"
+
+[[row]]
 id = "HY29F002T"
 chip = "HY29F002T"
 
@@ -912,6 +916,12 @@ chip = "DS1245Y"
 as = "DS1245AB"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.2, p.3, p.8: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings"
+
+[[same_spec]]
+chip = "HN482764G-3"
+as = "HN482764G"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/HN482764G.pdf p.1-4: one datasheet for HN482764G-2, HN482764G and HN482764G-3, with one pin arrangement, one mode table and one table of programming timings; the grades differ in the read AC values tACC, tCE, tOE and tDF (p.2)"
 
 [[same_spec]]
 chip = "M48T08Y"
