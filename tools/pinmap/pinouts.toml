@@ -585,7 +585,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = ["BQ4011YMA", "BQ4011YMA(RW)"]
+chips = ["BQ4011YMA", "BQ4011YMA(RW)", "BQ4011YMA(TEST)"]
 
 [[pinout]]
 id = "BQ4013"
@@ -694,7 +694,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = ["DS1230AB", "DS1230AB(RW)", "DS1230Y", "DS1230Y(RW)"]
+chips = ["DS1230AB", "DS1230AB(RW)", "DS1230AB(TEST)", "DS1230Y", "DS1230Y(RW)", "DS1230Y(TEST)"]
 
 [[pinout]]
 id = "DS1230W"
@@ -705,7 +705,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = []
+chips = ["DS1230W(RW3.3V)", "DS1230W(TEST3.3V)"]
 
 [[pinout]]
 id = "DS1245AB"
@@ -1087,7 +1087,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "CS2", "WE", "VCC",
 ]
-chips = ["M48T08", "M48T18"]
+chips = ["M48T08", "M48T08Y", "M48T18"]
 
 [[pinout]]
 id = "M48T128Y"

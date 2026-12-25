@@ -105,6 +105,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover the AT49F001 and AT49F001A families and the AMIC
   A29001T and A29001U, and the 28C04A and 28C04AF EEPROMs. `tools/dsgroups/ds_coverage.py`
   reports which chip names the suites test.
+- **Firmware:** the datasheet suites test BQ4011YMA(TEST), DS1230AB(TEST), DS1230Y(TEST) and
+  M48T08Y in the chip groups of BQ4011Y, DS1230AB, DS1230Y and M48T08. The datasheet library
+  has the sheets of more SRAM and NVRAM parts (M48Z, M48T58, M48T35AV, FM1808B, FM18W08, W24257A,
+  W2465), and `Missing.txt` names the parts that have no sheet.
 
 ### Changed
 
