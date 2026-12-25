@@ -107,8 +107,16 @@ id = "AM2732B"
 chip = "AM2732B"
 
 [[row]]
+id = "AM27C010"
+chip = "AM27C010"
+
+[[row]]
 id = "AM27C020"
 chip = "AM27C020"
+
+[[row]]
+id = "AM27C040"
+chip = "AM27C040"
 
 [[row]]
 id = "AM27C080"
@@ -125,6 +133,10 @@ chip = "AM27C256"
 [[row]]
 id = "AM27C64"
 chip = "AM27C64"
+
+[[row]]
+id = "AM27H010"
+chip = "AM27H010"
 
 [[row]]
 id = "AM28F010"
@@ -183,8 +195,24 @@ id = "AS29F002T"
 chip = "AS29F002T"
 
 [[row]]
+id = "AT27C010"
+chip = "AT27C010"
+
+[[row]]
 id = "AT27C011"
 chip = "AT27C011"
+
+[[row]]
+id = "AT27C020"
+chip = "AT27C020"
+
+[[row]]
+id = "AT27C040"
+chip = "AT27C040"
+
+[[row]]
+id = "AT27C080"
+chip = "AT27C080"
 
 [[row]]
 id = "AT28C010"
@@ -471,6 +499,10 @@ id = "I2764A"
 chip = "2764A"
 
 [[row]]
+id = "I27C010"
+chip = "27C010@INTEL"
+
+[[row]]
 id = "IS28F010"
 chip = "IS28F010"
 
@@ -483,12 +515,20 @@ id = "M27C1001"
 chip = "M27C1001"
 
 [[row]]
+id = "M27C2001"
+chip = "M27C2001"
+
+[[row]]
 id = "M27C256B"
 chip = "M27C256B"
 
 [[row]]
 id = "M27C256B_2"
 chip = "M27C256B(2)"
+
+[[row]]
+id = "M27C4001"
+chip = "M27C4001"
 
 [[row]]
 id = "M27C512"
@@ -595,12 +635,36 @@ id = "MX26C4000"
 chip = "MX26C4000"
 
 [[row]]
+id = "MX27C1000"
+chip = "MX27C1000"
+
+[[row]]
 id = "MX27C1000A"
 chip = "MX27C1000A"
 
 [[row]]
+id = "MX27C2000"
+chip = "MX27C2000"
+
+[[row]]
+id = "MX27C2000A"
+chip = "MX27C2000A"
+
+[[row]]
+id = "MX27C4000"
+chip = "MX27C4000"
+
+[[row]]
 id = "MX27C4000A"
 chip = "MX27C4000A"
+
+[[row]]
+id = "MX27C8000"
+chip = "MX27C8000"
+
+[[row]]
+id = "MX27C8000A"
+chip = "MX27C8000A"
 
 [[row]]
 id = "MX28F1000P"
@@ -661,6 +725,14 @@ chip = "MX29F022NT"
 [[row]]
 id = "MX29F022T"
 chip = "MX29F022T"
+
+[[row]]
+id = "NM27C010"
+chip = "NM27C010"
+
+[[row]]
+id = "NM27C040"
+chip = "NM27C040"
 
 [[row]]
 id = "NMC27C16"
@@ -819,6 +891,18 @@ id = "TMS2732A"
 chip = "TMS2732A"
 
 [[row]]
+id = "TMS27C010A"
+chip = "TMS27C010A"
+
+[[row]]
+id = "TMS27C020"
+chip = "TMS27C020"
+
+[[row]]
+id = "TMS27C040"
+chip = "TMS27C040"
+
+[[row]]
 id = "TMS28F010A"
 chip = "TMS28F010A"
 
@@ -851,8 +935,20 @@ id = "V29C51004T"
 chip = "V29C51004T"
 
 [[row]]
+id = "W27C010"
+chip = "W27C010"
+
+[[row]]
+id = "W27C020"
+chip = "W27C020"
+
+[[row]]
 id = "W27C512"
 chip = "W27C512"
+
+[[row]]
+id = "W27E040"
+chip = "W27E040"
 
 [[row]]
 id = "W29C011A"
@@ -909,6 +1005,12 @@ chip = "X2864AP"
 [[row]]
 id = "X28C256"
 chip = "X28C256"
+
+[[same_spec]]
+chip = "AT27C010L"
+as = "AT27C010"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/AT27C010.pdf p.1, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode table and one programming algorithm; the L part has a lower active read current (p.1, p.4: ICC 25 mA against 35 mA at 5 MHz)"
 
 [[same_spec]]
 chip = "BQ4011YMA(TEST)"
@@ -969,3 +1071,45 @@ chip = "M48T59Y"
 as = "M48T59"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T59.pdf p.2, p.4-5, p.9, p.12-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
+
+[[same_spec]]
+chip = "SMJ27C010A"
+as = "TMS27C010A"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/SMJ27C010A.pdf p.1 pin 30 NC, p.2 Function table, p.3 SNAP! Pulse programming and signature 97D6h: the TMS27C010A modes, codes and algorithm"
+
+[[same_spec]]
+chip = "SMJ27C040"
+as = "TMS27C040"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/SMJ27C040.pdf p.2 Table 2 and device code 50h, p.3 SNAP! Pulse programming and signature 9750h: the TMS27C040 modes, codes and algorithm"
+
+[[same_spec]]
+chip = "TMS27PC010A"
+as = "TMS27C010A"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/TMS27C010A.pdf p.1, p.2: the same data sheet and the same modes"
+
+[[same_spec]]
+chip = "TMS27PC020"
+as = "TMS27C020"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/TMS27C020.pdf p.1, p.2: the same data sheet and the same modes"
+
+[[same_spec]]
+chip = "TMS27PC040"
+as = "TMS27C040"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/TMS27C040.pdf p.1, p.2: the same data sheet and the same modes"
+
+[[same_spec]]
+chip = "W27E010"
+as = "W27C010"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/W27E010.pdf p.3 Table of Operating Modes, p.7, p.10, p.11: the same modes, codes DAh 01h, timings and algorithms as Memory_Datasheets/47/W27C010.pdf p.3, p.7, p.10, p.11"
+
+[[same_spec]]
+chip = "W27E020"
+as = "W27C020"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/47/W27E020.pdf p.3 Table of Operating Modes, p.7, p.10, p.11: the same modes, codes DAh 85h, timings and algorithms as Memory_Datasheets/47/W27C020.pdf p.3, p.7, p.10, p.11"
