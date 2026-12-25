@@ -25,8 +25,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
   group of another part: ETC2716 and M2716 (SGS-Thomson) (M2716 of ST), M2716M (2716), M2732A (ST)
   (M2732A of SGS-Thomson), NMC27C16BQ (NMC27C16B), NMC27C32BQ (NMC27C32B), NMC27C32E (NMC27C32)
-  and NMC27C32EH (NMC27C32H). The Intel M2732A, MBM2732A, NMC2732, NMC27C32 and NMC27C32H have
-  read tests only until the database carries their datasheet programming VPP.
+  and NMC27C32EH (NMC27C32H). The write tests of the Intel M2732A, MBM2732A, NMC2732, NMC27C32
+  and NMC27C32H send the datasheet programming VPP. The database VPP of these rows is different
+  (#413).
 - **Firmware:** the datasheet suites cover more 0x08 EPROMs. These parts have their own datasheet
   model, pin map and chip group: ST M27C2001 and M27C4001; AMD AM27C010, AM27H010 and AM27C040;
   Macronix MX27C1000, MX27C2000, MX27C4000, MX27C2000A, MX27C8000 and MX27C8000A; Atmel AT27C010,
