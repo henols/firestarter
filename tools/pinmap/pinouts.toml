@@ -1106,6 +1106,18 @@ pins = [
 ]
 chips = ["IS28F010"]
 
+# Memory_Datasheets/47/M2716.pdf p.2 Figure 2. The drawing names pin 18 EP
+# (chip enable and program: the program pulse goes high on it).
+[[pinout]]
+id = "M2716"
+cite = "Memory_Datasheets/47/M2716.pdf p.2 Figure 2 DIP Pin Connections"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE/PGM", "A10", "OE", "VPP", "A9", "A8", "VCC",
+]
+chips = ["M2716@ST"]
+
 [[pinout]]
 id = "M2732A"
 cite = "Memory_Datasheets/30/M2732A.pdf p.2 Figure 2 DIP Pin Connections"
@@ -1115,6 +1127,16 @@ pins = [
     "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
 ]
 chips = ["M2732A@SGS-THOMSON"]
+
+[[pinout]]
+id = "M2732A_INTEL"
+cite = "Memory_Datasheets/47/M2732A_INTEL.pdf p.1 Figure 2 Configuration"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["M2732A@INTEL"]
 
 [[pinout]]
 id = "M27C1001"
@@ -1324,6 +1346,16 @@ pins = [
     "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
 ]
 chips = ["MBM2732"]
+
+[[pinout]]
+id = "MBM2732A"
+cite = "Memory_Datasheets/47/MBM2732A.pdf p.1 PIN ASSIGNMENT"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["MBM2732A"]
 
 # Memory_Datasheets/37/MBM28F010.pdf p.3 Pin Assignment (32-pin DIP/SOP). A
 # low-resolution scan: the subscripts of pins 6, 7, 18-20, 26 and 27 are
@@ -1615,6 +1647,16 @@ pins = [
 chips = ["NM27C040"]
 
 [[pinout]]
+id = "NMC2732"
+cite = "Memory_Datasheets/47/NMC2732.pdf p.1 Dual-In-Line Package"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["NMC2732@FAIRCHILD", "NMC2732@NSC"]
+
+[[pinout]]
 id = "NMC27C16"
 cite = "Memory_Datasheets/29/NMC27C16.pdf p.2 Connection Diagram"
 pins = [
@@ -1633,6 +1675,16 @@ pins = [
     "DQ7", "CE/PGM", "A10", "OE", "VPP", "A9", "A8", "VCC",
 ]
 chips = ["NMC27C16B"]
+
+[[pinout]]
+id = "NMC27C32"
+cite = "Memory_Datasheets/47/NMC27C32.pdf p.2 Connection Diagram"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["NMC27C32", "NMC27C32H"]
 
 [[pinout]]
 id = "NMC27C32B"

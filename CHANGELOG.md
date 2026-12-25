@@ -20,6 +20,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
+  datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
+  Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
+  group of another part: ETC2716 and M2716 (SGS-Thomson) (M2716 of ST), M2716M (2716), M2732A (ST)
+  (M2732A of SGS-Thomson), NMC27C16BQ (NMC27C16B), NMC27C32BQ (NMC27C32B), NMC27C32E (NMC27C32)
+  and NMC27C32EH (NMC27C32H).
 - **Firmware:** the datasheet suites cover more 0x08 EPROMs. These parts have their own datasheet
   model, pin map and chip group: ST M27C2001 and M27C4001; AMD AM27C010, AM27H010 and AM27C040;
   Macronix MX27C1000, MX27C2000, MX27C4000, MX27C2000A, MX27C8000 and MX27C8000A; Atmel AT27C010,
