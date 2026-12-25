@@ -877,7 +877,7 @@ chip = "X28C256"
 chip = "AT27C010L"
 as = "AT27C010"
 ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
-cite = "Memory_Datasheets/47/AT27C010.pdf p.1, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode table and one programming algorithm; the L part differs only in the read supply current"
+cite = "Memory_Datasheets/47/AT27C010.pdf p.1, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode table and one programming algorithm; the L part has a lower active read current (p.1, p.4: ICC 25 mA against 35 mA at 5 MHz)"
 
 [[same_spec]]
 chip = "DS1245Y"

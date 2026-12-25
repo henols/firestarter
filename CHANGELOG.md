@@ -20,10 +20,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
-- **Firmware:** the datasheet suites cover the 0x08 EPROM parts ST M27C2001 and M27C4001, AMD
-  AM27C010, AM27H010 and AM27C040, Macronix MX27C1000, MX27C2000 and MX27C4000, and Atmel AT27C010,
-  AT27C010L, AT27C020 and AT27C040. Each part has its own datasheet model, pin map and chip group.
-- **Firmware:** the datasheet suites cover more 0x08 EPROMs from Winbond, Intel, Macronix, National, Texas Instruments and Atmel.
+- **Firmware:** the datasheet suites cover more 0x08 EPROMs. These parts have their own datasheet
+  model, pin map and chip group: ST M27C2001 and M27C4001; AMD AM27C010, AM27H010 and AM27C040;
+  Macronix MX27C1000, MX27C2000, MX27C4000, MX27C2000A, MX27C8000 and MX27C8000A; Atmel AT27C010,
+  AT27C020, AT27C040 and AT27C080; Texas Instruments TMS27C010A, TMS27C020 and TMS27C040; National
+  NM27C010 and NM27C040; Intel 27C010; Winbond W27C010, W27C020 and W27E040. These names use the
+  model, pin map and chip group of another part: AT27C010L (AT27C010), TMS27PC010A and SMJ27C010A
+  (TMS27C010A), TMS27PC020 (TMS27C020), TMS27PC040 and SMJ27C040 (TMS27C040), W27E010 (W27C010) and
+  W27E020 (W27C020).
 - **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,

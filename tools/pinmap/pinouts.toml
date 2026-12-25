@@ -240,9 +240,12 @@ pins = [
 ]
 chips = ["AM27C64"]
 
+# Memory_Datasheets/47/AM27H010.pdf p.2: the DIP drawing prints A8 on pin 6 and
+# on pin 27, and no A6. The PLCC drawing on the same page has A6 on pin 6 and A8
+# on pin 27, and the pin designations give A0-A16. Pin 6 is therefore A6.
 [[pinout]]
 id = "AM27H010"
-cite = "Memory_Datasheets/47/AM27H010.pdf p.2 CONNECTION DIAGRAMS (DIP)"
+cite = "Memory_Datasheets/47/AM27H010.pdf p.2 CONNECTION DIAGRAMS (DIP; pin 6 from the PLCC drawing)"
 pins = [
     "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
     "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
@@ -1965,7 +1968,7 @@ chips = ["W27C010"]
 
 [[pinout]]
 id = "W27C020"
-cite = "W27C020.pdf p.1 Pin Configurations (32-pin DIP)"
+cite = "Memory_Datasheets/47/W27C020.pdf p.1 Pin Configurations (32-pin DIP)"
 pins = [
     "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
     "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
