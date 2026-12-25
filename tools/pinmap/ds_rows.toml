@@ -46,6 +46,14 @@ id = "28C16A"
 chip = "28C16A"
 
 [[row]]
+id = "A290011T"
+chip = "A290011T"
+
+[[row]]
+id = "A290011U"
+chip = "A290011U"
+
+[[row]]
 id = "A29001T"
 chip = "A29001T"
 
@@ -138,8 +146,16 @@ id = "AM28F512"
 chip = "AM28F512"
 
 [[row]]
+id = "AM29F002BB"
+chip = "AM29F002BB"
+
+[[row]]
 id = "AM29F002BT"
 chip = "AM29F002BT"
+
+[[row]]
+id = "AM29F002NBB"
+chip = "AM29F002NBB"
 
 [[row]]
 id = "AM29F002NBT"
@@ -270,6 +286,10 @@ id = "AT49F040"
 chip = "AT49F040"
 
 [[row]]
+id = "AT49F040T"
+chip = "AT49F040T"
+
+[[row]]
 id = "BQ4010Y"
 chip = "BQ4010YMA(RW)"
 
@@ -348,6 +368,22 @@ chip = "EN29F512"
 [[row]]
 id = "ETC2732"
 chip = "ETC2732"
+
+[[row]]
+id = "F29C51001B"
+chip = "F29C51001B"
+
+[[row]]
+id = "F29C51001T"
+chip = "F29C51001T"
+
+[[row]]
+id = "F29C51004B"
+chip = "F29C51004B"
+
+[[row]]
+id = "F29C51004T"
+chip = "F29C51004T"
 
 [[row]]
 id = "F49B002UA"
@@ -666,12 +702,28 @@ id = "PM39F040"
 chip = "PM39F040"
 
 [[row]]
+id = "S29C51001B"
+chip = "S29C51001B"
+
+[[row]]
+id = "S29C51001T"
+chip = "S29C51001T"
+
+[[row]]
 id = "S29C51002B"
 chip = "S29C51002B"
 
 [[row]]
 id = "S29C51002T"
 chip = "S29C51002T"
+
+[[row]]
+id = "S29C51004B"
+chip = "S29C51004B"
+
+[[row]]
+id = "S29C51004T"
+chip = "S29C51004T"
 
 [[row]]
 id = "SST27SF010"
@@ -722,6 +774,14 @@ id = "SST29SF512"
 chip = "SST29SF512"
 
 [[row]]
+id = "SST39SF010A"
+chip = "SST39SF010A"
+
+[[row]]
+id = "SST39SF020A"
+chip = "SST39SF020A"
+
+[[row]]
 id = "SST39SF040"
 chip = "SST39SF040"
 
@@ -746,12 +806,28 @@ id = "UPD2764"
 chip = "UPD2764"
 
 [[row]]
+id = "V29C51001B"
+chip = "V29C51001B"
+
+[[row]]
+id = "V29C51001T"
+chip = "V29C51001T"
+
+[[row]]
 id = "V29C51002B"
 chip = "V29C51002B"
 
 [[row]]
 id = "V29C51002T"
 chip = "V29C51002T"
+
+[[row]]
+id = "V29C51004B"
+chip = "V29C51004B"
+
+[[row]]
+id = "V29C51004T"
+chip = "V29C51004T"
 
 [[row]]
 id = "W27C512"

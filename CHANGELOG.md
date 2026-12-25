@@ -109,6 +109,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   M48T08Y in the chip groups of BQ4011Y, DS1230AB, DS1230Y and M48T08. The datasheet library
   has the sheets of more SRAM and NVRAM parts (M48Z, M48T58, M48T35AV, FM1808B, FM18W08, W24257A,
   W2465), and `Missing.txt` names the parts that have no sheet.
+- **Firmware:** the datasheet suites cover 19 more NOR flash parts (0x06): the SyncMOS and Mosel
+  Vitelic S29C51001, F29C51001, V29C51001, S29C51004, F29C51004 and V29C51004 (top and bottom
+  boot), the AMIC A290011T and A290011U, the Am29F002BB and Am29F002NBB, the AT49F040T, and the
+  SST39SF010A and SST39SF020A.
+- **CLI:** the datasheet library has the files of the 0x06 NOR flash names that no datasheet test
+  covers (`datasheets/Memory_Datasheets/47`). `Missing.txt` names the parts that have no file.
 
 ### Changed
 
