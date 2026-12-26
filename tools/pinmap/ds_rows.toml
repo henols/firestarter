@@ -967,14 +967,6 @@ id = "TMS28F010A"
 chip = "TMS28F010A"
 
 [[row]]
-id = "TMS28F010B"
-chip = "TMS28F010B"
-
-[[row]]
-id = "TMS28F020"
-chip = "TMS28F020"
-
-[[row]]
 id = "UPD2764"
 chip = "UPD2764"
 
@@ -1150,7 +1142,7 @@ cite = "Memory_Datasheets/30/M2732A.pdf p.1-3, p.5-7: the SGS-THOMSON datasheet 
 chip = "M28F256@ST"
 as = "M28F256"
 ops = ["boot_block_write", "check_chip_id", "erase", "read", "write"]
-cite = "Memory_Datasheets/48/M28F256.pdf p.1-4, p.16, p.21: the M28F256 of SGS-THOMSON and of ST has one datasheet (STMicroelectronics on p.21), with one pin connection drawing, one operations table, one electronic signature 20h A8h and one PRESTO F program and erase algorithm"
+cite = "Memory_Datasheets/48/M28F256.pdf p.1-4, p.16: the SGS-THOMSON datasheet of the M28F256 (March 1996), with one pin connection drawing, one operations table, one electronic signature 20h A8h and one PRESTO F program and erase algorithm. SGS-THOMSON Microelectronics is the company that is now ST"
 
 [[same_spec]]
 chip = "M48T08Y"
