@@ -347,6 +347,14 @@ id = "BQ4014Y_TEST"
 chip = "BQ4014YMA(TEST)"
 
 [[row]]
+id = "BQ4015Y"
+chip = "BQ4015YMA(RW)"
+
+[[row]]
+id = "BQ4015Y_TEST"
+chip = "BQ4015YMA(TEST)"
+
+[[row]]
 id = "CAT28C256"
 chip = "CAT28C256"
 
@@ -397,6 +405,30 @@ chip = "DS1245AB(TEST)"
 [[row]]
 id = "DS1245Y"
 chip = "DS1245Y(RW)"
+
+[[row]]
+id = "DS1249AB"
+chip = "DS1249AB(RW)"
+
+[[row]]
+id = "DS1249AB_TEST"
+chip = "DS1249AB(TEST)"
+
+[[row]]
+id = "DS1249Y"
+chip = "DS1249Y(RW)"
+
+[[row]]
+id = "DS1250AB"
+chip = "DS1250AB(RW)"
+
+[[row]]
+id = "DS1250AB_TEST"
+chip = "DS1250AB(TEST)"
+
+[[row]]
+id = "DS1250Y"
+chip = "DS1250Y(RW)"
 
 [[row]]
 id = "EN29F010"
@@ -1069,6 +1101,30 @@ chip = "DS1245Y(TEST)"
 as = "DS1245AB_TEST"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.1, p.2, p.3, p.8: DS1245Y(TEST) and DS1245AB(TEST) are the DS1245Y and the DS1245AB on their protocol 0x29 rows. One datasheet for both parts, with one pin assignment, one mode table and one table of AC timings. The datasheet has no test mode"
+
+[[same_spec]]
+chip = "DS1249Y"
+as = "DS1249AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/46/DS1249Y-AB.pdf p.1, p.2, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode description and one table of AC timings"
+
+[[same_spec]]
+chip = "DS1249Y(TEST)"
+as = "DS1249AB_TEST"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/46/DS1249Y-AB.pdf p.1, p.2, p.3, p.7: DS1249Y(TEST) and DS1249AB(TEST) are the DS1249Y and the DS1249AB on their protocol 0x29 rows. One datasheet for both parts, with one pin assignment, one mode description and one table of AC timings. The datasheet has no test mode"
+
+[[same_spec]]
+chip = "DS1250Y"
+as = "DS1250AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/46/DS1250Y-AB.pdf p.1, p.2, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode description and one table of AC timings"
+
+[[same_spec]]
+chip = "DS1250Y(TEST)"
+as = "DS1250AB_TEST"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/46/DS1250Y-AB.pdf p.1, p.2, p.3, p.7: DS1250Y(TEST) and DS1250AB(TEST) are the DS1250Y and the DS1250AB on their protocol 0x29 rows. One datasheet for both parts, with one pin assignment, one mode description and one table of AC timings. The datasheet has no test mode"
 
 [[same_spec]]
 chip = "ETC2716"
