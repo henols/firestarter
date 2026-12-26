@@ -20,6 +20,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x0E and 0x29 NV SRAMs. The Dallas DS1249AB,
+  DS1250AB and the Benchmarq BQ4015Y have their own datasheet model, pin map and chip group, for the
+  (RW) and the (TEST) rows. DS1249Y and DS1250Y use the model of their AB part (one datasheet). The
+  ST M48T129Y, M48T513Y, M48Z128Y, M48Z129Y and M48Z512Y have no datasheet in the library.
 - **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
   datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
   Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
