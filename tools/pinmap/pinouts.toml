@@ -61,6 +61,17 @@ line = [
 # Memory_Datasheets/16/A29001.pdf p.2 Pin Configurations, DIP: pin 1
 # RESET, "NC on A290011"; pin 30 NC.
 [[pinout]]
+id = "A290011T"
+cite = "Memory_Datasheets/16/A29001.pdf p.2 Pin Configurations (DIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["A290011T", "A290011U"]
+
+[[pinout]]
 id = "A29001T"
 cite = "Memory_Datasheets/16/A29001.pdf p.2 Pin Configurations (DIP)"
 pins = [
@@ -164,6 +175,17 @@ pins = [
 chips = ["AM2732B"]
 
 [[pinout]]
+id = "AM27C010"
+cite = "Memory_Datasheets/47/AM27C010.pdf p.2 CONNECTION DIAGRAMS (DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["AM27C010"]
+
+[[pinout]]
 id = "AM27C020"
 cite = "Memory_Datasheets/24/AM27C020.pdf p.2 CONNECTION DIAGRAMS (DIP)"
 pins = [
@@ -173,6 +195,17 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
 ]
 chips = ["AM27C020"]
+
+[[pinout]]
+id = "AM27C040"
+cite = "Memory_Datasheets/47/AM27C040.pdf p.2 CONNECTION DIAGRAMS (DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE/PGM", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["AM27C040"]
 
 [[pinout]]
 id = "AM27C080"
@@ -217,6 +250,20 @@ pins = [
     "A8", "NC", "PGM", "VCC",
 ]
 chips = ["AM27C64"]
+
+# Memory_Datasheets/47/AM27H010.pdf p.2: the DIP drawing prints A8 on pin 6 and
+# on pin 27, and no A6. The PLCC drawing on the same page has A6 on pin 6 and A8
+# on pin 27, and the pin designations give A0-A16. Pin 6 is therefore A6.
+[[pinout]]
+id = "AM27H010"
+cite = "Memory_Datasheets/47/AM27H010.pdf p.2 CONNECTION DIAGRAMS (DIP; pin 6 from the PLCC drawing)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["AM27H010"]
 
 # 28F010.pdf p.3 Figure 2 28F010 Pin Configurations (P28F010 32-lead PDIP).
 # Memory_Datasheets/35/AM28F010.pdf p.3 Connection Diagrams (PDIP).
@@ -309,7 +356,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
 ]
-chips = ["AM29F002BT"]
+chips = ["AM29F002BB", "AM29F002BT"]
 
 [[pinout]]
 id = "AM29F002NBT"
@@ -320,7 +367,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
 ]
-chips = ["AM29F002NBT"]
+chips = ["AM29F002NBB", "AM29F002NBT"]
 
 # Memory_Datasheets/15/AM29F010B.pdf p.6 Connection Diagrams, PDIP.
 # Memory_Datasheets/17/M29F010B.pdf p.2 Figure 4 PDIP Connections.
@@ -361,6 +408,17 @@ pins = [
 chips = ["AS29F002B", "AS29F002T"]
 
 [[pinout]]
+id = "AT27C010"
+cite = "Memory_Datasheets/47/AT27C010.pdf p.1 Pin Configurations (PDIP Top View)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["AT27C010", "AT27C010L"]
+
+[[pinout]]
 id = "AT27C011"
 cite = "Memory_Datasheets/19/AT27C011.pdf p.1 Pin Configurations (DIP)"
 pins = [
@@ -371,6 +429,39 @@ pins = [
 ]
 window = 16384
 chips = ["AT27C011"]
+
+[[pinout]]
+id = "AT27C020"
+cite = "Memory_Datasheets/47/AT27C020.pdf p.2 2.2 32-lead PDIP Top View"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
+]
+chips = ["AT27C020"]
+
+[[pinout]]
+id = "AT27C040"
+cite = "Memory_Datasheets/47/AT27C040.pdf p.2 32-lead PDIP"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["AT27C040"]
+
+[[pinout]]
+id = "AT27C080"
+cite = "Memory_Datasheets/47/AT27C080.pdf p.1 PDIP Top View"
+pins = [
+    "A19", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE/VPP",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["AT27C080"]
 
 # The 32-pin pinout of the AT28C010 (p.1 PDIP) and the AT28C040 (p.1 Side
 # Braze, Flatpack: the datasheet has no PDIP). Pin 1 and pin 30 are NC on the
@@ -566,6 +657,17 @@ pins = [
 chips = ["AT49F040"]
 
 [[pinout]]
+id = "AT49F040T"
+cite = "Memory_Datasheets/47/AT49F040T.pdf p.1 Pin Configurations (DIP Top View)"
+pins = [
+    "A18", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["AT49F040T"]
+
+[[pinout]]
 id = "BQ4010"
 cite = "Memory_Datasheets/40/BQ4010.pdf p.1 Pin Connections (28-pin DIP module)"
 pins = [
@@ -585,7 +687,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = ["BQ4011YMA", "BQ4011YMA(RW)"]
+chips = ["BQ4011YMA", "BQ4011YMA(RW)", "BQ4011YMA(TEST)"]
 
 [[pinout]]
 id = "BQ4013"
@@ -596,7 +698,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "WE", "NC", "A15", "VCC",
 ]
-chips = ["BQ4013YMA(RW)"]
+chips = ["BQ4013YMA(RW)", "BQ4013YMA(TEST)"]
 
 [[pinout]]
 id = "BQ4014"
@@ -607,7 +709,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "WE", "A17", "A15", "VCC",
 ]
-chips = ["BQ4014YMA(RW)"]
+chips = ["BQ4014YMA(RW)", "BQ4014YMA(TEST)"]
 
 [[pinout]]
 id = "CAT28C256"
@@ -705,7 +807,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = ["DS1230AB", "DS1230AB(RW)", "DS1230Y", "DS1230Y(RW)"]
+chips = ["DS1230AB", "DS1230AB(RW)", "DS1230AB(TEST)", "DS1230Y", "DS1230Y(RW)", "DS1230Y(TEST)"]
 
 [[pinout]]
 id = "DS1230W"
@@ -716,7 +818,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "A13", "WE", "VCC",
 ]
-chips = []
+chips = ["DS1230W(RW3.3V)", "DS1230W(TEST3.3V)"]
 
 [[pinout]]
 id = "DS1245AB"
@@ -727,7 +829,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "WE", "NC", "A15", "VCC",
 ]
-chips = ["DS1245AB(RW)", "DS1245Y(RW)"]
+chips = ["DS1245AB(RW)", "DS1245AB(TEST)", "DS1245Y(RW)", "DS1245Y(TEST)"]
 
 # Memory_Datasheets/17/EN29F010.pdf p.4 Figure 2 PDIP.
 [[pinout]]
@@ -774,6 +876,30 @@ pins = [
     "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
 ]
 chips = ["ETC2732"]
+
+# Memory_Datasheets/47/F29C51001.pdf p.2 Pin Configurations, 32-Pin PDIP.
+[[pinout]]
+id = "F29C51001T"
+cite = "Memory_Datasheets/47/F29C51001.pdf p.2 Pin Configurations (32-Pin PDIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["F29C51001B", "F29C51001T"]
+
+# Memory_Datasheets/47/F29C51004.pdf p.2 Pin Configurations, 32-Pin PDIP.
+[[pinout]]
+id = "F29C51004T"
+cite = "Memory_Datasheets/47/F29C51004.pdf p.2 Pin Configurations (32-Pin PDIP)"
+pins = [
+    "A18", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["F29C51004B", "F29C51004T"]
 
 # Memory_Datasheets/16/F49B002UA.pdf p.2 4.1 32-pin PDIP (pin 32 VDD; the
 # 4.3 Pin Description gives VCC, the power supply).
@@ -869,6 +995,18 @@ pins = [
 ]
 chips = ["HN28F101P"]
 
+# Memory_Datasheets/47/HN482764G.pdf p.1 Pin Arrangement, DG-28.
+[[pinout]]
+id = "HN482764G"
+cite = "Memory_Datasheets/47/HN482764G.pdf p.1 Pin Arrangement"
+pins = [
+    "VPP", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "NC", "PGM", "VCC",
+]
+chips = ["HN482764G", "HN482764G-3"]
+
 # HY29F040A.pdf p.3 Pin Connection, PDIP.
 [[pinout]]
 id = "HY29F040A"
@@ -956,6 +1094,17 @@ pins = [
 ]
 chips = ["2764A"]
 
+[[pinout]]
+id = "I27C010"
+cite = "Memory_Datasheets/47/I27C010.pdf p.2 Figure 2 DIP Pin Configuration"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["27C010@INTEL"]
+
 # Memory_Datasheets/37/IS28F010.pdf p.2 Pin Configurations (32-Pin DIP).
 [[pinout]]
 id = "IS28F010"
@@ -968,6 +1117,18 @@ pins = [
 ]
 chips = ["IS28F010"]
 
+# Memory_Datasheets/47/M2716.pdf p.2 Figure 2. The drawing names pin 18 EP
+# (chip enable and program: the program pulse goes high on it).
+[[pinout]]
+id = "M2716"
+cite = "Memory_Datasheets/47/M2716.pdf p.2 Figure 2 DIP Pin Connections"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE/PGM", "A10", "OE", "VPP", "A9", "A8", "VCC",
+]
+chips = ["M2716@ST"]
+
 [[pinout]]
 id = "M2732A"
 cite = "Memory_Datasheets/30/M2732A.pdf p.2 Figure 2 DIP Pin Connections"
@@ -977,6 +1138,16 @@ pins = [
     "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
 ]
 chips = ["M2732A@SGS-THOMSON"]
+
+[[pinout]]
+id = "M2732A_INTEL"
+cite = "Memory_Datasheets/47/M2732A_INTEL.pdf p.1 Figure 2 Configuration"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["M2732A@INTEL"]
 
 [[pinout]]
 id = "M27C1001"
@@ -990,6 +1161,17 @@ pins = [
 chips = ["M27C1001"]
 
 [[pinout]]
+id = "M27C2001"
+cite = "Memory_Datasheets/47/M27C2001.pdf p.6 Figure 2 DIP Connections"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
+]
+chips = ["M27C2001"]
+
+[[pinout]]
 id = "M27C256B"
 cite = "Memory_Datasheets/18/M27C256B.pdf p.6 Figure 2 DIP connections"
 pins = [
@@ -999,6 +1181,17 @@ pins = [
     "A8", "A13", "A14", "VCC",
 ]
 chips = ["M27C256B"]
+
+[[pinout]]
+id = "M27C4001"
+cite = "Memory_Datasheets/47/M27C4001.pdf p.2 Figure 2A DIP Pin Connections"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["M27C4001"]
 
 [[pinout]]
 id = "M27C512"
@@ -1098,7 +1291,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
     "A8", "CS2", "WE", "VCC",
 ]
-chips = ["M48T08", "M48T18"]
+chips = ["M48T08", "M48T08Y", "M48T18"]
 
 [[pinout]]
 id = "M48T128Y"
@@ -1164,6 +1357,16 @@ pins = [
     "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
 ]
 chips = ["MBM2732"]
+
+[[pinout]]
+id = "MBM2732A"
+cite = "Memory_Datasheets/47/MBM2732A.pdf p.1 PIN ASSIGNMENT"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["MBM2732A"]
 
 # Memory_Datasheets/37/MBM28F010.pdf p.3 Pin Assignment (32-pin DIP/SOP). A
 # low-resolution scan: the subscripts of pins 6, 7, 18-20, 26 and 27 are
@@ -1240,6 +1443,17 @@ pins = [
 chips = ["MX26C4000"]
 
 [[pinout]]
+id = "MX27C1000"
+cite = "Memory_Datasheets/47/MX27C1000.pdf p.1 PIN CONFIGURATIONS CDIP/PDIP (MX27C1000)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["MX27C1000"]
+
+[[pinout]]
 id = "MX27C1000A"
 cite = "Memory_Datasheets/26/MX27C1000A.pdf p.1 PIN CONFIGURATIONS (32 PDIP/SOP)"
 pins = [
@@ -1251,6 +1465,39 @@ pins = [
 chips = ["MX27C1000A"]
 
 [[pinout]]
+id = "MX27C2000"
+cite = "Memory_Datasheets/47/MX27C2000.pdf p.1 PIN CONFIGURATIONS 32 CDIP/PDIP (MX27C2000)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
+]
+chips = ["MX27C2000"]
+
+[[pinout]]
+id = "MX27C2000A"
+cite = "Memory_Datasheets/47/MX27C2000A.pdf p.1 Pin Configurations (32 PDIP/SOP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
+]
+chips = ["MX27C2000A"]
+
+[[pinout]]
+id = "MX27C4000"
+cite = "Memory_Datasheets/47/MX27C4000.pdf p.1 PIN CONFIGURATIONS 32 CDIP/PDIP (MX27C4000)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["MX27C4000"]
+
+[[pinout]]
 id = "MX27C4000A"
 cite = "Memory_Datasheets/26/MX27C4000A.pdf p.1 PIN CONFIGURATIONS (32 PDIP/SOP)"
 pins = [
@@ -1260,6 +1507,28 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
 ]
 chips = ["MX27C4000A"]
+
+[[pinout]]
+id = "MX27C8000"
+cite = "Memory_Datasheets/47/MX27C8000.pdf p.1 Pin Configurations (32 PDIP)"
+pins = [
+    "A19", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE/VPP",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["MX27C8000"]
+
+[[pinout]]
+id = "MX27C8000A"
+cite = "Memory_Datasheets/47/MX27C8000A.pdf p.1 Pin Configurations (32 PDIP/SOP)"
+pins = [
+    "A19", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE/VPP",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["MX27C8000A"]
 
 # Memory_Datasheets/37/MX28F1000P.pdf p.3 Pin Configurations (32 PDIP).
 [[pinout]]
@@ -1370,6 +1639,38 @@ pins = [
 chips = ["MX29F022B", "MX29F022T"]
 
 [[pinout]]
+id = "NM27C010"
+cite = "Memory_Datasheets/47/NM27C010.pdf p.2 DIP pin configurations"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["NM27C010"]
+
+[[pinout]]
+id = "NM27C040"
+cite = "Memory_Datasheets/47/NM27C040.pdf p.2 DIP pin configurations"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["NM27C040"]
+
+[[pinout]]
+id = "NMC2732"
+cite = "Memory_Datasheets/47/NMC2732.pdf p.1 Dual-In-Line Package"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["NMC2732@FAIRCHILD", "NMC2732@NSC"]
+
+[[pinout]]
 id = "NMC27C16"
 cite = "Memory_Datasheets/29/NMC27C16.pdf p.2 Connection Diagram"
 pins = [
@@ -1388,6 +1689,16 @@ pins = [
     "DQ7", "CE/PGM", "A10", "OE", "VPP", "A9", "A8", "VCC",
 ]
 chips = ["NMC27C16B"]
+
+[[pinout]]
+id = "NMC27C32"
+cite = "Memory_Datasheets/47/NMC27C32.pdf p.2 Connection Diagram"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE/VPP", "A11", "A9", "A8", "VCC",
+]
+chips = ["NMC27C32", "NMC27C32H"]
 
 [[pinout]]
 id = "NMC27C32B"
@@ -1518,6 +1829,18 @@ pins = [
 ]
 chips = ["PM39F040"]
 
+# Memory_Datasheets/47/S29C51001.pdf p.2 Pin Configurations, 32-Pin PDIP.
+[[pinout]]
+id = "S29C51001T"
+cite = "Memory_Datasheets/47/S29C51001.pdf p.2 Pin Configurations (32-Pin PDIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["S29C51001B", "S29C51001T"]
+
 # Memory_Datasheets/17/S29C51002.pdf p.2 Pin Configurations, 32-Pin PDIP.
 [[pinout]]
 id = "S29C51002T"
@@ -1529,6 +1852,18 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
 ]
 chips = ["S29C51002B", "S29C51002T"]
+
+# Memory_Datasheets/47/S29C51004.pdf p.2 Pin Configurations, 32-Pin PDIP.
+[[pinout]]
+id = "S29C51004T"
+cite = "Memory_Datasheets/47/S29C51004.pdf p.2 Pin Configurations (32-Pin PDIP)"
+pins = [
+    "A18", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["S29C51004B", "S29C51004T"]
 
 [[pinout]]
 id = "SST27SF010"
@@ -1599,6 +1934,30 @@ pins = [
 ]
 chips = ["SST29EE010"]
 
+# Memory_Datasheets/47/SST29EE020.pdf p.5 Figure 3 (32-pin PDIP). Pin 30 is A17.
+[[pinout]]
+id = "SST29EE020"
+cite = "Memory_Datasheets/47/SST29EE020.pdf p.5 Figure 3 (32-pin PDIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["SST29EE020"]
+
+# Memory_Datasheets/47/SST29EE512.pdf p.5 Figure 3 (32-pin PDIP). Pins 1, 2 and 30 are NC.
+[[pinout]]
+id = "SST29EE512"
+cite = "Memory_Datasheets/47/SST29EE512.pdf p.5 Figure 3 (32-pin PDIP)"
+pins = [
+    "NC", "NC", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["SST29EE512"]
+
 # Memory_Datasheets/14/SST29SF512-010-020-040.pdf p.5 Figure 3, 32-pin
 # PDIP, one column for each part: pin 1 A18 (SST29SF040) or NC, pin 2 A16
 # or NC (SST29SF512), pin 30 A17 (SST29SF020, SST29SF040) or NC.
@@ -1645,6 +2004,28 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
 ]
 chips = ["SST29SF512"]
+
+[[pinout]]
+id = "SST39SF010A"
+cite = "SST39SF0x0A.pdf p.3 Figure 2-1 (32-lead PDIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["SST39SF010A"]
+
+[[pinout]]
+id = "SST39SF020A"
+cite = "SST39SF0x0A.pdf p.3 Figure 2-1 (32-lead PDIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["SST39SF020A"]
 
 # SST39SF0x0A.pdf p.3 Figure 2-1, 32-lead PDIP: pin 1 NC/A18 (note 1: A18
 # for the SST39SF040), pin 30 NC/A17 (note 2: A17 for the SST39SF040).
@@ -1700,6 +2081,39 @@ pins = [
 ]
 chips = ["TMS2732A"]
 
+[[pinout]]
+id = "TMS27C010A"
+cite = "Memory_Datasheets/47/TMS27C010A.pdf p.1 J package top view"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["TMS27C010A", "TMS27PC010A"]
+
+[[pinout]]
+id = "TMS27C020"
+cite = "Memory_Datasheets/47/TMS27C020.pdf p.1 J package top view"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
+]
+chips = ["TMS27C020", "TMS27PC020"]
+
+[[pinout]]
+id = "TMS27C040"
+cite = "Memory_Datasheets/47/TMS27C040.pdf p.1 J package top view"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["TMS27C040", "TMS27PC040"]
+
 # Memory_Datasheets/37/TMS28F010A.pdf p.1 N Package (the plastic DIP).
 [[pinout]]
 id = "TMS28F010A"
@@ -1723,6 +2137,18 @@ pins = [
 ]
 chips = ["UPD2764"]
 
+# Memory_Datasheets/47/V29C51001.pdf p.2 Pin Configurations, 32-Pin PDIP.
+[[pinout]]
+id = "V29C51001T"
+cite = "Memory_Datasheets/47/V29C51001.pdf p.2 Pin Configurations (32-Pin PDIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["V29C51001B", "V29C51001T"]
+
 # Memory_Datasheets/17/V29C51002.pdf p.2 Pin Configurations, 32-Pin PDIP.
 [[pinout]]
 id = "V29C51002T"
@@ -1736,6 +2162,28 @@ pins = [
 chips = ["V29C51002B", "V29C51002T"]
 
 [[pinout]]
+id = "W27C010"
+cite = "Memory_Datasheets/47/W27C010.pdf p.1 Pin Configurations (32-pin DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "PGM", "VCC",
+]
+chips = ["W27C010"]
+
+[[pinout]]
+id = "W27C020"
+cite = "Memory_Datasheets/47/W27C020.pdf p.1 Pin Configurations (32-pin DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "PGM", "VCC",
+]
+chips = ["W27C020"]
+
+[[pinout]]
 id = "W27C512"
 cite = "W27C512.pdf p.1 PIN CONFIGURATIONS (28-pin DIP)"
 pins = [
@@ -1745,6 +2193,17 @@ pins = [
     "A8", "A13", "A14", "VCC",
 ]
 chips = ["W27C512"]
+
+[[pinout]]
+id = "W27E040"
+cite = "Memory_Datasheets/47/W27E040.pdf p.1 Pin Configurations (32-pin DIP)"
+pins = [
+    "VPP", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
+]
+chips = ["W27E040"]
 
 [[pinout]]
 id = "W29C010M"
@@ -1757,6 +2216,30 @@ pins = [
 ]
 chips = []
 
+# Memory_Datasheets/47/W29C011A.pdf p.2 Pin Configurations (32-pin DIP). Same layout as the W29EE011.
+[[pinout]]
+id = "W29C011A"
+cite = "Memory_Datasheets/47/W29C011A.pdf p.2 Pin Configurations (32-pin DIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["W29C011A"]
+
+# Memory_Datasheets/47/W29C020.pdf p.2 Pin Configurations (32-pin DIP). Pin 30 is A17.
+[[pinout]]
+id = "W29C020"
+cite = "Memory_Datasheets/47/W29C020.pdf p.2 Pin Configurations (32-pin DIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["W29C020"]
+
 [[pinout]]
 id = "W29C020C"
 cite = "W29C020C.pdf p.2 Pin Configurations (32-pin DIP)"
@@ -1768,6 +2251,30 @@ pins = [
 ]
 chips = ["W29C020C"]
 
+# Memory_Datasheets/47/W29C022.pdf p.2 Pin Configurations (32-pin DIP). Pin 30 is A17.
+[[pinout]]
+id = "W29C022"
+cite = "Memory_Datasheets/47/W29C022.pdf p.2 Pin Configurations (32-pin DIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["W29C022"]
+
+# Memory_Datasheets/47/W29C042.pdf p.2 Pin Configurations (32-pin DIP). Pin 1 is A18, pin 30 is A17.
+[[pinout]]
+id = "W29C042"
+cite = "Memory_Datasheets/47/W29C042.pdf p.2 Pin Configurations (32-pin DIP)"
+pins = [
+    "A18", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
+]
+chips = ["W29C042"]
+
 [[pinout]]
 id = "W29EE011"
 cite = "Memory_Datasheets/10/W29EE011.pdf p.2 Pin Configurations (32-pin DIP)"
@@ -1778,6 +2285,18 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
 ]
 chips = ["W29EE011"]
+
+# Memory_Datasheets/47/W29EE012.pdf p.2 Pin Configurations (32-pin DIP). Same layout as the W29EE011.
+[[pinout]]
+id = "W29EE012"
+cite = "Memory_Datasheets/47/W29EE012.pdf p.2 Pin Configurations (32-pin DIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["W29EE012"]
 
 # Memory_Datasheets/17/W39F010.pdf p.2 3. Pin Configurations, 32-pin DIP.
 [[pinout]]

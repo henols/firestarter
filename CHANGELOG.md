@@ -24,7 +24,24 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   options of AT28C16, AT28C17, AT28C64 and AT28C256, 28C16AF, UPD28C04, X2804A and CAT28C512.
   Each one cites its datasheet pages. AT28C256E, AT28C010E and X2804AI share the spec of their
   base part.
- It lists the chips with filters, and shows
+- **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
+  datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
+  Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
+  group of another part: ETC2716 and M2716 (SGS-Thomson) (M2716 of ST), M2716M (2716), M2732A (ST)
+  (M2732A of SGS-Thomson), NMC27C16BQ (NMC27C16B), NMC27C32BQ (NMC27C32B), NMC27C32E (NMC27C32)
+  and NMC27C32EH (NMC27C32H). The write tests of the Intel M2732A, MBM2732A, NMC2732, NMC27C32
+  and NMC27C32H send the datasheet programming VPP. The database VPP of these rows is different
+  (#413). The TI 2532 has a read test with a HARDWARE warning: the shield drives its A11 (pin 18)
+  and PD/PGM (pin 20) as /CE and /OE, and the host refuses the row (#415).
+- **Firmware:** the datasheet suites cover more 0x08 EPROMs. These parts have their own datasheet
+  model, pin map and chip group: ST M27C2001 and M27C4001; AMD AM27C010, AM27H010 and AM27C040;
+  Macronix MX27C1000, MX27C2000, MX27C4000, MX27C2000A, MX27C8000 and MX27C8000A; Atmel AT27C010,
+  AT27C020, AT27C040 and AT27C080; Texas Instruments TMS27C010A, TMS27C020 and TMS27C040; National
+  NM27C010 and NM27C040; Intel 27C010; Winbond W27C010, W27C020 and W27E040. These names use the
+  model, pin map and chip group of another part: AT27C010L (AT27C010), TMS27PC010A and SMJ27C010A
+  (TMS27C010A), TMS27PC020 (TMS27C020), TMS27PC040 and SMJ27C040 (TMS27C040), W27E010 (W27C010) and
+  W27E020 (W27C020).
+- **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
   the hardware revision and the shield jumpers for the selected chip. Boards without Firestarter
@@ -109,6 +126,19 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover the AT49F001 and AT49F001A families and the AMIC
   A29001T and A29001U, and the 28C04A and 28C04AF EEPROMs. `tools/dsgroups/ds_coverage.py`
   reports which chip names the suites test.
+- **Firmware:** the datasheet suites test BQ4011YMA(TEST), DS1230AB(TEST), DS1230Y(TEST) and
+  M48T08Y in the chip groups of BQ4011Y, DS1230AB, DS1230Y and M48T08. The datasheet library
+  has the sheets of more SRAM and NVRAM parts (M48Z, M48T58, M48T35AV, FM1808B, FM18W08, W24257A,
+  W2465), and `Missing.txt` names the parts that have no sheet.
+- **Firmware:** the datasheet suites cover 19 more NOR flash parts (0x06): the SyncMOS and Mosel
+  Vitelic S29C51001, F29C51001, V29C51001, S29C51004, F29C51004 and V29C51004 (top and bottom
+  boot), the AMIC A290011T and A290011U, the Am29F002BB and Am29F002NBB, the AT49F040T, and the
+  SST39SF010A and SST39SF020A.
+- **CLI:** the datasheet library has the files of the 0x06 NOR flash names that no datasheet test
+  covers (`datasheets/Memory_Datasheets/47`). `Missing.txt` names the parts that have no file.
+- **Firmware:** the SRAM datasheet suite runs write_read and read on the protocol 0x29 rows
+  BQ4013YMA(TEST), BQ4014YMA(TEST) and DS1245AB(TEST), with the BQ4013, BQ4014 and DS1245Y/AB
+  datasheet specs. DS1245Y(TEST) is in the groups of DS1245AB(TEST).
 
 ### Changed
 
@@ -141,6 +171,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet test name filter matches only the test name, and `*` matches any
   run of characters. The guard tests check that the command reached the part. The strict tests
   check every datasheet rule.
+- **Firmware:** a failing datasheet test starts each violation in its message with the rule key,
+  for example `{tDH}`. After six violations the message gives only the keys of the others, so it
+  shows each key. `test/native/avr/DATASHEET_TESTS.md` gives the finding of each key that the
+  failing tests of the new 0x08 parts print.
 - **Firmware:** the datasheet suites check only the rules of the datasheets and the schematics,
   not the firmware design. They check the data in both directions for each part with a database
   row: after a write the part holds each byte that the host sent, and after a read the host has
