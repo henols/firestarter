@@ -20,6 +20,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x0E NV SRAMs. These parts have their own
+  datasheet model, pin map and chip group: Dallas DS1249AB and DS1250AB; TI BQ4015YMA; ST M48T129Y,
+  M48Z128Y, M48Z129Y and M48Z512Y. DS1249Y and DS1250Y use the model and chip group of DS1249AB and
+  DS1250AB. The M48T129Y model has the 16 TIMEKEEPER registers (alarm with RPT5 and the month,
+  watchdog, IRQ/FT, RST), and the M48Z129Y model has the open-drain RST and BL pins. The M48T129Y
+  and M48Z129Y rows hold the open-drain pin 30 high (#429). The M48T513Y is a 36-pin module on a
+  32-pin row and has no model (#430). The 3.3 V names of 0x0E have no model: the host refuses them
+  without `--force`. The datasheet library has the ST sheets of these parts in folder 47.
 - **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
   datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
   Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
