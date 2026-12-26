@@ -347,6 +347,10 @@ id = "BQ4014Y_TEST"
 chip = "BQ4014YMA(TEST)"
 
 [[row]]
+id = "BQ4015Y"
+chip = "BQ4015YMA(RW)"
+
+[[row]]
 id = "CAT28C256"
 chip = "CAT28C256"
 
@@ -397,6 +401,22 @@ chip = "DS1245AB(TEST)"
 [[row]]
 id = "DS1245Y"
 chip = "DS1245Y(RW)"
+
+[[row]]
+id = "DS1249AB"
+chip = "DS1249AB(RW)"
+
+[[row]]
+id = "DS1249Y"
+chip = "DS1249Y(RW)"
+
+[[row]]
+id = "DS1250AB"
+chip = "DS1250AB(RW)"
+
+[[row]]
+id = "DS1250Y"
+chip = "DS1250Y(RW)"
 
 [[row]]
 id = "EN29F010"
@@ -591,6 +611,10 @@ id = "M48T128Y"
 chip = "M48T128Y"
 
 [[row]]
+id = "M48T129Y"
+chip = "M48T129Y"
+
+[[row]]
 id = "M48T18"
 chip = "M48T18"
 
@@ -605,6 +629,18 @@ chip = "M48T59"
 [[row]]
 id = "M48T59Y"
 chip = "M48T59Y"
+
+[[row]]
+id = "M48Z128Y"
+chip = "M48Z128Y"
+
+[[row]]
+id = "M48Z129Y"
+chip = "M48Z129Y"
+
+[[row]]
+id = "M48Z512Y"
+chip = "M48Z512Y"
 
 [[row]]
 id = "M5M28F101A"
@@ -1069,6 +1105,18 @@ chip = "DS1245Y(TEST)"
 as = "DS1245AB_TEST"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.1, p.2, p.3, p.8: DS1245Y(TEST) and DS1245AB(TEST) are the DS1245Y and the DS1245AB on their protocol 0x29 rows. One datasheet for both parts, with one pin assignment, one mode table and one table of AC timings. The datasheet has no test mode"
+
+[[same_spec]]
+chip = "DS1249Y"
+as = "DS1249AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/46/DS1249Y-AB.pdf p.1, p.2, p.4-5, p.7: one datasheet for both parts, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "DS1250Y"
+as = "DS1250AB"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/46/DS1250Y-AB.pdf p.1, p.2, p.4-5, p.7: one datasheet for both parts, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
 
 [[same_spec]]
 chip = "ETC2716"
