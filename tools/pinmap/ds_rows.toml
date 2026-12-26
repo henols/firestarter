@@ -1087,6 +1087,14 @@ id = "X2816A"
 chip = "X2816A"
 
 [[row]]
+id = "X2816B"
+chip = "X2816B"
+
+[[row]]
+id = "X2816C"
+chip = "X2816C"
+
+[[row]]
 id = "X2864A"
 chip = "X2864AP"
 

@@ -2405,6 +2405,26 @@ pins = [
 chips = ["X2816A"]
 
 [[pinout]]
+id = "X2816B"
+cite = "Memory_Datasheets/48/X2816B.pdf p.1 Pin Configurations (DIP)"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE", "WE", "A9", "A8", "VCC",
+]
+chips = ["X2816B"]
+
+[[pinout]]
+id = "X2816C"
+cite = "Memory_Datasheets/48/X2816C.pdf p.1 Pin Configurations (DIP)"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "A10", "OE", "WE", "A9", "A8", "VCC",
+]
+chips = ["X2816C"]
+
+[[pinout]]
 id = "X2864A"
 cite = "X2864A.pdf p.1 (3-41) Pin Configurations (DIP)"
 pins = [
