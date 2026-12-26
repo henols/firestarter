@@ -507,8 +507,16 @@ id = "IS28F010"
 chip = "IS28F010"
 
 [[row]]
+id = "M2716_ST"
+chip = "M2716@ST"
+
+[[row]]
 id = "M2732A"
 chip = "M2732A@SGS-THOMSON"
+
+[[row]]
+id = "M2732A_INTEL"
+chip = "M2732A@INTEL"
 
 [[row]]
 id = "M27C1001"
@@ -609,6 +617,10 @@ chip = "MBM2716"
 [[row]]
 id = "MBM2732"
 chip = "MBM2732"
+
+[[row]]
+id = "MBM2732A"
+chip = "MBM2732A"
 
 [[row]]
 id = "MBM28F010"
@@ -735,6 +747,14 @@ id = "NM27C040"
 chip = "NM27C040"
 
 [[row]]
+id = "NMC2732_FAIRCHILD"
+chip = "NMC2732@FAIRCHILD"
+
+[[row]]
+id = "NMC2732_NSC"
+chip = "NMC2732@NSC"
+
+[[row]]
 id = "NMC27C16"
 chip = "NMC27C16"
 
@@ -743,12 +763,20 @@ id = "NMC27C16B"
 chip = "NMC27C16B"
 
 [[row]]
+id = "NMC27C32"
+chip = "NMC27C32"
+
+[[row]]
 id = "NMC27C32B"
 chip = "NMC27C32B@FAIRCHILD"
 
 [[row]]
 id = "NMC27C32B_NSC"
 chip = "NMC27C32B@NSC"
+
+[[row]]
+id = "NMC27C32H"
+chip = "NMC27C32H"
 
 [[row]]
 id = "NX29F010"
@@ -1043,10 +1071,34 @@ ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/02/DS1245Y-AB.pdf p.1, p.2, p.3, p.8: DS1245Y(TEST) and DS1245AB(TEST) are the DS1245Y and the DS1245AB on their protocol 0x29 rows. One datasheet for both parts, with one pin assignment, one mode table and one table of AC timings. The datasheet has no test mode"
 
 [[same_spec]]
+chip = "ETC2716"
+as = "M2716_ST"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/ETC2716.pdf p.1, p.3, p.5, p.7 and Memory_Datasheets/47/M2716.pdf p.2-3, p.5-6: the SGS-THOMSON datasheets of the ETC2716 and the M2716 give the same pin connections, the same mode table (program pulse on CE/PGM from VIL to VIH with OE at VIH and VPP at 25 V), the same 45-55 ms program pulse with 2 us setup and hold times, and VCC with or before VPP"
+
+[[same_spec]]
 chip = "HN482764G-3"
 as = "HN482764G"
 ops = ["read", "write"]
 cite = "Memory_Datasheets/47/HN482764G.pdf p.1-4: one datasheet for HN482764G-2, HN482764G and HN482764G-3, with one pin arrangement, one mode table and one table of programming timings; the grades differ in the read AC values tACC, tCE, tOE and tDF (p.2)"
+
+[[same_spec]]
+chip = "M2716@SGS-THOMSON"
+as = "M2716_ST"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/M2716.pdf p.1-3, p.5-6: the SGS-THOMSON datasheet of the M2716, with one pin connection, one mode table, one table of read timings and one table of programming timings. SGS-THOMSON Microelectronics is the company that is now ST"
+
+[[same_spec]]
+chip = "M2716M"
+as = "2716"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/M2716M.pdf p.1, p.4, p.6 and 2716.pdf p.1-2, p.6: the Intel datasheets of the M2716M and the 2716 give the same pin configuration, the same mode selection table (program pulse on CE/PGM from VIL to VIH with OE at VIH and VPP at 25 V), the same 45-55 ms program pulse with 2 us setup and hold times, and VCC with or before VPP; the M2716M has the military temperature range"
+
+[[same_spec]]
+chip = "M2732A@ST"
+as = "M2732A"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/30/M2732A.pdf p.1-3, p.5-7: the SGS-THOMSON datasheet of the M2732A, with one pin connection, one mode table, one table of read timings and one table of programming timings. SGS-THOMSON Microelectronics is the company that is now ST"
 
 [[same_spec]]
 chip = "M48T08Y"
@@ -1071,6 +1123,30 @@ chip = "M48T59Y"
 as = "M48T59"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T59.pdf p.2, p.4-5, p.9, p.12-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
+
+[[same_spec]]
+chip = "NMC27C16BQ"
+as = "NMC27C16B"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/29/NMC27C16B.pdf p.2, p.3, p.10: NMC27C16BQ is the order number of the NMC27C16B in the windowed ceramic DIP (package J24AQ), with one connection diagram, one mode table and one fast programming algorithm"
+
+[[same_spec]]
+chip = "NMC27C32BQ"
+as = "NMC27C32B"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/30/NMC27C32B.pdf p.2, p.3, p.10: NMC27C32BQ is the order number of the NMC27C32B in the windowed ceramic DIP (package J24AQ), with one connection diagram, one mode table and one fast programming algorithm"
+
+[[same_spec]]
+chip = "NMC27C32E"
+as = "NMC27C32"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/NMC27C32.pdf p.1-2, p.5-7: one datasheet for the NMC27C32 and the extended temperature range part NMC27C32E (p.2 ordering information), with one connection diagram, one mode table and one table of programming timings"
+
+[[same_spec]]
+chip = "NMC27C32EH"
+as = "NMC27C32H"
+ops = ["read", "write"]
+cite = "Memory_Datasheets/47/NMC27C32.pdf p.1-2, p.5-7: one datasheet for the NMC27C32H and the extended temperature range part NMC27C32EH (p.2 ordering information), with one connection diagram, one mode table and one table of programming timings (tPW 9-11 ms for both)"
 
 [[same_spec]]
 chip = "SMJ27C010A"
