@@ -55,6 +55,14 @@ id = "28C16AF"
 chip = "28C16AF"
 
 [[row]]
+id = "28C64A"
+chip = "28C64A"
+
+[[row]]
+id = "28C64AF"
+chip = "28C64AF"
+
+[[row]]
 id = "A290011T"
 chip = "A290011T"
 
@@ -261,6 +269,14 @@ chip = "AT28C64B"
 [[row]]
 id = "AT28C64E"
 chip = "AT28C64E"
+
+[[row]]
+id = "AT28HC64B"
+chip = "AT28HC64B"
+
+[[row]]
+id = "AT28HC64BF"
+chip = "AT28HC64BF"
 
 [[row]]
 id = "AT29C010A"
@@ -1078,6 +1094,10 @@ chip = "X2864AP"
 id = "X28C256"
 chip = "X28C256"
 
+[[row]]
+id = "X28HC64"
+chip = "X28HC64"
+
 [[same_spec]]
 chip = "AT27C010L"
 as = "AT27C010"
@@ -1095,6 +1115,24 @@ chip = "AT28C256E"
 as = "AT28C256"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "AT28C256.pdf p.21, p.29: one datasheet for both parts; the E option changes only the endurance (100K cycles at 10 ms)"
+
+[[same_spec]]
+chip = "AT28HC256"
+as = "AT28C256"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC256.pdf p.1, p.9-10, p.13-16: page of 64 bytes on A6-A14, tBLC 150 us, tWC 10 ms, toggle bit, SDP at 5555/2AAA, 64 ID bytes at 7FC0H-7FFFH, software chip erase (AN0544), chip erase with /OE at 12 V (tS = tH = 5 us, tW = 10 ms), 5 ms power-on delay: the AT28C256 values"
+
+[[same_spec]]
+chip = "AT28HC256E"
+as = "AT28C256"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC256.pdf p.29-30: the E option changes only the endurance (100K cycles); the write cycle stays 10 ms"
+
+[[same_spec]]
+chip = "AT28HC256F"
+as = "AT28C256F"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC256.pdf p.13 Table 6-4, p.29-30: the F option has a 3 ms write cycle, the AT28C256F value; all other values are the AT28C256 values"
 
 [[same_spec]]
 chip = "BQ4011YMA(TEST)"
