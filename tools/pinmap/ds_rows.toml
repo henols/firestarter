@@ -1051,6 +1051,18 @@ id = "W49F002U"
 chip = "W49F002U"
 
 [[row]]
+id = "WE128K8"
+chip = "WE128K8"
+
+[[row]]
+id = "WE256K8"
+chip = "WE256K8"
+
+[[row]]
+id = "WE512K8"
+chip = "WE512K8"
+
+[[row]]
 id = "X2804A"
 chip = "X2804A"
 
