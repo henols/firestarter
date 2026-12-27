@@ -1107,6 +1107,14 @@ id = "UPD28C04"
 chip = "UPD28C04"
 
 [[row]]
+id = "UPD28C256"
+chip = "UPD28C256"
+
+[[row]]
+id = "UPD28C64"
+chip = "UPD28C64"
+
+[[row]]
 id = "V29C51001B"
 chip = "V29C51001B"
 
