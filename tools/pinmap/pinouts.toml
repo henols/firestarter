@@ -2509,6 +2509,17 @@ pins = [
 chips = ["X2816C"]
 
 [[pinout]]
+id = "X28256"
+cite = "Memory_Datasheets/48/X28256.pdf p.1 Pin Configurations (DIP)"
+pins = [
+    "A14", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "A13", "WE", "VCC",
+]
+chips = ["X28256"]
+
+[[pinout]]
 id = "X2864A"
 cite = "X2864A.pdf p.1 (3-41) Pin Configurations (DIP)"
 pins = [
@@ -2520,6 +2531,17 @@ pins = [
 chips = ["X2864AP"]
 
 [[pinout]]
+id = "X28C010"
+cite = "Memory_Datasheets/48/X28C010.pdf p.1 Pinouts (CERDIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["X28C010"]
+
+[[pinout]]
 id = "X28C256"
 cite = "Memory_Datasheets/06/X28C256.pdf p.1 Pin Configuration (Plastic DIP)"
 pins = [
@@ -2529,6 +2551,17 @@ pins = [
     "A8", "A13", "WE", "VCC",
 ]
 chips = ["X28C256"]
+
+[[pinout]]
+id = "X28C64"
+cite = "Memory_Datasheets/48/X28C64.pdf p.1 Pin Configurations (Plastic CERDIP)"
+pins = [
+    "NC", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "NC", "WE", "VCC",
+]
+chips = ["X28C64", "X28C64(NonStandard)"]
 
 [[pinout]]
 id = "X28HC64"

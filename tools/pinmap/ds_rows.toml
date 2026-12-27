@@ -1131,12 +1131,24 @@ id = "X2816C"
 chip = "X2816C"
 
 [[row]]
+id = "X28256"
+chip = "X28256"
+
+[[row]]
 id = "X2864A"
 chip = "X2864AP"
 
 [[row]]
+id = "X28C010"
+chip = "X28C010"
+
+[[row]]
 id = "X28C256"
 chip = "X28C256"
+
+[[row]]
+id = "X28C64"
+chip = "X28C64"
 
 [[row]]
 id = "X28HC64"
@@ -1351,6 +1363,12 @@ chip = "X2804AI"
 as = "X2804A"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "Memory_Datasheets/44/X2804A.pdf p.1, p.2, p.3, p.4: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings; the I part has a wider temperature and VCC range"
+
+[[same_spec]]
+chip = "X28C64(NonStandard)"
+as = "X28C64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/X28C64.pdf p.1, p.4, p.7, p.11: (NonStandard) is a label of a database row, not a different part; the X28C64 datasheet gives its pinout, page write, SDP and write cycle"
 
 [[same_spec]]
 chip = "X28HC64(NonStandard)"
