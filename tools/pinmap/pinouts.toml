@@ -1624,10 +1624,17 @@ pins = [
 ]
 chips = ["MBM28F010"]
 
-# The 24-pin pinout of a 512-byte part, pin by pin from the DIP drawing of
-# each datasheet that uses it: 28C04A.pdf p.1, UPD28C04.pdf p.1,
-# X2804A.pdf p.1 and AT28C04.pdf p.1 (Memory_Datasheets/48, the 1990 Atmel
-# Data Book).
+# The 24-pin pinout of a 512-byte part. Each sheet below has the same DIP
+# drawing, pin by pin:
+# - 28C04A, 28C04AF: Memory_Datasheets/44/28C04A.pdf p.1 Package Types (DIP).
+#   p.4 names the 28C04AF write-cycle option.
+# - AT28C04, AT28C04E, AT28C04F: Memory_Datasheets/48/AT28C04.pdf p.1 Pin
+#   Configurations (DIP). p.5 and the p.8 ordering codes AT28C04(E,F) name
+#   the E and F options.
+# - UPD28C04: Memory_Datasheets/44/UPD28C04.pdf p.1 Pin Configuration,
+#   24-Pin Plastic DIP or Miniflat.
+# - X2804A, X2804AI: Memory_Datasheets/44/X2804A.pdf p.1 Pin Configuration.
+#   The sheet title names both parts.
 [[pinout]]
 id = "MC28C04A"
 cite = "Memory_Datasheets/44/28C04A.pdf p.1 Pin Configurations (DIP)"
