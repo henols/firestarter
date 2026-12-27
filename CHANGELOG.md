@@ -20,6 +20,27 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
+  their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
+  AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
+  AT28HC64BF, AT28HC256L, AT28MC010 and AT28C64B(Non-Standard); Microchip 28C16AF, 28C17A,
+  28C17AF, 28C64A and 28C64AF; Catalyst CAT28C16A, CAT28C17A, CAT28C64A, CAT28C65, CAT28C257,
+  CAT28C512 and CAT28C010; Xicor X2804A, X2816B, X2816C, X28C64, X28HC64, X28256 and X28C010;
+  ST M28C64, M28C64A, M28256 and M28010; Samsung KM28C64, KM28C64A and KM28C65A; NEC UPD28C04,
+  UPD28C64 and UPD28C256; Hitachi HN58C256AP; White WE128K8, WE256K8, WE512K8 and WME128K8. Each
+  one cites its datasheet pages. Other names share the spec of their base part, for example
+  AT28HC256 (AT28C256) and X28HC64(NonStandard) (X28HC64). The model has SDP per block, the
+  uPD28C256 erase pulse (#439) and the status bits of the ST parts. The database rows of the
+  AT28C64B(Non-Standard) (#435), the KM28C64 (#438) and the Maxwell 28C010/28C011 (#440) do not
+  agree with the datasheet. The names that have no datasheet in the library are in
+  `Missing.txt`.
+- **Firmware:** the datasheet suites cover more 0x0D (28C EEPROM) parts. These parts have their
+  own datasheet model, pin map and chip group: Atmel AT28C04 and AT28C04F; EXEL XL2804A. The
+  AT28C04E uses the model and chip group of the AT28C04F. The XL2804A has no DATA polling, so its
+  write fails on the DQ7 poll (#374).
+- **CLI:** the datasheet library has the Atmel AT28C04 and EXEL XL2804A sheets. The XL2804A
+  `vdd_mv` override cites its datasheet. The XL2804A `vcc_mv` is 5000, the datasheet supply
+  (5 V ± 5 %), not the decoded 5500.
 - **Firmware:** the datasheet suites cover more 0x10 flash parts. These parts have their own
   datasheet model, pin map and chip group: Catalyst CAT28F010, CAT28F020 and CAT28F512; ISSI
   IS28F020; ST M28F256 and M28F512; Intel M28F256; Intel 28F001BX-B. These names use the model and chip group of another part: HN28F101FP
