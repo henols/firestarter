@@ -275,12 +275,32 @@ id = "AT28C64E"
 chip = "AT28C64E"
 
 [[row]]
+id = "AT28HC16"
+chip = "AT28HC16"
+
+[[row]]
+id = "AT28HC256L"
+chip = "AT28HC256L"
+
+[[row]]
+id = "AT28HC64"
+chip = "AT28HC64"
+
+[[row]]
 id = "AT28HC64B"
 chip = "AT28HC64B"
 
 [[row]]
 id = "AT28HC64BF"
 chip = "AT28HC64BF"
+
+[[row]]
+id = "AT28MC010"
+chip = "AT28MC010"
+
+[[row]]
+id = "AT28PC64"
+chip = "AT28PC64"
 
 [[row]]
 id = "AT29C010A"
@@ -1167,10 +1187,34 @@ ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "Memory_Datasheets/31/AT28C010.pdf p.10, p.11: one datasheet for both parts; the E option changes only the endurance (100K cycles), the write time stays 10 ms"
 
 [[same_spec]]
+chip = "AT28C16F"
+as = "AT28C16E"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28C16F.pdf p.1-2, p.5, p.9: byte write, tWC 200 us for the E and F options, 32 ID bytes at 7E0H-7FFH, chip clear with /OE at 12 V, 5 ms power-on delay: the AT28C16E values"
+
+[[same_spec]]
+chip = "AT28C17F"
+as = "AT28C17E"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28C17F.pdf p.1-2, p.5, p.9: byte write, RDY/BUSY on pin 1, tWC 200 us for the E and F options, 32 ID bytes, chip clear with /OE at 12 V, 5 ms power-on delay: the AT28C17E values"
+
+[[same_spec]]
 chip = "AT28C256E"
 as = "AT28C256"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "AT28C256.pdf p.21, p.29: one datasheet for both parts; the E option changes only the endurance (100K cycles at 10 ms)"
+
+[[same_spec]]
+chip = "AT28C64F"
+as = "AT28C64E"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28C64F.pdf p.1-2, p.5, p.10: byte write, RDY/BUSY on pin 1, tWC 200 us for the E and F options, 32 ID bytes at 1FE0H-1FFFH, chip clear with /OE at 12 V, 5 ms power-on delay: the AT28C64E values"
+
+[[same_spec]]
+chip = "AT28HC16L"
+as = "AT28HC16"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC16.pdf p.1, p.8-11: one datasheet for both parts; the L option changes only the standby current"
 
 [[same_spec]]
 chip = "AT28HC256"
@@ -1189,6 +1233,18 @@ chip = "AT28HC256F"
 as = "AT28C256F"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "Memory_Datasheets/48/AT28HC256.pdf p.13 Table 6-4, p.29-30: the F option has a 3 ms write cycle, the AT28C256F value; all other values are the AT28C256 values"
+
+[[same_spec]]
+chip = "AT28HC64L"
+as = "AT28HC64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC64.pdf p.1, p.9-12: one datasheet for both parts; the L option changes only the standby current"
+
+[[same_spec]]
+chip = "AT28PC64E"
+as = "AT28PC64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28PC64.pdf p.9-10: the E option changes only the endurance (100K cycles); the write time stays 2 ms"
 
 [[same_spec]]
 chip = "BQ4011YMA(TEST)"
