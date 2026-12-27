@@ -502,7 +502,8 @@ chips = ["AT28C16", "AT28C16E", "AT28C16F", "CAT28C16A"]
 
 # The AT28C17 (Memory_Datasheets/33/AT28C17.pdf p.1 PDIP, SOIC): the
 # 28-pin pinout of a 2 KB part with RDY/BUSY on pin 1 and NC on pins 2, 23
-# and 26.
+# and 26. CAT28C17A.pdf p.2 and the Microchip 28C17A.pdf p.1 (DIP/SOIC) draw
+# the same pins.
 [[pinout]]
 id = "AT28C17"
 cite = "Memory_Datasheets/33/AT28C17.pdf p.1 Pin Configurations (PDIP, SOIC)"
@@ -512,7 +513,7 @@ pins = [
     "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "NC", "A9",
     "A8", "NC", "WE", "VCC",
 ]
-chips = ["AT28C17", "AT28C17E", "AT28C17F", "CAT28C17A"]
+chips = ["28C17A", "28C17AF", "AT28C17", "AT28C17E", "AT28C17F", "CAT28C17A"]
 
 # The 28-pin pinout of a 32 KB part, pin by pin from the DIP drawing of each
 # datasheet that uses it: AT28C256.pdf p.4 (and the p.5 Table 2-1 pin
