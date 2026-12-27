@@ -239,16 +239,8 @@ id = "AT28C010"
 chip = "AT28C010"
 
 [[row]]
-id = "AT28C04"
-chip = "AT28C04"
-
-[[row]]
 id = "AT28C040"
 chip = "AT28C040"
-
-[[row]]
-id = "AT28C04E"
-chip = "AT28C04E"
 
 [[row]]
 id = "AT28C16"
@@ -1305,12 +1297,6 @@ chip = "AT28C010E"
 as = "AT28C010"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "Memory_Datasheets/31/AT28C010.pdf p.10, p.11: one datasheet for both parts; the E option changes only the endurance (100K cycles), the write time stays 10 ms"
-
-[[same_spec]]
-chip = "AT28C04F"
-as = "AT28C04E"
-ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
-cite = "Memory_Datasheets/48/AT28C04.pdf p.2, p.5-6, p.9: byte write, tWC 200 us for the E and F options, chip clear with /OE at 12 V, 5 ms power-on delay: the AT28C04E values; the F option changes only the write time"
 
 [[same_spec]]
 chip = "AT28C16F"

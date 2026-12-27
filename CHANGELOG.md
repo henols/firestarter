@@ -22,7 +22,7 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
-  AT28C64 and AT28C256; Atmel AT28C04, AT28C04E, AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
+  AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
   AT28HC64BF, AT28HC256L, AT28MC010 and AT28C64B(Non-Standard); Microchip 28C16AF, 28C17A,
   28C17AF, 28C64A and 28C64AF; Catalyst CAT28C16A, CAT28C17A, CAT28C64A, CAT28C65, CAT28C257,
   CAT28C512 and CAT28C010; Xicor X2804A, X2816B, X2816C, X28C64, X28HC64, X28256 and X28C010;
