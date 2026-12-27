@@ -363,6 +363,18 @@ id = "CAT28F001P_T"
 chip = "CAT28F001P-T"
 
 [[row]]
+id = "CAT28F010"
+chip = "CAT28F010"
+
+[[row]]
+id = "CAT28F020"
+chip = "CAT28F020"
+
+[[row]]
+id = "CAT28F512"
+chip = "CAT28F512"
+
+[[row]]
 id = "DS1220AB"
 chip = "DS1220(RW)"
 
@@ -507,6 +519,10 @@ id = "IS28F010"
 chip = "IS28F010"
 
 [[row]]
+id = "IS28F020"
+chip = "IS28F020"
+
+[[row]]
 id = "M2716_ST"
 chip = "M2716@ST"
 
@@ -553,6 +569,18 @@ chip = "M28F101@SGS-THOMSON"
 [[row]]
 id = "M28F201"
 chip = "M28F201@SGS-THOMSON"
+
+[[row]]
+id = "M28F256"
+chip = "M28F256@SGS-THOMSON"
+
+[[row]]
+id = "M28F256_INTEL"
+chip = "M28F256@INTEL"
+
+[[row]]
+id = "M28F512"
+chip = "M28F512"
 
 [[row]]
 id = "M29F002B"
@@ -781,6 +809,10 @@ chip = "NMC27C32H"
 [[row]]
 id = "NX29F010"
 chip = "NX29F010"
+
+[[row]]
+id = "P28F001BX_B"
+chip = "P28F001BX-B"
 
 [[row]]
 id = "P28F001BX_T"
@@ -1077,6 +1109,12 @@ ops = ["read", "write"]
 cite = "Memory_Datasheets/47/ETC2716.pdf p.1, p.3, p.5, p.7 and Memory_Datasheets/47/M2716.pdf p.2-3, p.5-6: the SGS-THOMSON datasheets of the ETC2716 and the M2716 give the same pin connections, the same mode table (program pulse on CE/PGM from VIL to VIH with OE at VIH and VPP at 25 V), the same 45-55 ms program pulse with 2 us setup and hold times, and VCC with or before VPP"
 
 [[same_spec]]
+chip = "HN28F101FP"
+as = "HN28F101"
+ops = ["boot_block_write", "check_chip_id", "erase", "read", "write"]
+cite = "Memory_Datasheets/37/HN28F101.pdf p.1-2: one datasheet for the HN28F101P (32-pin DIP) and the HN28F101FP (32-pin SOP), with one pin arrangement for the HN28F101P/FP series (p.2), one mode table and one set of program and erase algorithms"
+
+[[same_spec]]
 chip = "HN482764G-3"
 as = "HN482764G"
 ops = ["read", "write"]
@@ -1099,6 +1137,12 @@ chip = "M2732A@ST"
 as = "M2732A"
 ops = ["read", "write"]
 cite = "Memory_Datasheets/30/M2732A.pdf p.1-3, p.5-7: the SGS-THOMSON datasheet of the M2732A, with one pin connection, one mode table, one table of read timings and one table of programming timings. SGS-THOMSON Microelectronics is the company that is now ST"
+
+[[same_spec]]
+chip = "M28F256@ST"
+as = "M28F256"
+ops = ["boot_block_write", "check_chip_id", "erase", "read", "write"]
+cite = "Memory_Datasheets/48/M28F256.pdf p.1-4, p.16: the SGS-THOMSON datasheet of the M28F256 (March 1996), with one pin connection drawing, one operations table, one electronic signature 20h A8h and one PRESTO F program and erase algorithm. SGS-THOMSON Microelectronics is the company that is now ST"
 
 [[same_spec]]
 chip = "M48T08Y"
@@ -1159,6 +1203,12 @@ chip = "SMJ27C040"
 as = "TMS27C040"
 ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
 cite = "Memory_Datasheets/47/SMJ27C040.pdf p.2 Table 2 and device code 50h, p.3 SNAP! Pulse programming and signature 9750h: the TMS27C040 modes, codes and algorithm"
+
+[[same_spec]]
+chip = "SST28SF040"
+as = "SST28SF040A"
+ops = ["boot_block_write", "check_chip_id", "erase", "read", "write"]
+cite = "Memory_Datasheets/48/SST28SF040.pdf p.6, p.9, p.11 and Memory_Datasheets/36/SST28SF040A.pdf p.6, p.9, p.11: the two SST datasheets give the same command set (sector erase 20H D0H, byte program 10H, chip erase 30H 30H, reset FFH, read ID 90H), the same identifier BFH 04H, the same seven-cycle software data protection, the same timings (TBP 40 us, TSE 4 ms, TSCE 20 ms, TRST 4 us) and the same power-up times (TPU-READ and TPU-WRITE 10 ms)"
 
 [[same_spec]]
 chip = "TMS27PC010A"

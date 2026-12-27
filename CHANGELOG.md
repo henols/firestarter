@@ -20,6 +20,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x10 flash parts. These parts have their own
+  datasheet model, pin map and chip group: Catalyst CAT28F010, CAT28F020 and CAT28F512; ISSI
+  IS28F020; ST M28F256 and M28F512; Intel M28F256; Intel 28F001BX-B. These names use the model and chip group of another part: HN28F101FP
+  (HN28F101), M28F256 (ST) (M28F256 of SGS-Thomson) and SST28SF040 (SST28SF040A). The Intel
+  M28F256 model reads its identifier with 80H only, and stops the erase after 80 pulses. The
+  database rows of the IS28F020 (#427) and the Intel M28F256 (#428) do not agree with the
+  datasheet.
 - **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
   datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
   Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
