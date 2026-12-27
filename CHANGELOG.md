@@ -20,10 +20,20 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
-- **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names: the E and F
-  options of AT28C16, AT28C17, AT28C64 and AT28C256, 28C16AF, UPD28C04, X2804A and CAT28C512.
-  Each one cites its datasheet pages. AT28C256E, AT28C010E and X2804AI share the spec of their
-  base part.
+- **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
+  their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
+  AT28C64 and AT28C256; Atmel AT28C04, AT28C04E, AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
+  AT28HC64BF, AT28HC256L, AT28MC010 and AT28C64B(Non-Standard); Microchip 28C16AF, 28C17A,
+  28C17AF, 28C64A and 28C64AF; Catalyst CAT28C16A, CAT28C17A, CAT28C64A, CAT28C65, CAT28C257,
+  CAT28C512 and CAT28C010; Xicor X2804A, X2816B, X2816C, X28C64, X28HC64, X28256 and X28C010;
+  ST M28C64, M28C64A, M28256 and M28010; Samsung KM28C64, KM28C64A and KM28C65A; NEC UPD28C04,
+  UPD28C64 and UPD28C256; Hitachi HN58C256AP; White WE128K8, WE256K8, WE512K8 and WME128K8. Each
+  one cites its datasheet pages. Other names share the spec of their base part, for example
+  AT28HC256 (AT28C256) and X28HC64(NonStandard) (X28HC64). The model has SDP per block, the
+  uPD28C256 erase pulse (#439) and the status bits of the ST parts. The database rows of the
+  AT28C64B(Non-Standard) (#435), the KM28C64 (#438) and the Maxwell 28C010/28C011 (#440) do not
+  agree with the datasheet. The names that have no datasheet in the library are in
+  `Missing.txt`.
 - **Firmware:** the datasheet suites cover more 0x10 flash parts. These parts have their own
   datasheet model, pin map and chip group: Catalyst CAT28F010, CAT28F020 and CAT28F512; ISSI
   IS28F020; ST M28F256 and M28F512; Intel M28F256; Intel 28F001BX-B. These names use the model and chip group of another part: HN28F101FP
@@ -31,6 +41,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   M28F256 model reads its identifier with 80H only, and stops the erase after 80 pulses. The
   database rows of the IS28F020 (#427) and the Intel M28F256 (#428) do not agree with the
   datasheet.
+- **Firmware:** the datasheet suites cover more 0x0E NV SRAMs. These parts have their own
+  datasheet model, pin map and chip group: Dallas DS1249AB and DS1250AB; TI BQ4015YMA; ST M48T129Y,
+  M48Z128Y, M48Z129Y and M48Z512Y. DS1249Y and DS1250Y use the model and chip group of DS1249AB and
+  DS1250AB. The M48T129Y model has the 16 TIMEKEEPER registers (alarm with RPT5 and the month,
+  watchdog, IRQ/FT, RST), and the M48Z129Y model has the open-drain RST and BL pins. The M48T513Y
+  is a 36-pin module on a 32-pin row and has no model (#430). The 3.3 V names of 0x0E have no
+  model: the host refuses them without `--force`. The datasheet library has the ST sheets of these
+  parts in folder 47.
 - **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
   datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
   Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
@@ -223,6 +241,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
+  M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
+  M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
 - **CLI:** a `dev test` blank-check step on a chip that is not blank gives the address and the
   value of the first byte that is not 0xFF. Before, the step showed `MSG_ERR_TIMEOUT` as its
   error, which is the host's own stop of the read. A blank check that does not complete still
