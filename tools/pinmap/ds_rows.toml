@@ -415,16 +415,40 @@ id = "BQ4014Y_TEST"
 chip = "BQ4014YMA(TEST)"
 
 [[row]]
+id = "CAT28C010"
+chip = "CAT28C010"
+
+[[row]]
+id = "CAT28C16A"
+chip = "CAT28C16A"
+
+[[row]]
+id = "CAT28C17A"
+chip = "CAT28C17A"
+
+[[row]]
 id = "CAT28C256"
 chip = "CAT28C256"
+
+[[row]]
+id = "CAT28C257"
+chip = "CAT28C257"
 
 [[row]]
 id = "CAT28C512"
 chip = "CAT28C512"
 
 [[row]]
+id = "CAT28C64A"
+chip = "CAT28C64A"
+
+[[row]]
 id = "CAT28C64B"
 chip = "CAT28C64B"
+
+[[row]]
+id = "CAT28C65"
+chip = "CAT28C65"
 
 [[row]]
 id = "CAT28F001P_B"
@@ -1265,6 +1289,12 @@ chip = "BQ4011YMA(TEST)"
 as = "BQ4011Y"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/40/BQ4011.pdf p.1, p.2, p.4, p.6, p.8, p.10: the bq4011Y in the MA package (p.10 Ordering Information), with one pin assignment, one truth table, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "CAT28C16AI"
+as = "CAT28C16A"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/CAT28C16A.pdf p.9: the I suffix is the industrial temperature range; the timings and the modes are the CAT28C16A values"
 
 [[same_spec]]
 chip = "DS1230AB(TEST)"
