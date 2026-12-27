@@ -475,7 +475,7 @@ pins = [
     "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
     "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
 ]
-chips = ["AT28C010", "AT28C010E", "CAT28C010", "M28010"]
+chips = ["AT28C010", "AT28C010E", "CAT28C010", "M28010", "WME128K8"]
 
 [[pinout]]
 id = "AT28C040"

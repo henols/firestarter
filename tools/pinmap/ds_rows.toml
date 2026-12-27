@@ -1215,6 +1215,10 @@ id = "WE512K8"
 chip = "WE512K8"
 
 [[row]]
+id = "WME128K8"
+chip = "WME128K8"
+
+[[row]]
 id = "X2804A"
 chip = "X2804A"
 
