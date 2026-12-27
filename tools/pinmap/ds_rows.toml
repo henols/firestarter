@@ -51,6 +51,26 @@ id = "28C16A"
 chip = "28C16A"
 
 [[row]]
+id = "28C16AF"
+chip = "28C16AF"
+
+[[row]]
+id = "28C17A"
+chip = "28C17A"
+
+[[row]]
+id = "28C17AF"
+chip = "28C17AF"
+
+[[row]]
+id = "28C64A"
+chip = "28C64A"
+
+[[row]]
+id = "28C64AF"
+chip = "28C64AF"
+
+[[row]]
 id = "A290011T"
 chip = "A290011T"
 
@@ -235,12 +255,24 @@ id = "AT28C16"
 chip = "AT28C16"
 
 [[row]]
+id = "AT28C16E"
+chip = "AT28C16E"
+
+[[row]]
 id = "AT28C17"
 chip = "AT28C17"
 
 [[row]]
+id = "AT28C17E"
+chip = "AT28C17E"
+
+[[row]]
 id = "AT28C256"
 chip = "AT28C256"
+
+[[row]]
+id = "AT28C256F"
+chip = "AT28C256F"
 
 [[row]]
 id = "AT28C64"
@@ -249,6 +281,42 @@ chip = "AT28C64"
 [[row]]
 id = "AT28C64B"
 chip = "AT28C64B"
+
+[[row]]
+id = "AT28C64B_NS"
+chip = "AT28C64B(Non-Standard)"
+
+[[row]]
+id = "AT28C64E"
+chip = "AT28C64E"
+
+[[row]]
+id = "AT28HC16"
+chip = "AT28HC16"
+
+[[row]]
+id = "AT28HC256L"
+chip = "AT28HC256L"
+
+[[row]]
+id = "AT28HC64"
+chip = "AT28HC64"
+
+[[row]]
+id = "AT28HC64B"
+chip = "AT28HC64B"
+
+[[row]]
+id = "AT28HC64BF"
+chip = "AT28HC64BF"
+
+[[row]]
+id = "AT28MC010"
+chip = "AT28MC010"
+
+[[row]]
+id = "AT28PC64"
+chip = "AT28PC64"
 
 [[row]]
 id = "AT29C010A"
@@ -359,12 +427,40 @@ id = "BQ4015Y"
 chip = "BQ4015YMA(RW)"
 
 [[row]]
+id = "CAT28C010"
+chip = "CAT28C010"
+
+[[row]]
+id = "CAT28C16A"
+chip = "CAT28C16A"
+
+[[row]]
+id = "CAT28C17A"
+chip = "CAT28C17A"
+
+[[row]]
 id = "CAT28C256"
 chip = "CAT28C256"
 
 [[row]]
+id = "CAT28C257"
+chip = "CAT28C257"
+
+[[row]]
+id = "CAT28C512"
+chip = "CAT28C512"
+
+[[row]]
+id = "CAT28C64A"
+chip = "CAT28C64A"
+
+[[row]]
 id = "CAT28C64B"
 chip = "CAT28C64B"
+
+[[row]]
+id = "CAT28C65"
+chip = "CAT28C65"
 
 [[row]]
 id = "CAT28F001P_B"
@@ -515,6 +611,10 @@ id = "HN482764G"
 chip = "HN482764G"
 
 [[row]]
+id = "HN58C256AP"
+chip = "HN58C256AP"
+
+[[row]]
 id = "HY29F002T"
 chip = "HY29F002T"
 
@@ -549,6 +649,18 @@ chip = "IS28F010"
 [[row]]
 id = "IS28F020"
 chip = "IS28F020"
+
+[[row]]
+id = "KM28C64"
+chip = "KM28C64"
+
+[[row]]
+id = "KM28C64A"
+chip = "KM28C64A"
+
+[[row]]
+id = "KM28C65A"
+chip = "KM28C65A"
 
 [[row]]
 id = "M2716_ST"
@@ -589,6 +701,22 @@ chip = "M27C512"
 [[row]]
 id = "M27C801"
 chip = "M27C801"
+
+[[row]]
+id = "M28010"
+chip = "M28010"
+
+[[row]]
+id = "M28256"
+chip = "M28256"
+
+[[row]]
+id = "M28C64"
+chip = "M28C64"
+
+[[row]]
+id = "M28C64A"
+chip = "M28C64A"
 
 [[row]]
 id = "M28F101"
@@ -1015,6 +1143,18 @@ id = "UPD2764"
 chip = "UPD2764"
 
 [[row]]
+id = "UPD28C04"
+chip = "UPD28C04"
+
+[[row]]
+id = "UPD28C256"
+chip = "UPD28C256"
+
+[[row]]
+id = "UPD28C64"
+chip = "UPD28C64"
+
+[[row]]
 id = "V29C51001B"
 chip = "V29C51001B"
 
@@ -1099,16 +1239,60 @@ id = "W49F002U"
 chip = "W49F002U"
 
 [[row]]
+id = "WE128K8"
+chip = "WE128K8"
+
+[[row]]
+id = "WE256K8"
+chip = "WE256K8"
+
+[[row]]
+id = "WE512K8"
+chip = "WE512K8"
+
+[[row]]
+id = "WME128K8"
+chip = "WME128K8"
+
+[[row]]
+id = "X2804A"
+chip = "X2804A"
+
+[[row]]
 id = "X2816A"
 chip = "X2816A"
+
+[[row]]
+id = "X2816B"
+chip = "X2816B"
+
+[[row]]
+id = "X2816C"
+chip = "X2816C"
+
+[[row]]
+id = "X28256"
+chip = "X28256"
 
 [[row]]
 id = "X2864A"
 chip = "X2864AP"
 
 [[row]]
+id = "X28C010"
+chip = "X28C010"
+
+[[row]]
 id = "X28C256"
 chip = "X28C256"
+
+[[row]]
+id = "X28C64"
+chip = "X28C64"
+
+[[row]]
+id = "X28HC64"
+chip = "X28HC64"
 
 [[row]]
 id = "XL2804A"
@@ -1121,16 +1305,88 @@ ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_pag
 cite = "Memory_Datasheets/47/AT27C010.pdf p.1, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode table and one programming algorithm; the L part has a lower active read current (p.1, p.4: ICC 25 mA against 35 mA at 5 MHz)"
 
 [[same_spec]]
+chip = "AT28C010E"
+as = "AT28C010"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/31/AT28C010.pdf p.10, p.11: one datasheet for both parts; the E option changes only the endurance (100K cycles), the write time stays 10 ms"
+
+[[same_spec]]
 chip = "AT28C04E"
 as = "AT28C04F"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "Memory_Datasheets/44/AT28C04.pdf p.1, p.2, p.5, p.9: one datasheet for the AT28C04, the AT28C04E and the AT28C04F, with one pin configuration (p.1) and one mode table (p.2). The E and F options have the same 200 us write cycle (p.5 tWC, p.9 Options); the E option has a higher write endurance (p.9: 100K write cycles)"
 
 [[same_spec]]
+chip = "AT28C16F"
+as = "AT28C16E"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28C16F.pdf p.1-2, p.5, p.9: byte write, tWC 200 us for the E and F options, 32 ID bytes at 7E0H-7FFH, chip clear with /OE at 12 V, 5 ms power-on delay: the AT28C16E values"
+
+[[same_spec]]
+chip = "AT28C17F"
+as = "AT28C17E"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28C17F.pdf p.1-2, p.5, p.9: byte write, RDY/BUSY on pin 1, tWC 200 us for the E and F options, 32 ID bytes, chip clear with /OE at 12 V, 5 ms power-on delay: the AT28C17E values"
+
+[[same_spec]]
+chip = "AT28C256E"
+as = "AT28C256"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "AT28C256.pdf p.21, p.29: one datasheet for both parts; the E option changes only the endurance (100K cycles at 10 ms)"
+
+[[same_spec]]
+chip = "AT28C64F"
+as = "AT28C64E"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28C64F.pdf p.1-2, p.5, p.10: byte write, RDY/BUSY on pin 1, tWC 200 us for the E and F options, 32 ID bytes at 1FE0H-1FFFH, chip clear with /OE at 12 V, 5 ms power-on delay: the AT28C64E values"
+
+[[same_spec]]
+chip = "AT28HC16L"
+as = "AT28HC16"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC16.pdf p.1, p.8-11: one datasheet for both parts; the L option changes only the standby current"
+
+[[same_spec]]
+chip = "AT28HC256"
+as = "AT28C256"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC256.pdf p.1, p.9-10, p.13-16: page of 64 bytes on A6-A14, tBLC 150 us, tWC 10 ms, toggle bit, SDP at 5555/2AAA, 64 ID bytes at 7FC0H-7FFFH, software chip erase (AN0544), chip erase with /OE at 12 V (tS = tH = 5 us, tW = 10 ms), 5 ms power-on delay: the AT28C256 values"
+
+[[same_spec]]
+chip = "AT28HC256E"
+as = "AT28C256"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC256.pdf p.29-30: the E option changes only the endurance (100K cycles); the write cycle stays 10 ms"
+
+[[same_spec]]
+chip = "AT28HC256F"
+as = "AT28C256F"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC256.pdf p.13 Table 6-4, p.29-30: the F option has a 3 ms write cycle, the AT28C256F value; all other values are the AT28C256 values"
+
+[[same_spec]]
+chip = "AT28HC64L"
+as = "AT28HC64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28HC64.pdf p.1, p.9-12: one datasheet for both parts; the L option changes only the standby current"
+
+[[same_spec]]
+chip = "AT28PC64E"
+as = "AT28PC64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/AT28PC64.pdf p.9-10: the E option changes only the endurance (100K cycles); the write time stays 2 ms"
+
+[[same_spec]]
 chip = "BQ4011YMA(TEST)"
 as = "BQ4011Y"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/40/BQ4011.pdf p.1, p.2, p.4, p.6, p.8, p.10: the bq4011Y in the MA package (p.10 Ordering Information), with one pin assignment, one truth table, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "CAT28C16AI"
+as = "CAT28C16A"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/CAT28C16A.pdf p.9: the I suffix is the industrial temperature range; the timings and the modes are the CAT28C16A values"
 
 [[same_spec]]
 chip = "DS1230AB(TEST)"
@@ -1305,3 +1561,21 @@ chip = "W27E020"
 as = "W27C020"
 ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
 cite = "Memory_Datasheets/47/W27E020.pdf p.3 Table of Operating Modes, p.7, p.10, p.11: the same modes, codes DAh 85h, timings and algorithms as Memory_Datasheets/47/W27C020.pdf p.3, p.7, p.10, p.11"
+
+[[same_spec]]
+chip = "X2804AI"
+as = "X2804A"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/44/X2804A.pdf p.1, p.2, p.3, p.4: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings; the I part has a wider temperature and VCC range"
+
+[[same_spec]]
+chip = "X28C64(NonStandard)"
+as = "X28C64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/X28C64.pdf p.1, p.4, p.7, p.11: (NonStandard) is a label of a database row, not a different part; the X28C64 datasheet gives its pinout, page write, SDP and write cycle"
+
+[[same_spec]]
+chip = "X28HC64(NonStandard)"
+as = "X28HC64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/X28HC64.pdf p.1, p.3, p.6-7, p.12: (NonStandard) is a label of a database row, not a different part; the X28HC64 datasheet gives its pinout, page write, SDP and write cycle"
