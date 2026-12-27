@@ -667,6 +667,22 @@ id = "M27C801"
 chip = "M27C801"
 
 [[row]]
+id = "M28010"
+chip = "M28010"
+
+[[row]]
+id = "M28256"
+chip = "M28256"
+
+[[row]]
+id = "M28C64"
+chip = "M28C64"
+
+[[row]]
+id = "M28C64A"
+chip = "M28C64A"
+
+[[row]]
 id = "M28F101"
 chip = "M28F101@SGS-THOMSON"
 
