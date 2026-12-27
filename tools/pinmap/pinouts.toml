@@ -478,6 +478,16 @@ pins = [
 chips = ["AT28C010"]
 
 [[pinout]]
+id = "AT28C04"
+cite = "Memory_Datasheets/44/AT28C04.pdf p.1 Pin Configurations (DIP), p.9 Ordering Information (AT28C04E, AT28C04F)"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "NC", "OE", "WE", "NC", "A8", "VCC",
+]
+chips = ["AT28C04", "AT28C04E", "AT28C04F"]
+
+[[pinout]]
 id = "AT28C040"
 cite = "Memory_Datasheets/31/AT28C040.pdf p.1 Pin Configurations (Side Braze)"
 pins = [
@@ -2502,3 +2512,13 @@ pins = [
     "A8", "A13", "WE", "VCC",
 ]
 chips = ["X28C256"]
+
+[[pinout]]
+id = "XL2804A"
+cite = "Memory_Datasheets/44/XL2804A.pdf p.1 Pin Configuration (24 Pin PDIP)"
+pins = [
+    "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0",
+    "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
+    "DQ7", "CE", "NC", "OE", "WE", "NC", "A8", "VCC",
+]
+chips = ["XL2804A"]

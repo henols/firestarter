@@ -219,8 +219,16 @@ id = "AT28C010"
 chip = "AT28C010"
 
 [[row]]
+id = "AT28C04"
+chip = "AT28C04"
+
+[[row]]
 id = "AT28C040"
 chip = "AT28C040"
+
+[[row]]
+id = "AT28C04F"
+chip = "AT28C04F"
 
 [[row]]
 id = "AT28C16"
@@ -1102,11 +1110,21 @@ chip = "X2864AP"
 id = "X28C256"
 chip = "X28C256"
 
+[[row]]
+id = "XL2804A"
+chip = "XL2804A"
+
 [[same_spec]]
 chip = "AT27C010L"
 as = "AT27C010"
 ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
 cite = "Memory_Datasheets/47/AT27C010.pdf p.1, p.3, p.7: one datasheet for both parts, with one pin assignment, one mode table and one programming algorithm; the L part has a lower active read current (p.1, p.4: ICC 25 mA against 35 mA at 5 MHz)"
+
+[[same_spec]]
+chip = "AT28C04E"
+as = "AT28C04F"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/44/AT28C04.pdf p.1, p.2, p.5, p.9: one datasheet for the AT28C04, the AT28C04E and the AT28C04F, with one pin configuration (p.1) and one mode table (p.2). The E and F options have the same 200 us write cycle (p.5 tWC, p.9 Options); the E option has a higher write endurance (p.9: 100K write cycles)"
 
 [[same_spec]]
 chip = "BQ4011YMA(TEST)"
