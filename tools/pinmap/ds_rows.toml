@@ -627,6 +627,18 @@ id = "IS28F020"
 chip = "IS28F020"
 
 [[row]]
+id = "KM28C64"
+chip = "KM28C64"
+
+[[row]]
+id = "KM28C64A"
+chip = "KM28C64A"
+
+[[row]]
+id = "KM28C65A"
+chip = "KM28C65A"
+
+[[row]]
 id = "M2716_ST"
 chip = "M2716@ST"
 
