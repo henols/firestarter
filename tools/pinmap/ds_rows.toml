@@ -239,8 +239,16 @@ id = "AT28C010"
 chip = "AT28C010"
 
 [[row]]
+id = "AT28C04"
+chip = "AT28C04"
+
+[[row]]
 id = "AT28C040"
 chip = "AT28C040"
+
+[[row]]
+id = "AT28C04F"
+chip = "AT28C04F"
 
 [[row]]
 id = "AT28C16"
@@ -1286,6 +1294,10 @@ chip = "X28C64"
 id = "X28HC64"
 chip = "X28HC64"
 
+[[row]]
+id = "XL2804A"
+chip = "XL2804A"
+
 [[same_spec]]
 chip = "AT27C010L"
 as = "AT27C010"
@@ -1297,6 +1309,12 @@ chip = "AT28C010E"
 as = "AT28C010"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "Memory_Datasheets/31/AT28C010.pdf p.10, p.11: one datasheet for both parts; the E option changes only the endurance (100K cycles), the write time stays 10 ms"
+
+[[same_spec]]
+chip = "AT28C04E"
+as = "AT28C04F"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/44/AT28C04.pdf p.1, p.2, p.5, p.9: one datasheet for the AT28C04, the AT28C04E and the AT28C04F, with one pin configuration (p.1) and one mode table (p.2). The E and F options have the same 200 us write cycle (p.5 tWC, p.9 Options); the E option has a higher write endurance (p.9: 100K write cycles)"
 
 [[same_spec]]
 chip = "AT28C16F"
