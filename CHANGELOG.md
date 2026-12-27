@@ -31,10 +31,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   datasheet model, pin map and chip group: Dallas DS1249AB and DS1250AB; TI BQ4015YMA; ST M48T129Y,
   M48Z128Y, M48Z129Y and M48Z512Y. DS1249Y and DS1250Y use the model and chip group of DS1249AB and
   DS1250AB. The M48T129Y model has the 16 TIMEKEEPER registers (alarm with RPT5 and the month,
-  watchdog, IRQ/FT, RST), and the M48Z129Y model has the open-drain RST and BL pins. The M48T129Y
-  and M48Z129Y rows hold the open-drain pin 30 high (#429). The M48T513Y is a 36-pin module on a
-  32-pin row and has no model (#430). The 3.3 V names of 0x0E have no model: the host refuses them
-  without `--force`. The datasheet library has the ST sheets of these parts in folder 47.
+  watchdog, IRQ/FT, RST), and the M48Z129Y model has the open-drain RST and BL pins. The M48T513Y
+  is a 36-pin module on a 32-pin row and has no model (#430). The 3.3 V names of 0x0E have no
+  model: the host refuses them without `--force`. The datasheet library has the ST sheets of these
+  parts in folder 47.
 - **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
   datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
   Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
@@ -227,6 +227,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
+  M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
+  M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
 - **CLI:** a `dev test` blank-check step on a chip that is not blank gives the address and the
   value of the first byte that is not 0xFF. Before, the step showed `MSG_ERR_TIMEOUT` as its
   error, which is the host's own stop of the read. A blank check that does not complete still
