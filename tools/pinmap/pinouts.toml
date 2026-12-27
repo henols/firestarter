@@ -1547,8 +1547,9 @@ pins = [
 chips = ["MBM28F010"]
 
 # The 24-pin pinout of a 512-byte part, pin by pin from the DIP drawing of
-# each datasheet that uses it: 28C04A.pdf p.1, UPD28C04.pdf p.1 and
-# X2804A.pdf p.1.
+# each datasheet that uses it: 28C04A.pdf p.1, UPD28C04.pdf p.1,
+# X2804A.pdf p.1 and AT28C04.pdf p.1 (Memory_Datasheets/48, the 1990 Atmel
+# Data Book).
 [[pinout]]
 id = "MC28C04A"
 cite = "Memory_Datasheets/44/28C04A.pdf p.1 Pin Configurations (DIP)"
@@ -1557,7 +1558,7 @@ pins = [
     "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4", "DQ5", "DQ6",
     "DQ7", "CE", "NC", "OE", "WE", "NC", "A8", "VCC",
 ]
-chips = ["28C04A", "28C04AF", "UPD28C04", "X2804A", "X2804AI"]
+chips = ["28C04A", "28C04AF", "AT28C04", "AT28C04E", "AT28C04F", "UPD28C04", "X2804A", "X2804AI"]
 
 # The 24-pin pinout of a 2 KB part, pin by pin from the DIP drawing of each
 # datasheet that uses it: 28C16A.pdf p.1, AT28C16.pdf p.1 and X2816A.pdf
