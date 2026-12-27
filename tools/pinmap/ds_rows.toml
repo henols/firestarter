@@ -267,6 +267,10 @@ id = "AT28C64B"
 chip = "AT28C64B"
 
 [[row]]
+id = "AT28C64B_NS"
+chip = "AT28C64B(Non-Standard)"
+
+[[row]]
 id = "AT28C64E"
 chip = "AT28C64E"
 
@@ -1347,3 +1351,9 @@ chip = "X2804AI"
 as = "X2804A"
 ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
 cite = "Memory_Datasheets/44/X2804A.pdf p.1, p.2, p.3, p.4: one datasheet for both parts, with one pin assignment, one mode table and one table of AC timings; the I part has a wider temperature and VCC range"
+
+[[same_spec]]
+chip = "X28HC64(NonStandard)"
+as = "X28HC64"
+ops = ["erase", "read", "sdp_lock", "sdp_unlock", "write"]
+cite = "Memory_Datasheets/48/X28HC64.pdf p.1, p.3, p.6-7, p.12: (NonStandard) is a label of a database row, not a different part; the X28HC64 datasheet gives its pinout, page write, SDP and write cycle"
