@@ -168,6 +168,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **Firmware:** a `0x06` flash part that decodes its command cycles at 555h/2AAh can be written,
+  erased, identified and read for lock status. With the new control flag `FLAG_UNLOCK_555`
+  (`0x800`), the firmware sends the unlock and command cycles at 555h/2AAh, not at 5555h/2AAAh.
+  The program-data and sector-erase address cycles do not change. `0x05` ignores the flag.
+- **CLI:** the chip database has the unlock addresses of the SST29SF512/010/020/040,
+  A29002T/U, A290021T/U, A29010 and A29512 from their datasheets, and the host sends
+  `FLAG_UNLOCK_555` for these chips.
 - **CLI:** a `dev test` blank-check step on a chip that is not blank gives the address and the
   value of the first byte that is not 0xFF. Before, the step showed `MSG_ERR_TIMEOUT` as its
   error, which is the host's own stop of the read. A blank check that does not complete still

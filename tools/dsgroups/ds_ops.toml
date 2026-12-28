@@ -32,13 +32,15 @@ read = [
     "bus-config",
 ]
 # A read that checks the chip ID first (0x06). FLAG_FORCE makes a
-# mismatch a warning.
+# mismatch a warning. FLAG_UNLOCK_555 in flags sets the addresses of the
+# chip-ID command cycles.
 read_id = [
     "algorithm",
     "pin-count",
     "pinout",
     "memory-size",
     "bus-config",
+    "flags",
     "chip-id",
     "needs-force",
 ]
