@@ -20,6 +20,15 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. AMD AM2732 and AM2732A
+  have their own datasheet model, pin map and chip group. These names use the model and chip group
+  of another part: M2732 (2732), NMC27C16Q (NMC27C16) and NMC27C32Q (NMC27C32). The write tests of
+  the AM2732 and AM2732A send the datasheet programming VPP (25 V and 21 V). The database VPP of
+  these rows is different (#413).
+- **CLI:** the datasheet library has the AMD Am2732 and Am2732A, Intel M2732, and National
+  NMC27C16Q and NMC27C32Q sheets, from the AMD 1984, Intel 1981 and National 1984 data books.
+  `Missing.txt` gives the sources that were searched for the 27C32A, AT2732A, CAT27C16, MBM27C32
+  and MBM27C32A.
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
   AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
