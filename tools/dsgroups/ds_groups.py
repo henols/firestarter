@@ -183,18 +183,31 @@ def cli_selects(db, name: str, ic_config: dict) -> bool:
     return True
 
 
-def member_names(db, ambiguous, ic_config: dict, manufacturer: str) -> list[str]:
+def has_datasheet_per_manufacturer(alias: str, host_chips: dict[str, str]) -> bool:
+    """True when two or more host rows give `alias` a datasheet, each for one
+    manufacturer (chip names with @MANUFACTURER). Each row of the alias then
+    has the model of its own manufacturer."""
+    hosts = [chip for chip in host_chips.values() if chip_matches(alias, chip)]
+    return len(hosts) > 1 and all("@" in chip for chip in hosts)
+
+
+def member_names(
+    db, ambiguous, ic_config: dict, manufacturer: str, host_chips: dict[str, str]
+) -> list[str]:
     """The names that select the row, as the CLI takes them. An alias that
-    also selects rows that program differently gets @MANUFACTURER. An alias
-    with a mode annotation also gives the name without it, when the CLI
-    resolves that name to this row."""
+    also selects rows that program differently gets @MANUFACTURER. So does an
+    alias with a datasheet for each manufacturer. An alias with a mode
+    annotation also gives the name without it, when the CLI resolves that
+    name to this row."""
     names = []
     for alias in ic_config.get("part_number", "").split(","):
         alias = alias.strip()
         if not alias:
             continue
         name = alias
-        if alias.lower() in ambiguous:
+        if alias.lower() in ambiguous or has_datasheet_per_manufacturer(
+            alias, host_chips
+        ):
             name = db.qualified_chip_name(alias, ic_config, manufacturer)
         if name not in names:
             names.append(name)
@@ -371,7 +384,7 @@ def build(app_root: Path, spec_path: Path, rows_path: Path = HOST_SPEC) -> dict:
             protocol = data.get("protocol-id", 0)
             if protocol not in ops:
                 continue
-            names = member_names(db, ambiguous, ic_config, manufacturer)
+            names = member_names(db, ambiguous, ic_config, manufacturer, host_chips)
             if not names:
                 continue
             try:
