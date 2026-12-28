@@ -248,6 +248,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the Macronix MX26C1000 (0x08) programs at VPP 12.75 V, the value of its datasheet
+  (MX26C1000A, VPP 12.75 V ±0.25 V). The database gave 12.0 V, below the datasheet minimum of
+  12.5 V (#425).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
