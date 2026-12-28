@@ -1542,6 +1542,17 @@ pins = [
 chips = []
 
 [[pinout]]
+id = "M48T35AY"
+cite = "Memory_Datasheets/47/M48T35AY.pdf p.5 Figure 4. DIP Connections"
+pins = [
+    "A14", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "A13", "WE", "VCC",
+]
+chips = ["M48T35AY"]
+
+[[pinout]]
 id = "M48T512Y"
 cite = "Memory_Datasheets/39/M48T512Y.pdf p.3 Figure 3. 32-pin DIP Connections"
 pins = [
@@ -1563,6 +1574,17 @@ pins = [
     "A8", "IRQ/FT", "WE", "VCC",
 ]
 chips = ["M48T59", "M48T59Y"]
+
+[[pinout]]
+id = "M48Z08Y"
+cite = "Memory_Datasheets/47/M48Z08Y.pdf p.4 Figure 4. DIP Connections"
+pins = [
+    "NC", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "NC", "WE", "VCC",
+]
+chips = ["M48Z08Y"]
 
 [[pinout]]
 id = "M48Z128"
@@ -1587,6 +1609,28 @@ pins = [
 chips = ["M48Z129Y"]
 
 [[pinout]]
+id = "M48Z35AY"
+cite = "Memory_Datasheets/47/M48Z35AY.pdf p.4 Figure 4. DIP Connections"
+pins = [
+    "A14", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "A13", "WE", "VCC",
+]
+chips = ["M48Z35AY"]
+
+[[pinout]]
+id = "M48Z35V"
+cite = "Memory_Datasheets/47/M48Z35V.pdf p.2 Figure 2A. DIP Pin Connections"
+pins = [
+    "A14", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "A13", "WE", "VCC",
+]
+chips = ["M48Z35V"]
+
+[[pinout]]
 id = "M48Z512"
 cite = "Memory_Datasheets/47/M48Z512.pdf p.2 Figure 2. DIP Pin Connections"
 pins = [
@@ -1596,6 +1640,18 @@ pins = [
     "A11", "A9", "A8", "A13", "WE", "A17", "A15", "VCC",
 ]
 chips = ["M48Z512Y"]
+
+# Pin 1 is /RST (open drain output), pin 26 is E2 (active high).
+[[pinout]]
+id = "M48Z59"
+cite = "Memory_Datasheets/47/M48Z59.pdf p.2 Figure 2A. DIP Pin Connections"
+pins = [
+    "RST", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "CS2", "WE", "VCC",
+]
+chips = ["M48Z59", "M48Z59Y"]
 
 [[pinout]]
 id = "MBM2716"
@@ -2435,6 +2491,29 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "A17", "WE", "VCC",
 ]
 chips = ["V29C51002B", "V29C51002T"]
+
+[[pinout]]
+id = "W24256"
+cite = "Memory_Datasheets/47/W24256.pdf p.1 Pin Configurations"
+pins = [
+    "A14", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "A13", "WE", "VCC",
+]
+chips = ["W24256"]
+
+# Pin 26 is CS2 (active high).
+[[pinout]]
+id = "W2464"
+cite = "Memory_Datasheets/47/W2464.pdf p.1 Pin Configurations"
+pins = [
+    "NC", "A12", "A7", "A6", "A5", "A4", "A3", "A2",
+    "A1", "A0", "DQ0", "DQ1", "DQ2", "GND", "DQ3", "DQ4",
+    "DQ5", "DQ6", "DQ7", "CE", "A10", "OE", "A11", "A9",
+    "A8", "CS2", "WE", "VCC",
+]
+chips = ["W2464"]
 
 [[pinout]]
 id = "W27C010"

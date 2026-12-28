@@ -783,6 +783,10 @@ id = "M48T18"
 chip = "M48T18"
 
 [[row]]
+id = "M48T35AY"
+chip = "M48T35AY"
+
+[[row]]
 id = "M48T512Y"
 chip = "M48T512Y"
 
@@ -795,6 +799,10 @@ id = "M48T59Y"
 chip = "M48T59Y"
 
 [[row]]
+id = "M48Z08Y"
+chip = "M48Z08Y"
+
+[[row]]
 id = "M48Z128Y"
 chip = "M48Z128Y"
 
@@ -803,8 +811,20 @@ id = "M48Z129Y"
 chip = "M48Z129Y"
 
 [[row]]
+id = "M48Z35AY"
+chip = "M48Z35AY"
+
+[[row]]
 id = "M48Z512Y"
 chip = "M48Z512Y"
+
+[[row]]
+id = "M48Z59"
+chip = "M48Z59"
+
+[[row]]
+id = "M48Z59Y"
+chip = "M48Z59Y"
 
 [[row]]
 id = "M5M28F101A"
@@ -1179,6 +1199,14 @@ id = "V29C51004T"
 chip = "V29C51004T"
 
 [[row]]
+id = "W24256"
+chip = "W24256"
+
+[[row]]
+id = "W2464"
+chip = "W2464"
+
+[[row]]
 id = "W27C010"
 chip = "W27C010"
 
@@ -1489,6 +1517,12 @@ chip = "M48T59Y"
 as = "M48T59"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/39/M48T59.pdf p.2, p.4-5, p.9, p.12-13: one datasheet for both parts, with one pin assignment, one mode table, one table of AC timings and one clock register map"
+
+[[same_spec]]
+chip = "M48Z59Y"
+as = "M48Z59"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/47/M48Z59.pdf p.2, p.4-5, p.9: one datasheet for both parts, with one pin assignment, one mode table and one table of power-down and power-up timings"
 
 [[same_spec]]
 chip = "NMC27C16BQ"

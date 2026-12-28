@@ -20,6 +20,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x28 (SRAM and NV SRAM) names. These parts have
+  their own datasheet model, pin map and chip group: Winbond W24256 and W2464; ST M48Z08Y,
+  M48Z35AY, M48Z59 and M48T35AY. The M48Z59Y uses the spec of the M48Z59. The model has the
+  BOK flag of the M48T35AY and the M48Z35AY, and the century bits of the M48T35AY. The M48Z59
+  rows do not hold the E2 pin 26 high (#444).
+- **CLI:** the datasheet library has the sheets of the W24256, W2464, M48Z08Y, M48Z35AY,
+  M48Z35V, M48Z59 and M48T35AY.
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
   AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
