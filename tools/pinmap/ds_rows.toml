@@ -651,6 +651,10 @@ id = "I27C040"
 chip = "27C040@INTEL"
 
 [[row]]
+id = "IS27C010"
+chip = "IS27C010"
+
+[[row]]
 id = "IS27HC010"
 chip = "IS27HC010"
 
