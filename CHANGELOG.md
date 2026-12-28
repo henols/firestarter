@@ -23,8 +23,7 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. AMD AM2732 and AM2732A
   have their own datasheet model, pin map and chip group. These names use the model and chip group
   of another part: M2732 (2732), NMC27C16Q (NMC27C16) and NMC27C32Q (NMC27C32). The write tests of
-  the AM2732 and AM2732A send the datasheet programming VPP (25 V and 21 V). The database VPP of
-  these rows is different (#413).
+  the AM2732 and AM2732A send the datasheet programming VPP (25 V and 21 V).
 - **CLI:** the datasheet library has the AMD Am2732 and Am2732A, Intel M2732, and National
   NMC27C16Q and NMC27C32Q sheets, from the AMD 1984, Intel 1981 and National 1984 data books.
   `Missing.txt` gives the sources that were searched for the 27C32A, AT2732A, CAT27C16, MBM27C32
@@ -183,6 +182,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
+- **CLI:** the chip database gives the datasheet programming VPP to more 0x0B (24-pin) rows:
+  25 V to the NMC27C16 and NMC27C16Q rows and to the Fairchild NMC27C32 row (NMC27C32H,
+  NMC27C32Q), and 21 V to the AMD AM2732,AM2732A row. That row has one VPP, and the AM2732A must
+  not get more than 22 V, so the AM2732 programs below its datasheet 25 V (#413). The Intel M2732
+  VPP (25 V) cites its datasheet.
 - **UI:** Erase, Blank check and Chip ID are on only for a chip that supports the operation
   (`firestarter.api.chip_operations`). A button that is off shows the reason as its tooltip,
   for example "A UV-EPROM is erased with UV light." It needs `firestarter` 3.3.2b4 or later.
