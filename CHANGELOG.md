@@ -248,6 +248,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the chip database does not list TMS28F010B, TMS28F020, M28F201 (SGS-THOMSON and ST)
+  and M5M28F101A. Their datasheets give PLCC, TSOP and SOP packages only, and the ZIF socket
+  takes DIP parts only. Before, these names had the DIP pinout `DIP32_28F020`. TMS28F010,
+  TMS28F010A and M5M28F101 keep their rows (#434).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
