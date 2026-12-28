@@ -76,13 +76,15 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover more 0x08 EPROMs. These parts have their own datasheet
   model, pin map and chip group: Intel 27C020 and 27C040; ISSI IS27HC010; OKI MSM27C2000;
   National NM27P040; Texas Instruments TMS27C010. The Hitachi HN27C101AG has a datasheet model
-  and self-tests, but no write test: its database programming values do not agree with the
-  datasheet (#410). HN27C101AFP, HN27C101AP and HN27C101ATT use its model. The TMS27C010 and
-  HN27C101AG page-program modes are not modelled.
+  and self-tests, but no chip group and no suite test: its database programming values do not
+  agree with the datasheet (#410). The TMS27C010 and HN27C101AG page-program modes are not
+  modelled.
 - **CLI:** the datasheet library has the Intel 27C020 and 27C040, ISSI IS27HC010, OKI MSM27C2000,
   National NM27P040, TI TMS27C010 and Hitachi HN27C101AG sheets. Datasheet overrides set the
   programming VPP and VCC of the Intel 27C020 and 27C040 and the ISSI IS27HC010 (12.75 V,
-  6.25 V), the programming VCC of the National NM27P040 (6.25 V), and the VPP and pulse width of
+  6.25 V). The ISSI IS27C010 shares the IS27HC010 database row and gets the same values: the
+  IS27HC010 sheet (p.4 note 5) says that the two parts use the same write algorithm. Overrides
+  also set the programming VCC of the National NM27P040 (6.25 V), and the VPP and pulse width of
   the TI TMS27C010 (12.5 V, 500 µs). `Missing.txt` gives the reason for each 0x08 name that has
   no datasheet test.
 - **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
