@@ -20,6 +20,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover the Winbond W24010 (0x29, 128K x 8 SRAM). It has its
+  own datasheet model, pin map and chip group, with read, write and write-read tests. The other
+  0x29 SRAM names with no datasheet (61512, 62512, 628256, W24020, W24040, W24512) stay untested.
+  `Missing.txt` gives the reason for each.
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
   AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
