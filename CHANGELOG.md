@@ -20,6 +20,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover the Winbond W29C010 (0x05) with its own datasheet
+  model, pin map and chip group. Its chip ID test fails in the same way as the other 0x05 parts
+  (#351): the firmware gives no pause after the product ID entry. The AT29C040, AT29BV040,
+  AT29LV040, W29C011, W29C512, W29EE010 and the ASD AE29F1008, AE29F2008 and AE29F4008 stay
+  untested: no datasheet for these names is online (`Missing.txt`).
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
   AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
