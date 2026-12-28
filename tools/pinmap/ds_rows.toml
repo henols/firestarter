@@ -603,6 +603,10 @@ id = "HM628128D"
 chip = "628128"
 
 [[row]]
+id = "HN27C101AG"
+chip = "HN27C101AG"
+
+[[row]]
 id = "HN28F101"
 chip = "HN28F101P"
 
@@ -641,6 +645,18 @@ chip = "2764A"
 [[row]]
 id = "I27C010"
 chip = "27C010@INTEL"
+
+[[row]]
+id = "I27C020"
+chip = "27C020@INTEL"
+
+[[row]]
+id = "I27C040"
+chip = "27C040@INTEL"
+
+[[row]]
+id = "IS27HC010"
+chip = "IS27HC010"
 
 [[row]]
 id = "IS28F010"
@@ -835,6 +851,10 @@ id = "MBM29F002T"
 chip = "MBM29F002T"
 
 [[row]]
+id = "MSM27C2000"
+chip = "MSM27C2000"
+
+[[row]]
 id = "MX26C1000"
 chip = "MX26C1000"
 
@@ -945,6 +965,10 @@ chip = "NM27C010"
 [[row]]
 id = "NM27C040"
 chip = "NM27C040"
+
+[[row]]
+id = "NM27P040"
+chip = "NM27P040@NSC"
 
 [[row]]
 id = "NMC2732_FAIRCHILD"
@@ -1121,6 +1145,10 @@ chip = "TMS2716"
 [[row]]
 id = "TMS2732A"
 chip = "TMS2732A"
+
+[[row]]
+id = "TMS27C010"
+chip = "TMS27C010"
 
 [[row]]
 id = "TMS27C010A"
@@ -1429,6 +1457,24 @@ chip = "ETC2716"
 as = "M2716_ST"
 ops = ["read", "write"]
 cite = "Memory_Datasheets/47/ETC2716.pdf p.1, p.3, p.5, p.7 and Memory_Datasheets/47/M2716.pdf p.2-3, p.5-6: the SGS-THOMSON datasheets of the ETC2716 and the M2716 give the same pin connections, the same mode table (program pulse on CE/PGM from VIL to VIH with OE at VIH and VPP at 25 V), the same 45-55 ms program pulse with 2 us setup and hold times, and VCC with or before VPP"
+
+[[same_spec]]
+chip = "HN27C101AFP"
+as = "HN27C101AG"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/45/HN27C301A.pdf p.2, p.4, p.7, p.9, p.15: the plastic HN27C101AP, HN27C101AFP and HN27C101ATT have the pin arrangement (p.2), the mode table (p.4), the programming flowchart (p.7: VPP 12.5 V, VCC 6.0 V, tPW 0.2 ms, at most 25 pulses, then tOPW 0.2n ms), the AC programming times (p.9) and the identifier codes 07h 38h (p.15) that Memory_Datasheets/47/HN27C101AG.pdf gives for the window HN27C101AG"
+
+[[same_spec]]
+chip = "HN27C101AP"
+as = "HN27C101AG"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/45/HN27C301A.pdf p.2, p.4, p.7, p.9, p.15: the plastic HN27C101AP, HN27C101AFP and HN27C101ATT have the pin arrangement (p.2), the mode table (p.4), the programming flowchart (p.7: VPP 12.5 V, VCC 6.0 V, tPW 0.2 ms, at most 25 pulses, then tOPW 0.2n ms), the AC programming times (p.9) and the identifier codes 07h 38h (p.15) that Memory_Datasheets/47/HN27C101AG.pdf gives for the window HN27C101AG"
+
+[[same_spec]]
+chip = "HN27C101ATT"
+as = "HN27C101AG"
+ops = ["check_chip_id", "erase", "read", "write", "write_at_25us", "write_in_page_7"]
+cite = "Memory_Datasheets/45/HN27C301A.pdf p.2, p.4, p.7, p.9, p.15: the plastic HN27C101AP, HN27C101AFP and HN27C101ATT have the pin arrangement (p.2), the mode table (p.4), the programming flowchart (p.7: VPP 12.5 V, VCC 6.0 V, tPW 0.2 ms, at most 25 pulses, then tOPW 0.2n ms), the AC programming times (p.9) and the identifier codes 07h 38h (p.15) that Memory_Datasheets/47/HN27C101AG.pdf gives for the window HN27C101AG"
 
 [[same_spec]]
 chip = "HN28F101FP"
