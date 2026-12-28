@@ -168,6 +168,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   SST39SF010A and SST39SF020A.
 - **CLI:** the datasheet library has the files of the 0x06 NOR flash names that no datasheet test
   covers (`datasheets/Memory_Datasheets/47`). `Missing.txt` names the parts that have no file.
+- **Firmware:** the datasheet suites cover the IMT IM29F001T and IM29F001B NOR flash parts (0x06),
+  with their own datasheet model, pin map and chip group.
+- **CLI:** the datasheet library has the IMT IM29F001T/B sheet
+  (`datasheets/Memory_Datasheets/47/IM29F001.pdf`). `Missing.txt` gives the reason for each of the
+  12 other 0x06 names that have no sheet.
 - **Firmware:** the SRAM datasheet suite runs write_read and read on the protocol 0x29 rows
   BQ4013YMA(TEST), BQ4014YMA(TEST) and DS1245AB(TEST), with the BQ4013, BQ4014 and DS1245Y/AB
   datasheet specs. DS1245Y(TEST) is in the groups of DS1245AB(TEST).
