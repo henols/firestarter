@@ -587,6 +587,14 @@ id = "FM1808"
 chip = "FM1808"
 
 [[row]]
+id = "FM27C010"
+chip = "FM27C010"
+
+[[row]]
+id = "FM27C040"
+chip = "FM27C040"
+
+[[row]]
 id = "HM6116"
 chip = "6116"
 
@@ -941,6 +949,10 @@ chip = "MX29F022T"
 [[row]]
 id = "NM27C010"
 chip = "NM27C010"
+
+[[row]]
+id = "NM27C020"
+chip = "NM27C020"
 
 [[row]]
 id = "NM27C040"
