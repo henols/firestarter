@@ -2449,6 +2449,17 @@ pins = [
 chips = ["V29C51002B", "V29C51002T"]
 
 [[pinout]]
+id = "W24010"
+cite = "Memory_Datasheets/48/W24010.pdf p.1 Pin Configurations (32-pin DIP)"
+pins = [
+    "NC", "A16", "A14", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "WE", "CS2", "A15", "VCC",
+]
+chips = ["W24010"]
+
+[[pinout]]
 id = "W27C010"
 cite = "Memory_Datasheets/47/W27C010.pdf p.1 Pin Configurations (32-pin DIP)"
 pins = [
@@ -2491,6 +2502,18 @@ pins = [
     "A11", "A9", "A8", "A13", "A14", "A17", "A18", "VCC",
 ]
 chips = ["W27E040"]
+
+# Memory_Datasheets/10/W29C010.pdf p.2 Pin Configurations (32-pin DIP). Same layout as the W29C011A.
+[[pinout]]
+id = "W29C010"
+cite = "Memory_Datasheets/10/W29C010.pdf p.2 Pin Configurations (32-pin DIP)"
+pins = [
+    "NC", "A16", "A15", "A12", "A7", "A6", "A5", "A4",
+    "A3", "A2", "A1", "A0", "DQ0", "DQ1", "DQ2", "GND",
+    "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "CE", "A10", "OE",
+    "A11", "A9", "A8", "A13", "A14", "NC", "WE", "VCC",
+]
+chips = ["W29C010"]
 
 [[pinout]]
 id = "W29C010M"

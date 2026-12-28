@@ -731,10 +731,6 @@ id = "M28F101"
 chip = "M28F101@SGS-THOMSON"
 
 [[row]]
-id = "M28F201"
-chip = "M28F201@SGS-THOMSON"
-
-[[row]]
 id = "M28F256"
 chip = "M28F256@SGS-THOMSON"
 
@@ -813,10 +809,6 @@ chip = "M48Z129Y"
 [[row]]
 id = "M48Z512Y"
 chip = "M48Z512Y"
-
-[[row]]
-id = "M5M28F101A"
-chip = "M5M28F101A"
 
 [[row]]
 id = "MBM2716"
@@ -1187,6 +1179,10 @@ id = "V29C51004T"
 chip = "V29C51004T"
 
 [[row]]
+id = "W24010"
+chip = "W24010"
+
+[[row]]
 id = "W27C010"
 chip = "W27C010"
 
@@ -1201,6 +1197,10 @@ chip = "W27C512"
 [[row]]
 id = "W27E040"
 chip = "W27E040"
+
+[[row]]
+id = "W29C010"
+chip = "W29C010"
 
 [[row]]
 id = "W29C011A"
