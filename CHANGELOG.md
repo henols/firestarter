@@ -248,6 +248,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the chip database does not list AT27BV010, AT27BV020, AT27BV040, AT27LV010A,
+  AT27LV020A and AT27LV040A. Their datasheets give PLCC, TSOP, VSOP and CBGA packages only, and
+  the ZIF socket takes DIP parts only. The rows programmed these names at VPP 12.0 V, and the
+  datasheets give 13.0 V. AT27LV010, AT27LV020 and AT27LV040 keep their rows at VPP 12.0 V,
+  because the library has no datasheet for them (#405).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
