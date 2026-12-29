@@ -20,6 +20,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover the Winbond W24010 (0x29, 128K x 8 SRAM). It has its
+  own datasheet model, pin map and chip group, with write and read tests. A volatile SRAM gets no
+  write-read test. The other 0x29 SRAM names with no datasheet (61512, 62512, 628256, W24020,
+  W24040, W24512) stay untested. `Missing.txt` gives the reason for each.
 - **Firmware:** the datasheet suites cover the Winbond W29C010 (0x05) with its own datasheet
   model, pin map and chip group. Its write, chip erase, chip ID and read tests pass. The
   AT29C040, AT29BV040, AT29LV040, W29C011, W29C512, W29EE010 and the ASD AE29F1008, AE29F2008
