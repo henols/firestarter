@@ -21,10 +21,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 ### Added
 
 - **Firmware:** the datasheet suites cover the Winbond W29C010 (0x05) with its own datasheet
-  model, pin map and chip group. Its chip ID test fails in the same way as the other 0x05 parts
-  (#351): the firmware gives no pause after the product ID entry. The AT29C040, AT29BV040,
-  AT29LV040, W29C011, W29C512, W29EE010 and the ASD AE29F1008, AE29F2008 and AE29F4008 stay
-  untested: no datasheet for these names is online (`Missing.txt`).
+  model, pin map and chip group. Its write, chip erase, chip ID and read tests pass. The
+  AT29C040, AT29BV040, AT29LV040, W29C011, W29C512, W29EE010 and the ASD AE29F1008, AE29F2008
+  and AE29F4008 stay untested: the datasheet library has no sheet for these names
+  (`Missing.txt`). It has only the sheets of the A versions of the AT29C040, AT29BV040,
+  AT29LV040, W29C011 and W29C512. A search of datasheetarchive and datasheet4u (2026-12) found
+  no sheet for the W29C011, W29C512, W29EE010 or the three ASD names. With no sheet, no
+  `[[same_spec]]` entry can put these six names into the group of a tested part.
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
   AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
@@ -253,6 +256,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** nine 32-pin 0x08 EPROM rows carry the program VPP of their datasheet: AMIC A27020
+  (12.25 V), Cypress CY27C010/CY27H010 (12.5 V), Eon EN27C010 (12.75 V), Holtek HT27C010,
+  HT27C020 and HT27C040 (12.5 V), OKI MSM27C201 and MSM27C401 (11.5 V) and WSI WS27C010L
+  (12.75 V). Before, the rows had VPP 12 V (WS27C010L 13 V), and a write measured the rail
+  against that value. WS27C010L also carries its datasheet program VCC, 6.25 V (before 5.5 V);
+  the shield keeps its fixed 5 V VCC. The library has no CY27C010 sheet: that name shares the
+  row of the CY27H010, which takes the lowest VPP of the CY27H010 range (#407).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
