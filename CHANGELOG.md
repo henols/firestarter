@@ -257,7 +257,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   The program-data and sector-erase address cycles do not change. `0x05` ignores the flag.
 - **CLI:** the chip database has the unlock addresses of the SST29SF512/010/020/040,
   A29002T/U, A290021T/U, A29010 and A29512 from their datasheets, and the host sends
-  `FLAG_UNLOCK_555` for these chips.
+  `FLAG_UNLOCK_555` for these chips. These chips need firmware that has `FLAG_UNLOCK_555`:
+  older 3.3 firmware refuses the flag with `MSG_ERR_BAD_COMMAND` and does no operation.
 - **CLI:** a `dev test` blank-check step on a chip that is not blank gives the address and the
   value of the first byte that is not 0xFF. Before, the step showed `MSG_ERR_TIMEOUT` as its
   error, which is the host's own stop of the read. A blank check that does not complete still
