@@ -1,0 +1,128 @@
+"""Tests of the member names that ds_groups.py gives a chip group.
+
+Run standalone from the meta repository root:
+
+    python3 -m unittest tools/dsgroups/test_ds_groups.py -v
+
+The build test reads the chip database of the firestarter_app submodule (FA_ROOT
+overrides the path, as for sync_to_subrepos.sh). It is skipped when the app is
+not checked out.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import ds_groups
+
+APP_ROOT = Path(os.environ.get("FA_ROOT", HERE.parent.parent / "firestarter_app"))
+
+
+class FakeDb:
+    def qualified_chip_name(
+        self, chip_name: str, ic_config: dict, manufacturer: str
+    ) -> str:
+        return f"{chip_name}@{manufacturer}"
+
+
+class HasDatasheetPerManufacturer(unittest.TestCase):
+    def test_two_manufacturer_rows_qualify_the_alias(self):
+        hosts = {"M2732A": "M2732A@SGS-THOMSON", "M2732A_INTEL": "M2732A@INTEL"}
+        self.assertTrue(ds_groups.has_datasheet_per_manufacturer("M2732A", hosts))
+
+    def test_one_row_does_not_qualify_the_alias(self):
+        hosts = {"M2732A": "M2732A@SGS-THOMSON"}
+        self.assertFalse(ds_groups.has_datasheet_per_manufacturer("M2732A", hosts))
+
+    def test_a_row_without_a_manufacturer_does_not_qualify_the_alias(self):
+        hosts = {"M2732A": "M2732A", "M2732A_INTEL": "M2732A@INTEL"}
+        self.assertFalse(ds_groups.has_datasheet_per_manufacturer("M2732A", hosts))
+
+    def test_other_aliases_are_not_qualified(self):
+        hosts = {"M2732A": "M2732A@SGS-THOMSON", "M2732A_INTEL": "M2732A@INTEL"}
+        self.assertFalse(ds_groups.has_datasheet_per_manufacturer("2732A", hosts))
+
+
+HOSTS = {"M2732A": "M2732A@SGS-THOMSON", "M2732A_INTEL": "M2732A@INTEL"}
+
+
+class MemberNames(unittest.TestCase):
+    def test_the_alias_with_a_datasheet_per_manufacturer_gets_the_manufacturer(self):
+        names = ds_groups.member_names(
+            FakeDb(), set(), {"part_number": "2732A,M2732A"}, "INTEL", HOSTS
+        )
+        self.assertEqual(names, ["2732A", "M2732A@INTEL"])
+
+    def test_an_ambiguous_alias_gets_the_manufacturer(self):
+        names = ds_groups.member_names(
+            FakeDb(), {"2716"}, {"part_number": "2716"}, "INTEL", {}
+        )
+        self.assertEqual(names, ["2716@INTEL"])
+
+    def test_a_plain_alias_keeps_its_name(self):
+        names = ds_groups.member_names(
+            FakeDb(), set(), {"part_number": "2732,M2732"}, "INTEL", HOSTS
+        )
+        self.assertEqual(names, ["2732", "M2732"])
+
+
+@unittest.skipUnless(
+    (APP_ROOT / "firestarter" / "data" / "chip_database.json").is_file(),
+    "the firestarter_app submodule is not checked out",
+)
+class BuildM2732A(unittest.TestCase):
+    """The Intel and the SGS-THOMSON M2732A program the same (21 V, one 50 ms
+    pulse), so the CLI takes M2732A without a manufacturer. Each has its own
+    datasheet model: each row gets a group with its own model. The ST row
+    joins the SGS-THOMSON model through its [[same_spec]] entry."""
+
+    ROWS = (
+        '[[row]]\nid = "M2732A"\nchip = "M2732A@SGS-THOMSON"\n\n'
+        '[[row]]\nid = "M2732A_INTEL"\nchip = "M2732A@INTEL"\n\n'
+        '[[same_spec]]\nchip = "M2732A@ST"\nas = "M2732A"\nops = ["read", "write"]\n'
+        'cite = "Memory_Datasheets/30/M2732A.pdf: SGS-THOMSON is now ST"\n'
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows = Path(tmp) / "ds_rows.toml"
+            rows.write_text(cls.ROWS)
+            cls.document = ds_groups.build(APP_ROOT, HERE / "ds_ops.toml", rows)
+
+    def group(self, group_id: str) -> dict:
+        found = [g for g in self.document["groups"] if g["id"] == group_id]
+        self.assertEqual(len(found), 1, group_id)
+        return found[0]
+
+    def members(self, group: dict) -> list[str]:
+        return [member["chip"] for member in group["members"]]
+
+    def test_the_intel_row_has_the_intel_model(self):
+        group = self.group("write:M2732A@INTEL")
+        self.assertEqual(group["key"]["model"], "M2732A_INTEL")
+        self.assertEqual(self.members(group), ["M2732A@INTEL"])
+
+    def test_the_sgs_thomson_and_st_rows_have_the_sgs_thomson_model(self):
+        group = self.group("write:M2732A@SGS-THOMSON")
+        self.assertEqual(group["key"]["model"], "M2732A")
+        self.assertEqual(self.members(group), ["M2732A@SGS-THOMSON", "M2732A@ST"])
+
+    def test_no_member_is_the_unqualified_name(self):
+        names = [
+            member["chip"]
+            for group in self.document["groups"]
+            for member in group["members"]
+        ]
+        self.assertNotIn("M2732A", names)
+
+
+if __name__ == "__main__":
+    unittest.main()
