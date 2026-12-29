@@ -270,7 +270,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   Fujitsu `MBM2732,MBM2732A,MBM27C32,MBM27C32A` row is now three rows: `MBM2732`, `MBM2732A` and
   `MBM27C32,MBM27C32A` (not changed: no programming data in the datasheet archive). The Fairchild
   NMC27C32 row is now two rows, `NMC27C32,NMC27C32E,NMC27C32Q` and `NMC27C32EH,NMC27C32H`. A lookup
-  by one name is not changed. A user override in `~/.firestarter/database.json` that gives the old
+  by one name is not changed. `M2732A` and `NMC2732` need no `@MANUFACTURER` now, because all
+  their rows program the same. A user override in `~/.firestarter/database.json` that gives the old
   comma-separated `part_number` must be changed. `tools/datasheet_overrides.json` can give a `split`
   list that moves names off an upstream row.
 - **CLI:** a `dev test` blank-check step on a chip that is not blank gives the address and the
