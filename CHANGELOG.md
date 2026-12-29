@@ -20,6 +20,18 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover the Winbond W24010 (0x29, 128K x 8 SRAM). It has its
+  own datasheet model, pin map and chip group, with write and read tests. A volatile SRAM gets no
+  write-read test. The other 0x29 SRAM names with no datasheet (61512, 62512, 628256, W24020,
+  W24040, W24512) stay untested. `Missing.txt` gives the reason for each.
+- **Firmware:** the datasheet suites cover the Winbond W29C010 (0x05) with its own datasheet
+  model, pin map and chip group. Its write, chip erase, chip ID and read tests pass. The
+  AT29C040, AT29BV040, AT29LV040, W29C011, W29C512, W29EE010 and the ASD AE29F1008, AE29F2008
+  and AE29F4008 stay untested: the datasheet library has no sheet for these names
+  (`Missing.txt`). It has only the sheets of the A versions of the AT29C040, AT29BV040,
+  AT29LV040, W29C011 and W29C512. A search of datasheetarchive and datasheet4u (2026-12) found
+  no sheet for the W29C011, W29C512, W29EE010 or the three ASD names. With no sheet, no
+  `[[same_spec]]` entry can put these six names into the group of a tested part.
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
   AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
@@ -252,6 +264,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   and M5M28F101A. Their datasheets give PLCC, TSOP and SOP packages only, and the ZIF socket
   takes DIP parts only. Before, these names had the DIP pinout `DIP32_28F020`. TMS28F010,
   TMS28F010A and M5M28F101 keep their rows (#434).
+- **CLI:** the Macronix MX26C1000 (0x08) programs at VPP 12.75 V (MX26C1000A datasheet p.2,
+  p.9, p.15). The database gave 12.0 V, below the datasheet minimum of 12.5 V (#425).
 - **CLI:** nine 32-pin 0x08 EPROM rows carry the program VPP of their datasheet: AMIC A27020
   (12.25 V), Cypress CY27C010/CY27H010 (12.5 V), Eon EN27C010 (12.75 V), Holtek HT27C010,
   HT27C020 and HT27C040 (12.5 V), OKI MSM27C201 and MSM27C401 (11.5 V) and WSI WS27C010L
