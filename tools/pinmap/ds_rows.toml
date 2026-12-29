@@ -1195,6 +1195,10 @@ id = "W27E040"
 chip = "W27E040"
 
 [[row]]
+id = "W29C010"
+chip = "W29C010"
+
+[[row]]
 id = "W29C011A"
 chip = "W29C011A"
 
