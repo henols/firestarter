@@ -260,6 +260,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the chip database does not list TMS28F010B, TMS28F020, M28F201 (SGS-THOMSON and ST)
+  and M5M28F101A. Their datasheets give PLCC, TSOP and SOP packages only, and the ZIF socket
+  takes DIP parts only. Before, these names had the DIP pinout `DIP32_28F020`. TMS28F010,
+  TMS28F010A and M5M28F101 keep their rows (#434).
 - **CLI:** the Macronix MX26C1000 (0x08) programs at VPP 12.75 V (MX26C1000A datasheet p.2,
   p.9, p.15). The database gave 12.0 V, below the datasheet minimum of 12.5 V (#425).
 - **CLI:** nine 32-pin 0x08 EPROM rows carry the program VPP of their datasheet: AMIC A27020
