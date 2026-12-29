@@ -103,12 +103,12 @@ into `test/native/avr/_shared/ds_groups.json` in `firestarter_fw`. A member that
 model of the group. A new chip of the database goes into the groups of its facts.
 
 A fact is a value that the host sends, or another field of the database record (for example
-`protect-on-after` or `non-volatile`). Two facts are added: `pinout`, and `needs-force` (the CLI
-runs the row only with `--force`, so it sends `FLAG_FORCE`). A key must name each fact that changes
-the command, or a decision of the host or the firmware, for its operation. The suites send no
-`FLAG_FORCE`, so a row of `ds_rows.toml` must not need `--force`. The generator stops when a chip
-name of `ds_rows.toml` is not a member name of its row, and when a name has a character that is
-not printable ASCII (the firmware reader reads no other characters).
+`protect-on-after` or `non-volatile`). One fact is added: `pinout`. A key must name each fact that
+changes the command, or a decision of the host or the firmware, for its operation. A row whose
+operating VCC is below 5 V is a row like any other: the suites test it at the VCC of its datasheet,
+although the CLI runs it only with `--force`. The generator stops when a chip name of
+`ds_rows.toml` is not a member name of its row, and when a name has a character that is not
+printable ASCII (the firmware reader reads no other characters).
 
 ```bash
 tools/dsgroups/sync_to_subrepos.sh            # write the groups into firestarter_fw
@@ -123,9 +123,8 @@ job runs the same check (`ds_groups.py --check`) for a beta or a stable tag, and
 `tools/dsgroups/ds_coverage.py` reads the generated groups and tells, for each chip name and
 operation, whether a suite tests it. `tested`: the group has a datasheet model. `coverable`: a
 group with a model has the same facts, so a `[[same_spec]]` entry can put the name into it.
-`needs-force`: the row needs `--force`, so no model can have it. `untested`: the name needs a
-model of its own. `--app` marks the names that the datasheet library lists in `Missing.txt`.
-It writes nothing.
+`untested`: the name needs a model of its own. `--app` marks the names that the datasheet library
+lists in `Missing.txt`. It writes nothing.
 
 ```bash
 python3 tools/dsgroups/ds_coverage.py --groups firestarter_fw/test/native/avr/_shared/ds_groups.json \

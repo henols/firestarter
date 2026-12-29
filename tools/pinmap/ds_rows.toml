@@ -18,8 +18,8 @@
 #   ops   the operations of ds_ops.toml that have the same rules.
 #   cite  the datasheets and the pages that give the same rules.
 #
-# The generator stops when the row facts of the part and of `as` differ, and
-# when the part needs --force. The suites run the tests of a model in the group of `as`, with the tests of `as`.
+# The generator stops when the row facts of the part and of `as` differ. The
+# suites run the tests of a model in the group of `as`, with the tests of `as`.
 #
 # A (TEST) name is the protocol 0x29 row of the part that its (RW) name gives
 # on protocol 0x0E. "TEST" is a database row label, not a mode of the part. The
@@ -343,6 +343,10 @@ id = "AT29C512"
 chip = "AT29C512"
 
 [[row]]
+id = "AT29LV256"
+chip = "AT29LV256"
+
+[[row]]
 id = "AT49F001"
 chip = "AT49F001"
 
@@ -501,6 +505,10 @@ chip = "DS1225(RW)"
 [[row]]
 id = "DS1230AB"
 chip = "DS1230AB"
+
+[[row]]
+id = "DS1230W"
+chip = "DS1230W(RW3.3V)"
 
 [[row]]
 id = "DS1230Y"
@@ -775,6 +783,10 @@ id = "M48T12"
 chip = "M48T12"
 
 [[row]]
+id = "M48T128V"
+chip = "M48T128V"
+
+[[row]]
 id = "M48T128Y"
 chip = "M48T128Y"
 
@@ -789,6 +801,10 @@ chip = "M48T18"
 [[row]]
 id = "M48T35AY"
 chip = "M48T35AY"
+
+[[row]]
+id = "M48T512V"
+chip = "M48T512V"
 
 [[row]]
 id = "M48T512Y"
@@ -817,6 +833,10 @@ chip = "M48Z129Y"
 [[row]]
 id = "M48Z35AY"
 chip = "M48Z35AY"
+
+[[row]]
+id = "M48Z35V"
+chip = "M48Z35V"
 
 [[row]]
 id = "M48Z512Y"
@@ -1433,6 +1453,12 @@ chip = "DS1230AB(TEST)"
 as = "DS1230AB"
 ops = ["write_read", "write", "read"]
 cite = "Memory_Datasheets/40/DS1230AB.pdf p.1, p.2, p.4-5, p.8: the datasheet of the DS1230AB, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
+
+[[same_spec]]
+chip = "DS1230W(TEST3.3V)"
+as = "DS1230W"
+ops = ["write_read", "write", "read"]
+cite = "Memory_Datasheets/40/DS1230W.pdf p.1, p.2, p.4, p.7: the datasheet of the DS1230W, with one pin assignment, one description of the read and write modes, one table of AC timings and one power-down timing"
 
 [[same_spec]]
 chip = "DS1230Y(TEST)"

@@ -11,9 +11,7 @@ datasheet model. A name can be in a different group for each operation.
 
 The facts of a row are the values that the host sends
 (EpromDatabase.convert_to_programmer), the other fields of its database record
-(EpromDatabase._map_data), "pinout" (the pinout key of the row) and
-"needs-force" (true when the operating VCC is below what the shield supplies:
-the CLI then runs the row only with --force, and sends FLAG_FORCE).
+(EpromDatabase._map_data) and "pinout" (the pinout key of the row).
 
 The datasheet model of a name is the row of tools/pinmap/ds_rows.toml whose
 chip name selects that name, on each database row with the name. A name with
@@ -26,8 +24,8 @@ test/native/avr/test_ds_*) run the tests of each group with a model on the
 part of the suite with that host row. A name that no ds_rows.toml chip name
 selects (an alias with no model), or that two select (one name for two
 datasheets), has no model: it is only in groups without a model, and those
-groups have no test. The suites send no FLAG_FORCE, so a row of ds_rows.toml
-must not need --force.
+groups have no test. A row whose operating VCC is below 5 V is a row like
+any other: the suites test it at the VCC of its datasheet.
 
 A [[same_spec]] entry of ds_rows.toml gives a name or a model the datasheet
 rules of the model `as` for the operations `ops`, as the datasheets in `cite`
@@ -43,9 +41,9 @@ show. For each of these operations the key model of the name is `as`:
 An entry stops the generator when its keys are wrong, when `as` is not an id,
 is `chip` or has an entry of its own for the operation, when a database name
 selects no member without a model, when an operation is not an operation of
-the protocol of `as`, when two entries give one name and one operation, when a
-declared member needs --force, and when the row facts of a declared member
-differ from those of `as` (the member is then not in the group of `as`).
+the protocol of `as`, when two entries give one name and one operation, and
+when the row facts of a declared member differ from those of `as` (the member
+is then not in the group of `as`).
 
 A row that the CLI refuses (ChipNotImplementedError) is in groups too: the
 suites show what the firmware does with it.
@@ -242,38 +240,21 @@ def check_ascii(value, where: str) -> None:
             check_ascii(v, where)
 
 
-def needs_force(data: dict) -> bool:
-    """True when the CLI runs the row only with --force: its operating VCC
-    is below what the shield supplies."""
-    from firestarter import chip_resolver
-
-    vcc_mv = data.get("vcc_mv")
-    return isinstance(vcc_mv, int) and 0 < vcc_mv < chip_resolver._SHIELD_MIN_VCC_MV
-
-
 def row_facts(db, data: dict) -> dict:
     """The facts that a key can name: the values that the host sends, the
-    other fields of the database record, "pinout" and "needs-force"."""
+    other fields of the database record and "pinout"."""
     facts = dict(data)
     facts.update(db.convert_to_programmer(data))
     facts["pinout"] = data.get("pin-map")
-    facts["needs-force"] = needs_force(data)
     return facts
 
 
 def check_host_rows(db, spec_rows: list[dict], rows_path: Path) -> None:
-    """Each chip name of ds_rows.toml must select a database row that the CLI
-    runs without --force: the suites send no FLAG_FORCE."""
+    """Each chip name of ds_rows.toml must select a database row."""
     for row in spec_rows:
-        config, manufacturer = db.get_eprom_config(row["chip"])
+        config, _ = db.get_eprom_config(row["chip"])
         if config is None:
             raise SpecError(f"{rows_path}: {row['chip']!r} selects no row")
-        if needs_force(db._map_data(config, manufacturer)):
-            raise SpecError(
-                f"{rows_path}: {row['chip']!r} needs --force (its VCC is below "
-                "what the shield supplies). The suites send no FLAG_FORCE, so "
-                "they cannot test it as the CLI runs it."
-            )
 
 
 def model_of(name: str, host_chips: dict[str, str]) -> str | None:
@@ -415,14 +396,6 @@ def build(app_root: Path, spec_path: Path, rows_path: Path = HOST_SPEC) -> dict:
                                 f"{entry['as']!r}: {name!r} has protocol "
                                 f"{protocol:#04x}, {entry['as']!r} has "
                                 f"{as_protocol[entry['as']]:#04x}"
-                            )
-                        if facts["needs-force"]:
-                            raise SpecError(
-                                f"{rows_path}: same_spec chip {entry['chip']!r} as "
-                                f"{entry['as']!r}: {name!r} needs --force (its VCC "
-                                "is below what the shield supplies). The suites send "
-                                "no FLAG_FORCE, so they cannot test it as the CLI "
-                                "runs it."
                             )
                         i = same_spec.index(entry)
                         selected[i] = selected.get(i, 0) + 1
