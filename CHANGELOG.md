@@ -58,7 +58,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   parts in folder 47.
 - **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
   datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
-  Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
+  Fairchild NMC2732; National NMC27C32 and NMC27C32H; Intel M2732 (the M2732A model of the
+  Intel M2732A sheet, which gives 25 V for the M2732). These names use the model, pin map and chip
   group of another part: ETC2716 and M2716 (SGS-Thomson) (M2716 of ST), M2716M (2716), M2732A (ST)
   (M2732A of SGS-Thomson), NMC27C16BQ (NMC27C16B), NMC27C32BQ (NMC27C32B), NMC27C32E (NMC27C32)
   and NMC27C32EH (NMC27C32H). The library has no NMC27C32Q sheet, so the NMC27C32Q has no model
@@ -264,13 +265,14 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   than 21.5 V damages the part). Intel 2732 and M2732: 25 V (not changed). SGS-Thomson and ST
   M2732A: 21 V (not changed). Fujitsu MBM2732: 25 V (was 18 V). Fujitsu MBM2732A: 21 V (was 18 V).
   Fairchild NMC2732: 25 V (was 13 V). National NMC2732: 25 V (was 12 V). Fairchild NMC27C32 (with
-  NMC27C32E, NMC27C32EH, NMC27C32H and NMC27C32Q): 25 V (was 18 V). Each of these rows has a program
+  NMC27C32E, NMC27C32EH and NMC27C32H): 25 V (was 18 V). Each of these rows has a program
   VCC of 5 V (was 5.5 V, except on the SGS-Thomson and ST M2732A) and a 50 ms program pulse (was 200
   us or 500 us); the NMC27C32H and NMC27C32EH have a 10 ms pulse. The shield keeps its fixed 5 V
   VCC. The Intel `2732,2732A,M2732,M2732A` row is now two rows, `2732,M2732` and `2732A,M2732A`. The
   Fujitsu `MBM2732,MBM2732A,MBM27C32,MBM27C32A` row is now three rows: `MBM2732`, `MBM2732A` and
   `MBM27C32,MBM27C32A` (not changed: no programming data in the datasheet archive). The Fairchild
-  NMC27C32 row is now two rows, `NMC27C32,NMC27C32E,NMC27C32Q` and `NMC27C32EH,NMC27C32H`. A lookup
+  NMC27C32 row is now three rows: `NMC27C32,NMC27C32E`, `NMC27C32EH,NMC27C32H` and `NMC27C32Q`.
+  The `NMC27C32Q` row keeps 18 V, 5.5 V and 200 us: the library has no NMC27C32Q sheet. A lookup
   by one name is not changed. `M2732A` and `NMC2732` need no `@MANUFACTURER` now, because all
   their rows program the same. A user override in `~/.firestarter/database.json` that gives the old
   comma-separated `part_number` must be changed. `tools/datasheet_overrides.json` can give a `split`
