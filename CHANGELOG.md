@@ -20,6 +20,18 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover the Winbond W24010 (0x29, 128K x 8 SRAM). It has its
+  own datasheet model, pin map and chip group, with write and read tests. A volatile SRAM gets no
+  write-read test. The other 0x29 SRAM names with no datasheet (61512, 62512, 628256, W24020,
+  W24040, W24512) stay untested. `Missing.txt` gives the reason for each.
+- **Firmware:** the datasheet suites cover the Winbond W29C010 (0x05) with its own datasheet
+  model, pin map and chip group. Its write, chip erase, chip ID and read tests pass. The
+  AT29C040, AT29BV040, AT29LV040, W29C011, W29C512, W29EE010 and the ASD AE29F1008, AE29F2008
+  and AE29F4008 stay untested: the datasheet library has no sheet for these names
+  (`Missing.txt`). It has only the sheets of the A versions of the AT29C040, AT29BV040,
+  AT29LV040, W29C011 and W29C512. A search of datasheetarchive and datasheet4u (2026-12) found
+  no sheet for the W29C011, W29C512, W29EE010 or the three ASD names. With no sheet, no
+  `[[same_spec]]` entry can put these six names into the group of a tested part.
 - **Firmware:** the datasheet suites cover more 0x28 (SRAM and NV SRAM) names. These parts have
   their own datasheet model, pin map and chip group: Winbond W24256 and W2464; ST M48Z08Y,
   M48Z35AY, M48Z59 and M48T35AY. The M48Z59Y uses the spec of the M48Z59. The model has the
@@ -255,6 +267,15 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the Macronix MX26C1000 (0x08) programs at VPP 12.75 V (MX26C1000A datasheet p.2,
+  p.9, p.15). The database gave 12.0 V, below the datasheet minimum of 12.5 V (#425).
+- **CLI:** nine 32-pin 0x08 EPROM rows carry the program VPP of their datasheet: AMIC A27020
+  (12.25 V), Cypress CY27C010/CY27H010 (12.5 V), Eon EN27C010 (12.75 V), Holtek HT27C010,
+  HT27C020 and HT27C040 (12.5 V), OKI MSM27C201 and MSM27C401 (11.5 V) and WSI WS27C010L
+  (12.75 V). Before, the rows had VPP 12 V (WS27C010L 13 V), and a write measured the rail
+  against that value. WS27C010L also carries its datasheet program VCC, 6.25 V (before 5.5 V);
+  the shield keeps its fixed 5 V VCC. The library has no CY27C010 sheet: that name shares the
+  row of the CY27H010, which takes the lowest VPP of the CY27H010 range (#407).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
