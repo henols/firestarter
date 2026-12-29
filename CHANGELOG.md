@@ -61,7 +61,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
   group of another part: ETC2716 and M2716 (SGS-Thomson) (M2716 of ST), M2716M (2716), M2732A (ST)
   (M2732A of SGS-Thomson), NMC27C16BQ (NMC27C16B), NMC27C32BQ (NMC27C32B), NMC27C32E (NMC27C32)
-  and NMC27C32EH (NMC27C32H). The VPP and the pulse width of each 0x0B write test are the
+  and NMC27C32EH (NMC27C32H). The library has no NMC27C32Q sheet, so the NMC27C32Q has no model
+  and no test. The VPP and the pulse width of each 0x0B write test are the
   database values of its chip group, and the test fails when they differ. The TI 2532 has a read
   test with a HARDWARE warning: the shield drives its A11 (pin 18) and PD/PGM (pin 20) as /CE and
   /OE, and the host refuses the row (#415).
