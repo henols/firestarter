@@ -252,7 +252,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 ### Fixed
 
 - **CLI:** the Fairchild FM27C010 and FM27C040 rows program at 12.75 V, the datasheet VPP
-  (12.5 to 13.0 V). Before, they programmed at 12.0 V (#406).
+  (12.5 to 13.0 V). Before, they programmed at 12.0 V. FM27C010, FM27C040 and the Fairchild and
+  NSC NM27C020 rows program with 50 µs pulses, the datasheet tPW. Before, they used 100 µs. The
+  Fairchild and NSC rows of NM27LV020 and NM27P020 now differ, so these names need
+  `@FAIRCHILD` or `@NSC` (#406).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
