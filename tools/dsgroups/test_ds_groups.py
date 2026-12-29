@@ -72,6 +72,14 @@ class MemberNames(unittest.TestCase):
         )
         self.assertEqual(names, ["2732", "M2732"])
 
+    def test_each_nmc2732_row_gets_its_manufacturer(self):
+        hosts = {"NMC2732_FAIRCHILD": "NMC2732@FAIRCHILD", "NMC2732_NSC": "NMC2732@NSC"}
+        for manufacturer in ("FAIRCHILD", "NSC"):
+            names = ds_groups.member_names(
+                FakeDb(), set(), {"part_number": "NMC2732"}, manufacturer, hosts
+            )
+            self.assertEqual(names, [f"NMC2732@{manufacturer}"])
+
 
 @unittest.skipUnless(
     (APP_ROOT / "firestarter" / "data" / "chip_database.json").is_file(),
@@ -122,6 +130,52 @@ class BuildM2732A(unittest.TestCase):
             for member in group["members"]
         ]
         self.assertNotIn("M2732A", names)
+
+
+@unittest.skipUnless(
+    (APP_ROOT / "firestarter" / "data" / "chip_database.json").is_file(),
+    "the firestarter_app submodule is not checked out",
+)
+class BuildNMC2732(unittest.TestCase):
+    """The Fairchild and the National NMC2732 program the same (25 V, one 50 ms
+    pulse), so the CLI takes NMC2732 without a manufacturer. Each has its own
+    datasheet model: each row gets a group with its own model."""
+
+    ROWS = (
+        '[[row]]\nid = "NMC2732_FAIRCHILD"\nchip = "NMC2732@FAIRCHILD"\n\n'
+        '[[row]]\nid = "NMC2732_NSC"\nchip = "NMC2732@NSC"\n'
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows = Path(tmp) / "ds_rows.toml"
+            rows.write_text(cls.ROWS)
+            cls.document = ds_groups.build(APP_ROOT, HERE / "ds_ops.toml", rows)
+
+    def group(self, group_id: str) -> dict:
+        found = [g for g in self.document["groups"] if g["id"] == group_id]
+        self.assertEqual(len(found), 1, group_id)
+        return found[0]
+
+    def test_each_row_has_its_own_model(self):
+        for manufacturer in ("FAIRCHILD", "NSC"):
+            for op in ("read", "write"):
+                with self.subTest(manufacturer=manufacturer, op=op):
+                    group = self.group(f"{op}:NMC2732@{manufacturer}")
+                    self.assertEqual(group["key"]["model"], f"NMC2732_{manufacturer}")
+                    self.assertEqual(
+                        [member["chip"] for member in group["members"]],
+                        [f"NMC2732@{manufacturer}"],
+                    )
+
+    def test_no_member_is_the_unqualified_name(self):
+        names = [
+            member["chip"]
+            for group in self.document["groups"]
+            for member in group["members"]
+        ]
+        self.assertNotIn("NMC2732", names)
 
 
 if __name__ == "__main__":
