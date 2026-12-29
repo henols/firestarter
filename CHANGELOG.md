@@ -20,6 +20,59 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
+  their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
+  AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
+  AT28HC64BF, AT28HC256L, AT28MC010 and AT28C64B(Non-Standard); Microchip 28C16AF, 28C17A,
+  28C17AF, 28C64A and 28C64AF; Catalyst CAT28C16A, CAT28C17A, CAT28C64A, CAT28C65, CAT28C257,
+  CAT28C512 and CAT28C010; Xicor X2804A, X2816B, X2816C, X28C64, X28HC64, X28256 and X28C010;
+  ST M28C64, M28C64A, M28256 and M28010; Samsung KM28C64, KM28C64A and KM28C65A; NEC UPD28C04,
+  UPD28C64 and UPD28C256; Hitachi HN58C256AP; White WE128K8, WE256K8, WE512K8 and WME128K8. Each
+  one cites its datasheet pages. Other names share the spec of their base part, for example
+  AT28HC256 (AT28C256) and X28HC64(NonStandard) (X28HC64). The model has SDP per block, the
+  uPD28C256 erase pulse (#439) and the status bits of the ST parts. The database rows of the
+  AT28C64B(Non-Standard) (#435), the KM28C64 (#438) and the Maxwell 28C010/28C011 (#440) do not
+  agree with the datasheet. The names that have no datasheet in the library are in
+  `Missing.txt`.
+- **Firmware:** the datasheet suites cover more 0x0D (28C EEPROM) parts. These parts have their
+  own datasheet model, pin map and chip group: Atmel AT28C04 and AT28C04F; EXEL XL2804A. The
+  AT28C04E uses the model and chip group of the AT28C04F. The XL2804A has no DATA polling, so its
+  write fails on the DQ7 poll (#374).
+- **CLI:** the datasheet library has the Atmel AT28C04 and EXEL XL2804A sheets. The XL2804A
+  `vdd_mv` override cites its datasheet. The XL2804A `vcc_mv` is 5000, the datasheet supply
+  (5 V ± 5 %), not the decoded 5500.
+- **Firmware:** the datasheet suites cover more 0x10 flash parts. These parts have their own
+  datasheet model, pin map and chip group: Catalyst CAT28F010, CAT28F020 and CAT28F512; ISSI
+  IS28F020; ST M28F256 and M28F512; Intel M28F256; Intel 28F001BX-B. These names use the model and chip group of another part: HN28F101FP
+  (HN28F101), M28F256 (ST) (M28F256 of SGS-Thomson) and SST28SF040 (SST28SF040A). The Intel
+  M28F256 model reads its identifier with 80H only, and stops the erase after 80 pulses. The
+  database rows of the IS28F020 (#427) and the Intel M28F256 (#428) do not agree with the
+  datasheet.
+- **Firmware:** the datasheet suites cover more 0x0E NV SRAMs. These parts have their own
+  datasheet model, pin map and chip group: Dallas DS1249AB and DS1250AB; TI BQ4015YMA; ST M48T129Y,
+  M48Z128Y, M48Z129Y and M48Z512Y. DS1249Y and DS1250Y use the model and chip group of DS1249AB and
+  DS1250AB. The M48T129Y model has the 16 TIMEKEEPER registers (alarm with RPT5 and the month,
+  watchdog, IRQ/FT, RST), and the M48Z129Y model has the open-drain RST and BL pins. The M48T513Y
+  is a 36-pin module on a 32-pin row and has no model (#430). The 3.3 V names of 0x0E have no
+  model: the host refuses them without `--force`. The datasheet library has the ST sheets of these
+  parts in folder 47.
+- **Firmware:** the datasheet suites cover more 0x0B (24-pin) EPROMs. These parts have their own
+  datasheet model, pin map and chip group: ST M2716; Intel M2732A; Fujitsu MBM2732A; National and
+  Fairchild NMC2732; National NMC27C32 and NMC27C32H. These names use the model, pin map and chip
+  group of another part: ETC2716 and M2716 (SGS-Thomson) (M2716 of ST), M2716M (2716), M2732A (ST)
+  (M2732A of SGS-Thomson), NMC27C16BQ (NMC27C16B), NMC27C32BQ (NMC27C32B), NMC27C32E (NMC27C32)
+  and NMC27C32EH (NMC27C32H). The write tests of the Intel M2732A, MBM2732A, NMC2732, NMC27C32
+  and NMC27C32H send the datasheet programming VPP. The database VPP of these rows is different
+  (#413). The TI 2532 has a read test with a HARDWARE warning: the shield drives its A11 (pin 18)
+  and PD/PGM (pin 20) as /CE and /OE, and the host refuses the row (#415).
+- **Firmware:** the datasheet suites cover more 0x08 EPROMs. These parts have their own datasheet
+  model, pin map and chip group: ST M27C2001 and M27C4001; AMD AM27C010, AM27H010 and AM27C040;
+  Macronix MX27C1000, MX27C2000, MX27C4000, MX27C2000A, MX27C8000 and MX27C8000A; Atmel AT27C010,
+  AT27C020, AT27C040 and AT27C080; Texas Instruments TMS27C010A, TMS27C020 and TMS27C040; National
+  NM27C010 and NM27C040; Intel 27C010; Winbond W27C010, W27C020 and W27E040. These names use the
+  model, pin map and chip group of another part: AT27C010L (AT27C010), TMS27PC010A and SMJ27C010A
+  (TMS27C010A), TMS27PC020 (TMS27C020), TMS27PC040 and SMJ27C040 (TMS27C040), W27E010 (W27C010) and
+  W27E020 (W27C020).
 - **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
@@ -98,9 +151,32 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   redo. The title shows `*` for unsaved changes. The CRC32 and the checksum follow each edit.
 - **UI:** open, save and compare Intel HEX and S-record files. Drag a file onto the window to open
   it. File → Open recent lists the last files.
+- **Firmware:** a `[[same_spec]]` entry in `tools/pinmap/ds_rows.toml` puts a part into the
+  datasheet chip group of another model, for the operations whose rules the two datasheets give
+  the same. Each entry cites the datasheet pages. DS1245Y, M48T12, M48T18 and M48T59Y now share
+  the groups of DS1245AB, M48T02, M48T08 and M48T59.
+- **Firmware:** the datasheet suites cover the AT49F001 and AT49F001A families and the AMIC
+  A29001T and A29001U, and the 28C04A and 28C04AF EEPROMs. `tools/dsgroups/ds_coverage.py`
+  reports which chip names the suites test.
+- **Firmware:** the datasheet suites test BQ4011YMA(TEST), DS1230AB(TEST), DS1230Y(TEST) and
+  M48T08Y in the chip groups of BQ4011Y, DS1230AB, DS1230Y and M48T08. The datasheet library
+  has the sheets of more SRAM and NVRAM parts (M48Z, M48T58, M48T35AV, FM1808B, FM18W08, W24257A,
+  W2465), and `Missing.txt` names the parts that have no sheet.
+- **Firmware:** the datasheet suites cover 19 more NOR flash parts (0x06): the SyncMOS and Mosel
+  Vitelic S29C51001, F29C51001, V29C51001, S29C51004, F29C51004 and V29C51004 (top and bottom
+  boot), the AMIC A290011T and A290011U, the Am29F002BB and Am29F002NBB, the AT49F040T, and the
+  SST39SF010A and SST39SF020A.
+- **CLI:** the datasheet library has the files of the 0x06 NOR flash names that no datasheet test
+  covers (`datasheets/Memory_Datasheets/47`). `Missing.txt` names the parts that have no file.
+- **Firmware:** the SRAM datasheet suite runs write_read and read on the protocol 0x29 rows
+  BQ4013YMA(TEST), BQ4014YMA(TEST) and DS1245AB(TEST), with the BQ4013, BQ4014 and DS1245Y/AB
+  datasheet specs. DS1245Y(TEST) is in the groups of DS1245AB(TEST).
 
 ### Changed
 
+- **UI:** Erase, Blank check and Chip ID are on only for a chip that supports the operation
+  (`firestarter.api.chip_operations`). A button that is off shows the reason as its tooltip,
+  for example "A UV-EPROM is erased with UV light." It needs `firestarter` 3.3.2b4 or later.
 - **UI:** the chip card shows VCC and VPP on separate lines, and no support status. The info
   view shows the `Cannot program` reason.
 - **UI:** every operation calls `firestarter.api` in a worker thread. The UI no longer runs
@@ -127,6 +203,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet test name filter matches only the test name, and `*` matches any
   run of characters. The guard tests check that the command reached the part. The strict tests
   check every datasheet rule.
+- **Firmware:** a failing datasheet test starts each violation in its message with the rule key,
+  for example `{tDH}`. After six violations the message gives only the keys of the others, so it
+  shows each key. `test/native/avr/DATASHEET_TESTS.md` gives the finding of each key that the
+  failing tests of the new 0x08 parts print.
 - **Firmware:** the datasheet suites check only the rules of the datasheets and the schematics,
   not the firmware design. They check the data in both directions for each part with a database
   row: after a write the part holds each byte that the host sent, and after a read the host has
@@ -168,6 +248,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
+  M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
+  M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
 - **Firmware:** a `0x06` flash part that decodes its command cycles at 555h/2AAh can be written,
   erased, identified and read for lock status. With the new control flag `FLAG_UNLOCK_555`
   (`0x800`), the firmware sends the unlock and command cycles at 555h/2AAh, not at 5555h/2AAAh.

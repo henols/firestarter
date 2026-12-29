@@ -46,7 +46,8 @@ class SpecError(Exception):
 def load_spec(path: Path) -> list[dict]:
     with path.open("rb") as handle:
         spec = tomllib.load(handle)
-    unknown = set(spec) - {"row"}
+    # tools/dsgroups/ds_groups.py reads the [[same_spec]] entries.
+    unknown = set(spec) - {"row", "same_spec"}
     if unknown:
         raise SpecError(f"{path}: unknown top-level keys {sorted(unknown)}")
     rows = spec.get("row", [])
