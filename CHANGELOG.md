@@ -23,6 +23,18 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** the datasheet suites cover the Fairchild FM27C010, FM27C040 and NM27C020 (0x08).
   Each part has its own datasheet model, pin map and chip group. The NM27C020 datasheet gives its
   code as 8F8E in the text and as 8Fh 07h in Table 2; the row and the model use 0x8F07 (#406).
+- **Firmware:** the datasheet suites cover the Winbond W24010 (0x29, 128K x 8 SRAM). It has its
+  own datasheet model, pin map and chip group, with write and read tests. A volatile SRAM gets no
+  write-read test. The other 0x29 SRAM names with no datasheet (61512, 62512, 628256, W24020,
+  W24040, W24512) stay untested. `Missing.txt` gives the reason for each.
+- **Firmware:** the datasheet suites cover the Winbond W29C010 (0x05) with its own datasheet
+  model, pin map and chip group. Its write, chip erase, chip ID and read tests pass. The
+  AT29C040, AT29BV040, AT29LV040, W29C011, W29C512, W29EE010 and the ASD AE29F1008, AE29F2008
+  and AE29F4008 stay untested: the datasheet library has no sheet for these names
+  (`Missing.txt`). It has only the sheets of the A versions of the AT29C040, AT29BV040,
+  AT29LV040, W29C011 and W29C512. A search of datasheetarchive and datasheet4u (2026-12) found
+  no sheet for the W29C011, W29C512, W29EE010 or the three ASD names. With no sheet, no
+  `[[same_spec]]` entry can put these six names into the group of a tested part.
 - **Firmware:** the datasheet suites cover more 0x0D (28C-family EEPROM) names. These parts have
   their own datasheet model, pin map and chip group: the E and F options of AT28C16, AT28C17,
   AT28C64 and AT28C256; Atmel AT28HC16, AT28HC64, AT28PC64, AT28HC64B,
