@@ -38,7 +38,7 @@ address_lines = 20          # ADDRESS_LINES_SIZE in firestarter.h
 bus_lines = 24              # LSB (0-7), MSB (8-15), top register (16-23)
 line_absent = 0xFF
 read_timing_max_us = 1000   # a larger value is refused, never clamped
-flags_mask = 0x0FF7         # every defined FLAG_*; 0x08 is reserved and refused
+flags_mask = 0x1FF7         # every defined FLAG_*; 0x08 is reserved and refused
 vpp_max_mv = 25000          # the highest VPP in the chip database
 revision_max = 5            # REVISION_2_3; config rev 0xFF clears the override
 
@@ -318,6 +318,14 @@ cmd = 2
 flags = 0x0802
 fields = { "memory-size" = 131072, "algorithm" = 6, "pin-count" = 32, "chip-id" = 0xBF22, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "rw-pin" = 22 } }
 
+# A part that needs MARGIN MODE during programming: FLAG_MARGIN_MODE (0x1000)
+# and the 12.50 V rail that is in both the VPP range and the VID range.
+[[vectors]]
+name = "write_m27c512_margin_mode"
+cmd = 2
+flags = 0x1000
+fields = { "memory-size" = 65536, "algorithm" = 7, "pin-count" = 28, "vpp_mv" = 12500, "pulse-delay" = 100, "chip-id" = 0x203D, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
+
 [[vectors]]
 name = "config_read"
 cmd = 14
@@ -397,7 +405,7 @@ refusal = "FLAGS"
 
 [[refused_vectors]]
 name = "flag_above_defined"
-frame = "f5010d10000000"
+frame = "f5010d20000000"
 refusal = "FLAGS"
 
 # Payload refusals: `raw` sets fields by NAME with no host-side validation,
