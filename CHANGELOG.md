@@ -208,6 +208,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   against that value. WS27C010L also carries its datasheet program VCC, 6.25 V (before 5.5 V);
   the shield keeps its fixed 5 V VCC. The library has no CY27C010 sheet: that name shares the
   row of the CY27H010, which takes the lowest VPP of the CY27H010 range (#407).
+- **CLI:** six 32-pin 0x08 EPROM names carry the datasheet values of their new library sheets.
+  Intel 27C020 and 27C040 and ISSI IS27C010 and IS27HC010 program at VPP 12.75 V and programming
+  VCC 6.25 V (before 12.0 V and 5.5 V). National NM27P040 programs at VCC 6.25 V (before 5.5 V)
+  and keeps VPP 13.0 V. TI TMS27C010 programs at VPP 12.5 V (before 12.0 V) with 500 µs pulses
+  (before 200 µs). IS27C010 shares the row of the IS27HC010; 12.75 V and 6.25 V are in the
+  programming ranges of both datasheets (#418).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
