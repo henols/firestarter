@@ -166,6 +166,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **CLI:** the Fujitsu MBM27C1001 (`0x08`) chip ID is `0x04E6`, the datasheet signature
+  (manufacturer 04h, device E6h). Before, the row gave `0x04E5`, the MBM27C1000 code, so the
+  chip-ID check of a real MBM27C1001 failed (#409).
 - **Firmware:** a read keeps /OE high while the firmware writes the address latches over the data
   bus, and sets /OE high again before it returns. Before, a 27C part on the `0x07` or `0x08`
   write path drove D0-D7 in program verify at the same time as the firmware (#472).

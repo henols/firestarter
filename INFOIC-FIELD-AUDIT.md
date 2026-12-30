@@ -70,7 +70,7 @@ do not list them. They have no name in minipro. Firestarter does not read them.
 | SST39SF040 | `chip_id` | `0xbfb7` | manufacturer BF, device B7 | = |
 | SST39SF040 | `flags` | `0x78` (erase + ID) | Flash, sector and chip erase, ID mode | = |
 | SST39SF040 | `flags` 0x4000 / 0x8000 | clear | fixed SDP sequence 5555/2AAA | = (the command sequence is part of protocol `0x06`) |
-| MBM27C1001 | `chip_id` | `0x04e5` | Fujitsu signature table | ID row not machine-readable in the OCR text. Not verified |
+| MBM27C1001 | `chip_id` | `0x04e5` | Fujitsu signature table (PDF page 6): manufacturer 04, device E6 | Wrong (the MBM27C1000 code). Overridden to `0x04e6` in `datasheet_overrides.json` |
 | MBM27C1001 | `pulse_delay` | 100 | Quick Pro, 500 µs (notes §8) | Known upstream family default. Overridden in `datasheet_overrides.json` |
 | UPD27128 | `chip_id` | `0` | no ID mode | = (`flags` has no 0x20) |
 | UPD27128 | `pulse_delay` | 100 | high speed 1 ms | Known upstream default. Overridden in `datasheet_overrides.json` |
@@ -103,7 +103,7 @@ No new mismatch was found beyond what `tools/datasheet_overrides.json` already r
 - Add MX27C4000A, W27C020 and other part-specific datasheets, so rows other than the 17 can be
   checked. Table `tools/datasheet_overrides.json` shows the format.
 - OCR or re-source the eight scanned PDFs, so the `chip_id`, `page_size` and `flags` of
-  AT28C256 and MBM27C1001 can be machine-checked.
+  AT28C256 can be machine-checked.
 - Decide whether to document flag bits `0x80`, `0x800` and `0x10000` in DECODE-NOTES §13.1. The
   change belongs in `firestarter_app`.
 
