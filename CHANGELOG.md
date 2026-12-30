@@ -275,6 +275,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 - **CLI:** the `info -a/--adapter` option and `EpromDatabase.get_adapter_table()`. The `info`
   pin drawing shows the same pin names.
+- **CLI:** breaking API change: the `force` argument of `firestarter.api.Session.chip()`, and of
+  `resolve_chip()`. `Session.chip()` refuses no chip on its VCC, so the argument has no effect.
+  A call that gives `force=` raises `TypeError`. Give `force=True` to the operation method
+  (`read`, `write_file`, …) to run past a supply mismatch (#10).
 
 ### Fixed
 
