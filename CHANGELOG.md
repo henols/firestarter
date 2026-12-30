@@ -20,6 +20,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the operation-setup ack (`MSG_OK_READY`) ends with the board supply that the
+  firmware measures (`vcc_mv`, u16). A host that does not know the field still reads the ack
+  (#10).
 - **Firmware:** the datasheet suites cover the Fairchild FM27C010, FM27C040 and NM27C020 (0x08).
   Each part has its own datasheet model, pin map and chip group. The NM27C020 datasheet gives its
   code as 8F8E in the text and as 8Fh 07h in Table 2; the row and the model use 0x8F07 (#406).
@@ -196,6 +199,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
+- **CLI:** the VCC check compares the chip's operating VCC with the supply that the programmer
+  measures, not with a fixed 5 V. A 3 V chip runs without `--force` on a board that supplies
+  3.3 V (MicroPetal Uno with its VCC jumper at 3.3 V), and a 5 V chip on that board needs
+  `--force`. A mismatch is refused at the operation setup with `SupplyVoltageRefusedError`, and
+  the message names both voltages. The MicroPetal VCC warning accepts a 3.3 V reading (#10).
 - **UI:** Erase, Blank check and Chip ID are on only for a chip that supports the operation
   (`firestarter.api.chip_operations`). A button that is off shows the reason as its tooltip,
   for example "A UV-EPROM is erased with UV light." It needs `firestarter` 3.3.2b4 or later.
@@ -267,6 +275,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 - **CLI:** the `info -a/--adapter` option and `EpromDatabase.get_adapter_table()`. The `info`
   pin drawing shows the same pin names.
+- **CLI:** breaking API change: the `force` argument of `firestarter.api.Session.chip()`, and of
+  `resolve_chip()`. `Session.chip()` refuses no chip on its VCC, so the argument has no effect.
+  A call that gives `force=` raises `TypeError`. Give `force=True` to the operation method
+  (`read`, `write_file`, …) to run past a supply mismatch (#10).
 
 ### Fixed
 
