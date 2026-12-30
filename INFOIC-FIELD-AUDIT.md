@@ -12,13 +12,17 @@ Firestarter uses each one.
   sets.
 - **Datasheets:** 17 PDFs that `firestarter_app` had in `datasheets/` at the time of the audit. Text was extracted with
   `pypdf`. Eight PDFs are image scans with no text layer (`AT28C256`, `HN482764`, `M27C1001`,
-  `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Except for the MBM27C1001
-  signature below, nothing was read from them in this audit. Their values are checked in `tools/datasheet_overrides.json` and
-  `tools/DECODE-NOTES.md` instead.
-- **MBM27C1001 signature:** the `chip_id` row in section 2 comes from a manual read of PDF page 6
-  of `datasheets/MBM27C1001.pdf`, a scan with an OCR text layer. The OCR text and the page image
-  both give manufacturer #04 and device #E6. The PDF is in the `firestarter_app` history at commit
-  `e58f02042fd9cab00b8f6f4c0ac0fdd84a6870da`.
+  `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
+  this audit, except one page of `MBM27C1000.pdf` (see "Fujitsu signatures" below). Their values are
+  checked in `tools/datasheet_overrides.json` and `tools/DECODE-NOTES.md` instead.
+- **Fujitsu signatures:** two pages were read by hand. Both PDFs are in the `firestarter_app`
+  history at commit `e58f02042fd9cab00b8f6f4c0ac0fdd84a6870da`.
+  - `datasheets/MBM27C1001.pdf`, PDF page 6: a scan with an OCR text layer, so it is not in the
+    list of image scans above. The OCR text and the page image both give manufacturer #04 and
+    device #E6. The MBM27C1001 `chip_id` row in section 2 comes from this page.
+  - `datasheets/MBM27C1000.pdf`, PDF page 6 (printed page 4-66): an image scan with no text layer.
+    An OCR of the page and the page image both give manufacturer #04 and device #E5. The statement
+    in section 2 that `0x04e5` is the MBM27C1000 code comes from this page.
 - **Scope:** a field-level audit with spot checks, not a per-chip audit. The attributes that a
   datasheet cannot answer (`variant` high byte, `pin_map`, `chip_info`, `protocol_id`) are checked
   against minipro source in `tools/DECODE-NOTES.md` §1 to §2 and §11.
@@ -74,7 +78,7 @@ do not list them. They have no name in minipro. Firestarter does not read them.
 | SST39SF040 | `chip_id` | `0xbfb7` | manufacturer BF, device B7 | = |
 | SST39SF040 | `flags` | `0x78` (erase + ID) | Flash, sector and chip erase, ID mode | = |
 | SST39SF040 | `flags` 0x4000 / 0x8000 | clear | fixed SDP sequence 5555/2AAA | = (the command sequence is part of protocol `0x06`) |
-| MBM27C1001 | `chip_id` | `0x04e5` | Fujitsu signature table (PDF page 6): manufacturer 04, device E6 | Wrong (the MBM27C1000 code). `firestarter_app` pull request 246 overrides it to `0x04e6` in `datasheet_overrides.json` |
+| MBM27C1001 | `chip_id` | `0x04e5` | Fujitsu signature table (PDF page 6): manufacturer 04, device E6 | Wrong: `0x04e5` is the MBM27C1000 code (`MBM27C1000.pdf` PDF page 6, printed page 4-66: #04, #E5). `firestarter_app` pull request 246 overrides it to `0x04e6` in `datasheet_overrides.json` |
 | MBM27C1001 | `pulse_delay` | 100 | Quick Pro, 500 µs (notes §8) | Known upstream family default. Overridden in `datasheet_overrides.json` |
 | UPD27128 | `chip_id` | `0` | no ID mode | = (`flags` has no 0x20) |
 | UPD27128 | `pulse_delay` | 100 | high speed 1 ms | Known upstream default. Overridden in `datasheet_overrides.json` |
