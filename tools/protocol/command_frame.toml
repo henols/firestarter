@@ -38,7 +38,7 @@ address_lines = 20          # ADDRESS_LINES_SIZE in firestarter.h
 bus_lines = 24              # LSB (0-7), MSB (8-15), top register (16-23)
 line_absent = 0xFF
 read_timing_max_us = 1000   # a larger value is refused, never clamped
-flags_mask = 0x07F7         # every defined FLAG_*; 0x08 is reserved and refused
+flags_mask = 0x0FF7         # every defined FLAG_*; 0x08 is reserved and refused
 vpp_max_mv = 25000          # the highest VPP in the chip database
 revision_max = 5            # REVISION_2_3; config rev 0xFF clears the override
 
@@ -313,6 +313,12 @@ flags = 0
 fields = { "memory-size" = 2048, "address" = 1024, "region-end" = 1024, "algorithm" = 7, "pin-count" = 28, "vpp_mv" = 12500 }
 
 [[vectors]]
+name = "write_sst29sf010_unlock_555"
+cmd = 2
+flags = 0x0802
+fields = { "memory-size" = 131072, "algorithm" = 6, "pin-count" = 32, "chip-id" = 0xBF22, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "rw-pin" = 22 } }
+
+[[vectors]]
 name = "config_read"
 cmd = 14
 flags = 0
@@ -391,7 +397,7 @@ refusal = "FLAGS"
 
 [[refused_vectors]]
 name = "flag_above_defined"
-frame = "f5010d08000000"
+frame = "f5010d10000000"
 refusal = "FLAGS"
 
 # Payload refusals: `raw` sets fields by NAME with no host-side validation,
