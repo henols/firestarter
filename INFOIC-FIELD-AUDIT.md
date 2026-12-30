@@ -1,7 +1,7 @@
 # infoic.xml field audit
 
 This document checks each `infoic.xml` attribute and `flags` bit against (a) the
-minipro source and (b) the datasheets of the chips in `firestarter_app/datasheets/`. It also says how
+minipro source and (b) the datasheets of 17 chips. It also says how
 Firestarter uses each one.
 
 ## Scope and method
@@ -10,7 +10,7 @@ Firestarter uses each one.
   used by `firestarter_app/tools/build_db.py`. Section `INFOIC2PLUS`, 938 rows with 24 to 32 pins. The generator then
   keeps only 780 of them: no SMD, no serial, and `type` 1 (memory) or 4 (SRAM). Section 1 counts both
   sets.
-- **Datasheets:** the 17 PDFs vendored in `firestarter_app/datasheets/`. Text was extracted with
+- **Datasheets:** 17 PDFs that `firestarter_app` had in `datasheets/` at the time of the audit. Text was extracted with
   `pypdf`. Eight PDFs are image scans with no text layer (`AT28C256`, `HN482764`, `M27C1001`,
   `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
   this audit. Their values are checked in `tools/datasheet_overrides.json` and

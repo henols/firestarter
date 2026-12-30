@@ -92,8 +92,6 @@ VERSION_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)(?:[._-]?b(\d+))?", re.IGNORECASE)
 LABELS: list[tuple[str, str, str]] = [
     ("dev-test", "1d76db",
      "Community `dev test` chip-validation report"),
-    ("chip:validated", "0e8a16",
-     "Every applicable step passed; chip logged in the validated-EPROM ledger"),
     ("fixed:superseded", "c2e0c6",
      "Closed: a later qualifying PASS report supersedes this failure"),
     ("intermittent", "fbca04",
@@ -398,7 +396,7 @@ def cmd_fold(args: argparse.Namespace) -> int:
         print(f"\n{key}   ({', '.join(names)})")
 
         if not actionable:
-            print("  ALL PASS — do not fold. Close each and log the chip "
+            print("  ALL PASS — do not fold. Close each "
                   "(triage §4); a fold would bury a clean result.")
             continue
 
@@ -447,7 +445,7 @@ def cmd_fold(args: argparse.Namespace) -> int:
                 tags.append("same fingerprint as "
                             + ", ".join(f"#{n}" for n in same))
             if m["verdict"] == "PASS":
-                tags.append("PASS — closes via §4 as chip:validated; fold "
+                tags.append("PASS — closes via §4; fold "
                             "never closes it as a duplicate")
             elif m["number"] in superseded:
                 p, notes = superseded[m["number"]]
@@ -466,7 +464,7 @@ def cmd_fold(args: argparse.Namespace) -> int:
                   + (f"   [{'; '.join(tags)}]" if tags else ""))
         if passes:
             print("   note: PASS issues above are NOT touched by fold — close "
-                  "each via §4 and log the chip.")
+                  "each via §4.")
         planned.append((key, names, canonical, dupes, members,
                         superseded, blocked))
 
@@ -660,7 +658,7 @@ def cmd_show(args: argparse.Namespace) -> int:
               f"{', '.join(soft)}")
     else:
         print("  ROUTE: PASS — every applicable step OK/NA/SKIPPED. "
-              "Close the issue and log the chip.")
+              "Close the issue.")
     print("  NA means the step does not apply to this family — never report it "
           "as a failure.")
     return 0

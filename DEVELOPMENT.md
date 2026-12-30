@@ -38,7 +38,6 @@ not have the generators.
 | `tools/protocol/command_frame.toml` | `include/command_frame.h`, `test/native/avr/test_command_decode/command_vectors.h` | `firestarter/command_frame.py`, `tests/golden/command_vectors.json` |
 | `tools/protocol/eprom_rows.toml` | `include/eprom_rows.h` | `firestarter/eprom_rows.py` |
 | `tools/protocol/protocols.toml` | `include/proto_constants.h` | `firestarter/protocols.py` |
-| `tools/pinmap/pinouts.toml` | none | `tests/golden/datasheet_pinouts.json` |
 
 To change one of them:
 
@@ -62,23 +61,6 @@ The tests of the chip protocols are in
 [firestarter_protocol_tests](https://github.com/henols/firestarter_protocol_tests). They run the
 handlers of a firmware checkout against datasheet models of a small set of chips. They have their
 own pinouts and chip rows, so no generator here writes into them.
-
-### Datasheet pinouts
-
-`tools/pinmap/pinouts.toml` holds the DIP pinout of each datasheet, pin by pin, with its citation,
-and the socket of the shield (the bus line or the fixed net of each socket pin). Each pinout lists
-the database chip names that it covers in `chips`. `tools/pinmap/sync_pinouts.sh` writes it into
-`tests/golden/datasheet_pinouts.json` in `firestarter_app`, where
-`tests/test_datasheet_pinouts.py` checks the pin map of each database row that a pinout names. It
-needs `python3` only.
-
-```bash
-tools/pinmap/sync_pinouts.sh            # write the golden file
-tools/pinmap/sync_pinouts.sh --verify   # write nothing; exit 1 on drift
-python3 tools/pinmap/pinouts.py --spec tools/pinmap/pinouts.toml --check   # validate only
-```
-
-`FA_ROOT` sets another path for `firestarter_app`, for example a worktree.
 
 The CLI also has its own generators: `tools/build_db.py` for the chip database and
 `tools/gen_sdp_bus_config.py` for a firmware test header. The CLI
