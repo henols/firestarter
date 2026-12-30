@@ -15,6 +15,10 @@ Firestarter uses each one.
   `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
   this audit. Their values are checked in `tools/datasheet_overrides.json` and
   `tools/DECODE-NOTES.md` instead.
+- **MBM27C1001 signature:** the `chip_id` row in section 2 comes from a manual read of PDF page 6
+  of `datasheets/MBM27C1001.pdf`, a scan with an OCR text layer. The OCR text and the page image
+  both give manufacturer #04 and device #E6. The PDF is in the `firestarter_app` history at commit
+  `e58f02042fd9cab00b8f6f4c0ac0fdd84a6870da`.
 - **Scope:** a field-level audit with spot checks, not a per-chip audit. The attributes that a
   datasheet cannot answer (`variant` high byte, `pin_map`, `chip_info`, `protocol_id`) are checked
   against minipro source in `tools/DECODE-NOTES.md` §1 to §2 and §11.
@@ -70,14 +74,15 @@ do not list them. They have no name in minipro. Firestarter does not read them.
 | SST39SF040 | `chip_id` | `0xbfb7` | manufacturer BF, device B7 | = |
 | SST39SF040 | `flags` | `0x78` (erase + ID) | Flash, sector and chip erase, ID mode | = |
 | SST39SF040 | `flags` 0x4000 / 0x8000 | clear | fixed SDP sequence 5555/2AAA | = (the command sequence is part of protocol `0x06`) |
-| MBM27C1001 | `chip_id` | `0x04e5` | Fujitsu signature table (PDF page 6): manufacturer 04, device E6 | Wrong (the MBM27C1000 code). Overridden to `0x04e6` in `datasheet_overrides.json` |
+| MBM27C1001 | `chip_id` | `0x04e5` | Fujitsu signature table (PDF page 6): manufacturer 04, device E6 | Wrong (the MBM27C1000 code). `firestarter_app` pull request 246 overrides it to `0x04e6` in `datasheet_overrides.json` |
 | MBM27C1001 | `pulse_delay` | 100 | Quick Pro, 500 µs (notes §8) | Known upstream family default. Overridden in `datasheet_overrides.json` |
 | UPD27128 | `chip_id` | `0` | no ID mode | = (`flags` has no 0x20) |
 | UPD27128 | `pulse_delay` | 100 | high speed 1 ms | Known upstream default. Overridden in `datasheet_overrides.json` |
 | AT28C256 | `page_size` | `0x40` | 64-byte page (scan, not read here) | Not machine-checked |
 | AT28C256 | `flags` | `0xc010` | SDP on and off | Not machine-checked. Consistent with the 28C family |
 
-No new mismatch was found beyond what `tools/datasheet_overrides.json` already records.
+One new mismatch was found: the MBM27C1001 `chip_id`. No other mismatch was found beyond what
+`tools/datasheet_overrides.json` already records.
 
 ## 3. How Firestarter uses each attribute
 
@@ -103,7 +108,7 @@ No new mismatch was found beyond what `tools/datasheet_overrides.json` already r
 - Add MX27C4000A, W27C020 and other part-specific datasheets, so rows other than the 17 can be
   checked. Table `tools/datasheet_overrides.json` shows the format.
 - OCR or re-source the eight scanned PDFs, so the `chip_id`, `page_size` and `flags` of
-  AT28C256 can be machine-checked.
+  AT28C256, and the `page_size` and `flags` of MBM27C1001, can be machine-checked.
 - Decide whether to document flag bits `0x80`, `0x800` and `0x10000` in DECODE-NOTES §13.1. The
   change belongs in `firestarter_app`.
 
