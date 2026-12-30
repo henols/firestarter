@@ -9,10 +9,8 @@
 #
 # [keys]  each key names facts of the row. A fact is a value that the host
 #         sends (firestarter_app EpromDatabase.convert_to_programmer), else a
-#         field of the database record (EpromDatabase._map_data). Two more
-#         facts: "pinout" is the pinout key of the row, and "needs-force" is
-#         true when the CLI runs the row only with --force (VCC below the 5V
-#         of the shield), so the host sends FLAG_FORCE. A fact that the row
+#         field of the database record (EpromDatabase._map_data). One more
+#         fact: "pinout" is the pinout key of the row. A fact that the row
 #         does not have is left out of the key.
 # [ops]   for each protocol (hex), each operation name of the suites and the
 #         key that it uses. The names are the operation names of the suites:
@@ -42,7 +40,6 @@ read_id = [
     "bus-config",
     "flags",
     "chip-id",
-    "needs-force",
 ]
 # A protection status read: no chip-ID check.
 status = [
@@ -71,7 +68,6 @@ write = [
     "flags",
     "chip-id",
     "operation-voltages",
-    "needs-force",
 ]
 # A 0x0D write, erase or SDP command. For a part without SDP
 # (protect-on-after false), the host skips the SDP unlock of a write and
@@ -88,7 +84,6 @@ eeprom28c = [
     "flags",
     "chip-id",
     "operation-voltages",
-    "needs-force",
     "protect-on-after",
 ]
 # An SRAM write. A non-volatile part gets write_read and a volatile part
@@ -104,7 +99,6 @@ sram = [
     "page-size",
     "flags",
     "non-volatile",
-    "needs-force",
 ]
 # A chip-ID check, with the chip-ID voltage of operation-voltages.
 chip_id = [
@@ -119,7 +113,6 @@ chip_id = [
     "flags",
     "chip-id",
     "operation-voltages",
-    "needs-force",
 ]
 
 [ops."0x05"]

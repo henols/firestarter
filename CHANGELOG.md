@@ -20,6 +20,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
+- **Firmware:** the datasheet suites test the 3.3 V parts DS1230W, M48T128V, M48T512V, M48Z35V
+  (SRAM) and AT29LV256 (0x05 page flash) at their datasheet VCC. The M48Z35V gets a new datasheet
+  model; the other four use their existing models. A row with a VCC below 4.5 V is now a chip
+  group like any other: the CLI still runs it only with `--force`, but the shield's 5 V supply is
+  a hardware matter, and the suites do not copy that refusal. Each of the five rows fails the same
+  datasheet rules as its 5 V twin. The other 3 V names (M48T59V, M48T35AV, M48Z35AV, M48Z59V,
+  AT29BV/AT29LV, SST28LF/VF, SST29LE/VE and the 3.3 V names of 0x0E) stay without a model.
 - **Firmware:** the datasheet suites cover the Fairchild FM27C010, FM27C040 and NM27C020 (0x08).
   Each part has its own datasheet model, pin map and chip group. The NM27C020 datasheet gives its
   code as 8F8E in the text and as 8Fh 07h in Table 2; the row and the model use 0x8F07 (#406).
