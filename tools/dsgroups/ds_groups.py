@@ -24,8 +24,9 @@ test/native/avr/test_ds_*) run the tests of each group with a model on the
 part of the suite with that host row. A name that no ds_rows.toml chip name
 selects (an alias with no model), or that two select (one name for two
 datasheets), has no model: it is only in groups without a model, and those
-groups have no test. A row whose operating VCC is below 5 V is a row like
-any other: the suites test it at the VCC of its datasheet.
+groups have no test. A row whose operating VCC is below 4.5 V (the CLI runs
+it only with --force) is a row like any other: the suites test it at the VCC
+of its datasheet.
 
 A [[same_spec]] entry of ds_rows.toml gives a name or a model the datasheet
 rules of the model `as` for the operations `ops`, as the datasheets in `cite`

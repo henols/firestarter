@@ -105,7 +105,7 @@ model of the group. A new chip of the database goes into the groups of its facts
 A fact is a value that the host sends, or another field of the database record (for example
 `protect-on-after` or `non-volatile`). One fact is added: `pinout`. A key must name each fact that
 changes the command, or a decision of the host or the firmware, for its operation. A row whose
-operating VCC is below 5 V is a row like any other: the suites test it at the VCC of its datasheet,
+operating VCC is below 4.5 V is a row like any other: the suites test it at the VCC of its datasheet,
 although the CLI runs it only with `--force`. The generator stops when a chip name of
 `ds_rows.toml` is not a member name of its row, and when a name has a character that is not
 printable ASCII (the firmware reader reads no other characters).

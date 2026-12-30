@@ -1,13 +1,13 @@
 """Tests of the chip groups that ds_groups.py gives a part with an operating VCC
-below the 5 V of the shield.
+below 4.5 V, the VCC below which the CLI runs a row only with --force.
 
 Run standalone from the meta repository root:
 
     python3 -m unittest tools/dsgroups/test_ds_groups.py -v
 
 The build test reads the chip database of the firestarter_app submodule (FA_ROOT
-overrides the path, as for sync_to_subrepos.sh). It is skipped when the app is
-not checked out.
+overrides the path, as for sync_to_subrepos.sh). It fails when the app is not
+checked out: run `git submodule update --init firestarter_app` first.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ sys.path.insert(0, str(HERE))
 import ds_groups
 
 APP_ROOT = Path(os.environ.get("FA_ROOT", HERE.parent.parent / "firestarter_app"))
+CHIP_DATABASE = APP_ROOT / "firestarter" / "data" / "chip_database.json"
 
 
 class OpsSpec(unittest.TestCase):
@@ -36,10 +37,6 @@ class OpsSpec(unittest.TestCase):
                 self.assertNotIn("needs-force", key)
 
 
-@unittest.skipUnless(
-    (APP_ROOT / "firestarter" / "data" / "chip_database.json").is_file(),
-    "the firestarter_app submodule is not checked out",
-)
 class BuildLowVcc(unittest.TestCase):
     """The DS1230W (3.3 V SRAM) and the AT29LV256 (3.3 V page flash) have a
     VCC below 4.5 V: the CLI runs them only with --force. The suites test them
@@ -55,6 +52,11 @@ class BuildLowVcc(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        if not CHIP_DATABASE.is_file():
+            raise AssertionError(
+                f"{CHIP_DATABASE} is missing: check out the firestarter_app "
+                "submodule or set FA_ROOT"
+            )
         with tempfile.TemporaryDirectory() as tmp:
             rows = Path(tmp) / "ds_rows.toml"
             rows.write_text(cls.ROWS)
