@@ -15,10 +15,7 @@ name and an operation one status:
   untested   no group of the operation with a model has the same facts. The
              name needs a datasheet model of its own.
 
-A pair whose facts have "needs-force": true is shown apart. The suites send
-no FLAG_FORCE, so no model can have such a row.
-
-The report lists a name in the first of untested, needs-force and coverable
+The report lists a name in the first of untested and coverable
 that one of its operations has, and gives each operation that is not tested.
 
 A name that firestarter_app datasheets/Memory_Datasheets/Missing.txt names
@@ -61,8 +58,6 @@ def coverage(groups: list[dict]) -> dict[str, dict[tuple[int, str], str]]:
             state = "tested"
         elif (*pair, fact_key(group)) in modeled:
             state = "coverable"
-        elif group["key"].get("needs-force"):
-            state = "needs-force"
         else:
             state = "untested"
         for member in group["members"]:
@@ -112,8 +107,6 @@ def main() -> int:
         states = set(ops.values())
         if "untested" in states:
             section = "untested"
-        elif "needs-force" in states:
-            section = "needs-force"
         elif "coverable" in states:
             section = "coverable"
         else:
@@ -134,9 +127,9 @@ def main() -> int:
             sections[section][-1] = f"{name}{mark}: {', '.join(open_ops)}"
 
     print(f"{len(names)} names")
-    for section in ("tested", "coverable", "needs-force", "untested"):
+    for section in ("tested", "coverable", "untested"):
         print(f"  {section}: {len(sections[section])}")
-    for section in ("untested", "needs-force", "coverable"):
+    for section in ("untested", "coverable"):
         if not sections[section]:
             continue
         print(f"\n{section} ({len(sections[section])} names)")
