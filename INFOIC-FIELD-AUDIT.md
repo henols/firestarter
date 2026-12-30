@@ -11,8 +11,8 @@ Firestarter uses each one.
   keeps only 780 of them: no SMD, no serial, and `type` 1 (memory) or 4 (SRAM). Section 1 counts both
   sets.
 - **Datasheets:** 17 PDFs that `firestarter_app` had in `datasheets/` at the time of the audit. Text was extracted with
-  `pypdf`. Eight PDFs are image scans with no text layer (`AT28C256`, `HN482764`, `M27C1001`,
-  `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
+  `pypdf`. Six PDFs are image scans with no text layer (`HN482764`, `MBM27128`, `MBM27C1000`,
+  `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
   this audit, except one page of `MBM27C1000.pdf` (see "Fujitsu signatures" below). Their values are
   checked in `tools/datasheet_overrides.json` and `tools/DECODE-NOTES.md` instead.
 - **Fujitsu signatures:** two pages were read by hand. Both PDFs are in the `firestarter_app`
@@ -82,8 +82,8 @@ do not list them. They have no name in minipro. Firestarter does not read them.
 | MBM27C1001 | `pulse_delay` | 100 | Quick Pro, 500 µs (notes §8) | Known upstream family default. Overridden in `datasheet_overrides.json` |
 | UPD27128 | `chip_id` | `0` | no ID mode | = (`flags` has no 0x20) |
 | UPD27128 | `pulse_delay` | 100 | high speed 1 ms | Known upstream default. Overridden in `datasheet_overrides.json` |
-| AT28C256 | `page_size` | `0x40` | 64-byte page (scan, not read here) | Not machine-checked |
-| AT28C256 | `flags` | `0xc010` | SDP on and off | Not machine-checked. Consistent with the 28C family |
+| AT28C256 | `page_size` | `0x40` | 64-byte page (datasheet not read in this audit) | Not checked |
+| AT28C256 | `flags` | `0xc010` | SDP on and off (datasheet not read in this audit) | Not checked. Consistent with the 28C family |
 
 One new mismatch was found: the MBM27C1001 `chip_id`. No other mismatch was found beyond what
 `tools/datasheet_overrides.json` already records.
@@ -111,8 +111,9 @@ One new mismatch was found: the MBM27C1001 `chip_id`. No other mismatch was foun
 
 - Add MX27C4000A, W27C020 and other part-specific datasheets, so rows other than the 17 can be
   checked. Table `tools/datasheet_overrides.json` shows the format.
-- OCR or re-source the eight scanned PDFs, so the `chip_id`, `page_size` and `flags` of
-  AT28C256, and the `page_size` and `flags` of MBM27C1001, can be machine-checked.
+- OCR or re-source the six scanned PDFs, so their values can be machine-checked.
+- Read the text layers of `AT28C256.pdf` and `MBM27C1001.pdf`. This audit did not read the
+  `chip_id`, `page_size` and `flags` of AT28C256, or the `page_size` and `flags` of MBM27C1001.
 - Decide whether to document flag bits `0x80`, `0x800` and `0x10000` in DECODE-NOTES §13.1. The
   change belongs in `firestarter_app`.
 
