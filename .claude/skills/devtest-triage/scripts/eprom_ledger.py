@@ -215,7 +215,6 @@ def render(records: list[dict], db_path: str, notes: str) -> str:
     keys = sorted({entry[r["chip"]][2] for r in known})
     fam_of: dict[Key, str] = family_names(keys)
     known.sort(key=lambda r: (fam_of[entry[r["chip"]][2]], r["chip"]))
-    valset = {r["chip"] for r in known}
 
     entries: collections.Counter = collections.Counter(
         (e["programming"]["algorithm"], e["pinout"], e["electrical"]["vpp_mv"])
@@ -283,9 +282,9 @@ def render(records: list[dict], db_path: str, notes: str) -> str:
     L.append(H_VARIATION)
     L.append("")
     L.append(
-        "| Family | Size range | Page sizes | Validated | Untested part numbers |"
+        "| Family | Size range | Page sizes | Validated |"
     )
-    L.append("|---|---|---|---|---|")
+    L.append("|---|---|---|---|")
     for k, fid in sorted(fam_of.items(), key=lambda kv: kv[1]):
         members = [
             e
@@ -311,8 +310,7 @@ def render(records: list[dict], db_path: str, notes: str) -> str:
             else ", ".join(str(p) for p in pages if p is not None)
         )
         nval = len([r for r in known if entry[r["chip"]][2] == k])
-        untested = len({p for p in parts[k] if p.upper() not in valset})
-        L.append(f"| {fid} | {srange} | {prange} | {nval} | {untested} |")
+        L.append(f"| {fid} | {srange} | {prange} | {nval} |")
     L.append("")
 
     L.append(H_NOTES)

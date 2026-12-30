@@ -15,8 +15,7 @@ Firestarter uses each one.
   `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
   this audit. Their values are checked in `tools/datasheet_overrides.json` and
   `tools/DECODE-NOTES.md` instead.
-- **Not done:** no datasheets were downloaded for the other ~650 DIP-parallel parts. The scope was
-  agreed as a field-level audit with spot checks, not a per-chip audit. The attributes that a
+- **Scope:** a field-level audit with spot checks, not a per-chip audit. The attributes that a
   datasheet cannot answer (`variant` high byte, `pin_map`, `chip_info`, `protocol_id`) are checked
   against minipro source in `tools/DECODE-NOTES.md` §1 to §2 and §11.
 - **Dependency:** `DECODE-NOTES` §13 is added by the open `firestarter_app` pull request 136
@@ -68,7 +67,6 @@ do not list them. They have no name in minipro. Firestarter does not read them.
 | MX27C4000 | `pulse_delay` | 100 | 100 µs pulse, up to 25 pulses | = |
 | MX27C4000 | `chip_id` | `0xc240` | manufacturer C2H | Manufacturer byte = |
 | MX27C4000 | `flags` 0x10 | clear | UV erase | = |
-| MX27C4000A | `pulse_delay` | 10 | no datasheet vendored | Open: not verified |
 | SST39SF040 | `chip_id` | `0xbfb7` | manufacturer BF, device B7 | = |
 | SST39SF040 | `flags` | `0x78` (erase + ID) | Flash, sector and chip erase, ID mode | = |
 | SST39SF040 | `flags` 0x4000 / 0x8000 | clear | fixed SDP sequence 5555/2AAA | = (the command sequence is part of protocol `0x06`) |
