@@ -201,6 +201,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   pull-up on these shields, so the firmware reads them with the internal pull-up first. Before,
   a floating A3 could show Rev 2.3 on a Rev 1 shield, and the firmware then used the wrong
   control-register map.
+- **Firmware:** the chip ID and the lock status of a `0x05` or `0x06` flash wait 20 ms after the
+  product ID entry and 20 ms after the exit. The datasheets give a pause of 10 µs (Winbond, SST)
+  to 20 ms (AT29LV256) at these two points. Before, the firmware read the ID about 7 µs after the
+  entry, so an AT29C part could give a wrong ID. Each chip ID check and lock status read takes
+  40 ms more.
 - **CLI:** seven pin map defects, found from catalog facts only. A 32-pin SRAM or NVRAM has WE
   on pin 29 and A14/A15 on pins 3 and 31 (#314), and pin 30 held high on the smaller parts
   (#287). A `0x05`/`0x06` part with pin 1 bonded and 18 or fewer address lines holds pin 1
