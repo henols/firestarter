@@ -169,6 +169,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **Firmware:** a read keeps /OE high while the firmware writes the address latches over the data
   bus, and sets /OE high again before it returns. Before, a 27C part on the `0x07` or `0x08`
   write path drove D0-D7 in program verify at the same time as the firmware (#472).
+- **CLI:** the ST M27V101, M27W101, M27V201, M27W201, M27V401 and M27W401, and the SGS-THOMSON
+  M27V101, M27V201, M27W201 and M27V401, have rows of their own with a read VCC of 3.3 V, the
+  datasheet read supply (M27V 3.3 V ± 10 %, M27W 2.7 to 3.6 V). The CLI refuses them without
+  `--force`, as for the other 3 V EPROMs. Before, they shared the 5 V rows of the M27C1001,
+  M27C2001 and M27C4001 (#397).
 - **CLI:** the Fairchild FM27C010 and FM27C040 rows program at 12.75 V, the datasheet VPP
   (12.5 to 13.0 V), with 50 µs pulses, the datasheet tPW. Before, they programmed at 12.0 V with
   100 µs pulses (#406).
