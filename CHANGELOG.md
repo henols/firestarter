@@ -188,6 +188,23 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
+- **CLI:** the 2732-family 24-pin rows program at the VPP, the program VCC and the pulse width
+  of their datasheet. Intel 2732A and M2732A: 21 V (was 25 V; the datasheet says that more
+  than 21.5 V damages the part). Intel 2732 and M2732: 25 V (not changed). SGS-Thomson and ST
+  M2732A: 21 V (not changed). Fujitsu MBM2732: 25 V (was 18 V). Fujitsu MBM2732A: 21 V (was 18 V).
+  Fairchild NMC2732: 25 V (was 13 V). National NMC2732: 25 V (was 12 V). Fairchild NMC27C32 (with
+  NMC27C32E, NMC27C32EH and NMC27C32H): 25 V (was 18 V). Each of these rows has a program
+  VCC of 5 V (was 5.5 V, except on the SGS-Thomson and ST M2732A) and a 50 ms program pulse (was 200
+  us or 500 us); the NMC27C32H and NMC27C32EH have a 10 ms pulse. The shield keeps its fixed 5 V
+  VCC. The Intel `2732,2732A,M2732,M2732A` row is now two rows, `2732,M2732` and `2732A,M2732A`. The
+  Fujitsu `MBM2732,MBM2732A,MBM27C32,MBM27C32A` row is now three rows: `MBM2732`, `MBM2732A` and
+  `MBM27C32,MBM27C32A` (not changed: no programming data in the datasheet archive). The Fairchild
+  NMC27C32 row is now three rows: `NMC27C32,NMC27C32E`, `NMC27C32EH,NMC27C32H` and `NMC27C32Q`.
+  The `NMC27C32Q` row keeps 18 V, 5.5 V and 200 us: no NMC27C32Q datasheet is cited. A lookup
+  by one name is not changed. `M2732A` and `NMC2732` need no `@MANUFACTURER` now, because all
+  their rows program the same. A user override in `~/.firestarter/database.json` that gives the old
+  comma-separated `part_number` must be changed. `tools/datasheet_overrides.json` can give a `split`
+  list that moves names off an upstream row (#413).
 - **Firmware:** a `0x06` flash part that decodes its command cycles at 555h/2AAh can be written,
   erased, identified and read for lock status. With the new control flag `FLAG_UNLOCK_555`
   (`0x800`), the firmware sends the unlock and command cycles at 555h/2AAh, not at 5555h/2AAAh.
