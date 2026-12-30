@@ -166,6 +166,9 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Fixed
 
+- **Firmware:** a read keeps /OE high while the firmware writes the address latches over the data
+  bus, and sets /OE high again before it returns. Before, a 27C part on the `0x07` or `0x08`
+  write path drove D0-D7 in program verify at the same time as the firmware (#472).
 - **CLI:** the Fairchild FM27C010 and FM27C040 rows program at 12.75 V, the datasheet VPP
   (12.5 to 13.0 V), with 50 µs pulses, the datasheet tPW. Before, they programmed at 12.0 V with
   100 µs pulses (#406).
