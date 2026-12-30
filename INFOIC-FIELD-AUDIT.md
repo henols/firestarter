@@ -12,8 +12,8 @@ Firestarter uses each one.
   sets.
 - **Datasheets:** 17 PDFs that `firestarter_app` had in `datasheets/` at the time of the audit. Text was extracted with
   `pypdf`. Eight PDFs are image scans with no text layer (`AT28C256`, `HN482764`, `M27C1001`,
-  `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
-  this audit. Their values are checked in `tools/datasheet_overrides.json` and
+  `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Except for the MBM27C1001
+  signature below, nothing was read from them in this audit. Their values are checked in `tools/datasheet_overrides.json` and
   `tools/DECODE-NOTES.md` instead.
 - **MBM27C1001 signature:** the `chip_id` row in section 2 comes from a manual read of PDF page 6
   of `datasheets/MBM27C1001.pdf`, a scan with an OCR text layer. The OCR text and the page image
