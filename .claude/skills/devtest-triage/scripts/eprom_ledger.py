@@ -75,7 +75,7 @@ def family_names(keys: list[Key]) -> dict[Key, str]:
     for k in keys:
         proto = PROTO_NAMES.get(k[0])
         head = f"PROTO_{proto}" if proto else f"0x{k[0]:02X}"
-        out[k] = f"{head}/{k[1]}/{k[2] / 1000:g}V"
+        out[k] = f"{head}/{k[1]}" + (f"/{k[2] / 1000:g}V" if k[2] else "")
     return out
 
 
@@ -138,7 +138,7 @@ def index(db: dict):
             key: Key = (
                 e["programming"]["algorithm"],
                 e["pinout"],
-                e["electrical"]["vpp_mv"],
+                e["electrical"].get("vpp_mv", 0),
             )
             vendors[key].add(vendor)
             for raw in e["part_number"].split(","):
@@ -217,7 +217,7 @@ def render(records: list[dict], db_path: str, notes: str) -> str:
     known.sort(key=lambda r: (fam_of[entry[r["chip"]][2]], r["chip"]))
 
     entries: collections.Counter = collections.Counter(
-        (e["programming"]["algorithm"], e["pinout"], e["electrical"]["vpp_mv"])
+        (e["programming"]["algorithm"], e["pinout"], e["electrical"].get("vpp_mv", 0))
         for _, cs in db.items()
         for e in cs
     )
@@ -293,7 +293,7 @@ def render(records: list[dict], db_path: str, notes: str) -> str:
             if (
                 e["programming"]["algorithm"],
                 e["pinout"],
-                e["electrical"]["vpp_mv"],
+                e["electrical"].get("vpp_mv", 0),
             )
             == k
         ]
@@ -395,7 +395,7 @@ def cmd_family(args) -> int:
 
     fam_entries = [
         x for _, cs in db.items() for x in cs
-        if (x["programming"]["algorithm"], x["pinout"], x["electrical"]["vpp_mv"]) == key
+        if (x["programming"]["algorithm"], x["pinout"], x["electrical"].get("vpp_mv", 0)) == key
     ]
     sizes = sorted({x["electrical"]["size_bytes"] for x in fam_entries})
     pages = sorted({x["programming"].get("page_size") for x in fam_entries},
@@ -403,7 +403,7 @@ def cmd_family(args) -> int:
 
     print(f"chip       {chip}  ({vendor})")
     print(f"family     {names[key]}")
-    print(f"           algorithm 0x{key[0]:02X}  pinout {key[1]}  VPP {key[2] / 1000:g}V")
+    print(f"           algorithm 0x{key[0]:02X}  pinout {key[1]}  VPP {f'{key[2] / 1000:g}V' if key[2] else 'none'}")
     print(f"validated  {len(members)}" + (f"  ({', '.join(members)})" if members else ""))
     if members:
         print("verdict    this programming path is proven on hardware.")
