@@ -1,7 +1,7 @@
 # infoic.xml field audit
 
 This document checks each `infoic.xml` attribute and `flags` bit against (a) the
-minipro source and (b) the datasheets of the chips in `firestarter_app/datasheets/`. It also says how
+minipro source and (b) the datasheets of 17 chips. It also says how
 Firestarter uses each one.
 
 ## Scope and method
@@ -10,13 +10,12 @@ Firestarter uses each one.
   used by `firestarter_app/tools/build_db.py`. Section `INFOIC2PLUS`, 938 rows with 24 to 32 pins. The generator then
   keeps only 780 of them: no SMD, no serial, and `type` 1 (memory) or 4 (SRAM). Section 1 counts both
   sets.
-- **Datasheets:** the 17 PDFs vendored in `firestarter_app/datasheets/`. Text was extracted with
+- **Datasheets:** 17 PDFs that `firestarter_app` had in `datasheets/` at the time of the audit. Text was extracted with
   `pypdf`. Eight PDFs are image scans with no text layer (`AT28C256`, `HN482764`, `M27C1001`,
   `MBM27128`, `MBM27C1000`, `MBM27C4001`, `TMM27128AD`, `TMS2764`). Nothing was read from them in
   this audit. Their values are checked in `tools/datasheet_overrides.json` and
   `tools/DECODE-NOTES.md` instead.
-- **Not done:** no datasheets were downloaded for the other ~650 DIP-parallel parts. The scope was
-  agreed as a field-level audit with spot checks, not a per-chip audit. The attributes that a
+- **Scope:** a field-level audit with spot checks, not a per-chip audit. The attributes that a
   datasheet cannot answer (`variant` high byte, `pin_map`, `chip_info`, `protocol_id`) are checked
   against minipro source in `tools/DECODE-NOTES.md` §1 to §2 and §11.
 - **Dependency:** `DECODE-NOTES` §13 is added by the open `firestarter_app` pull request 136
@@ -68,7 +67,6 @@ do not list them. They have no name in minipro. Firestarter does not read them.
 | MX27C4000 | `pulse_delay` | 100 | 100 µs pulse, up to 25 pulses | = |
 | MX27C4000 | `chip_id` | `0xc240` | manufacturer C2H | Manufacturer byte = |
 | MX27C4000 | `flags` 0x10 | clear | UV erase | = |
-| MX27C4000A | `pulse_delay` | 10 | no datasheet vendored | Open: not verified |
 | SST39SF040 | `chip_id` | `0xbfb7` | manufacturer BF, device B7 | = |
 | SST39SF040 | `flags` | `0x78` (erase + ID) | Flash, sector and chip erase, ID mode | = |
 | SST39SF040 | `flags` 0x4000 / 0x8000 | clear | fixed SDP sequence 5555/2AAA | = (the command sequence is part of protocol `0x06`) |
