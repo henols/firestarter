@@ -4,12 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Structure
 
-This is the meta repository for the Firestarter EPROM programmer project. The code is in three
+This is the meta repository for the Firestarter EPROM programmer project. The code is in four
 submodules:
 
 - `firestarter_fw/` — Arduino C++ firmware (PlatformIO). Read `firestarter_fw/CLAUDE.md`.
 - `firestarter_app/` — Python host CLI application (pip package). Read `firestarter_app/CLAUDE.md`.
 - `firestarter_ui/` — PySide6 desktop UI that runs the CLI. Read `firestarter_ui/CLAUDE.md`.
+- `firestarter_protocol_tests/` — Tests of the firmware chip protocols against datasheet models. Read
+  `firestarter_protocol_tests/CLAUDE.md`.
 
 Issues and user documentation are only in this repository (issue tracker and wiki). The
 sub-repos have issues and the wiki turned off.
@@ -57,7 +59,7 @@ tools/protocol/sync_to_subrepos.sh --verify   # write nothing; exit 1 if a sub-r
 python3 tools/catalog/codegen.py --catalog tools/catalog/messages.toml --check   # validate only
 ```
 
-The tests of the chip protocols are in `henols/firestarter_protocol_tests`. They have their own
+The tests of the chip protocols are in `firestarter_protocol_tests/`. They have their own
 pinouts and chip rows, and take nothing from this repository.
 
 In `tools/protocol/`, `codegen.py` makes the command frame, and `eprom_rows.py` and
