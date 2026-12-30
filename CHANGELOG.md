@@ -273,6 +273,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** the Fairchild FM27C010 and FM27C040 rows program at 12.75 V, the datasheet VPP
   (12.5 to 13.0 V), with 50 µs pulses, the datasheet tPW. Before, they programmed at 12.0 V with
   100 µs pulses (#406).
+- **CLI:** the TI TMS2732A (0x0B) programs at 21 V with 10 ms pulses (TMS2732A datasheet p.4,
+  p.5), and the ETC2732 (SGS-THOMSON and ST) with 50 ms pulses (ETC2732 datasheet p.5, p.8).
+  Before, these rows programmed with 1 ms pulses, and the TMS2732A at 18 V.
+- **Firmware:** the 0x0B datasheet suite sends the TMS2732A and ETC2732 rows their datasheet
+  program pulse, and the TMS2732A row its datasheet VPP. Row checks hold these values.
 - **CLI:** the chip database does not list TMS28F010B, TMS28F020, M28F201 (SGS-THOMSON and ST)
   and M5M28F101A. Their datasheets give PLCC, TSOP and SOP packages only, and the ZIF socket
   takes DIP parts only. Before, these names had the DIP pinout `DIP32_28F020`. TMS28F010,
