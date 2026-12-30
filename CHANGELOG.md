@@ -197,9 +197,10 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 - **CLI:** the Macronix MX26C1000 (0x08) programs at VPP 12.75 V (MX26C1000A datasheet p.2,
   p.9, p.15). The database gave 12.0 V, below the datasheet minimum of 12.5 V (#425).
 - **CLI:** the Atmel AT27BV010, AT27BV020, AT27BV040, AT27LV010A, AT27LV020A and AT27LV040A
-  program at VPP 13.0 V, the datasheet VPP. Before, they shared a row with AT27LV010, AT27LV020
-  and AT27LV040 and programmed at 12.0 V. AT27LV010, AT27LV020 and AT27LV040 keep VPP 12.0 V,
-  because the library has no datasheet for them (#405).
+  program at VPP 13.0 V and programming VCC 6.5 V, the datasheet values. Before, they shared a
+  row with AT27LV010, AT27LV020 and AT27LV040 and programmed at VPP 12.0 V and VCC 5.5 V.
+  AT27LV010, AT27LV020 and AT27LV040 keep VPP 12.0 V and VCC 5.5 V, because the library has no
+  datasheet for them (#405).
 - **CLI:** nine 32-pin 0x08 EPROM rows carry the program VPP of their datasheet: AMIC A27020
   (12.25 V), Cypress CY27C010/CY27H010 (12.5 V), Eon EN27C010 (12.75 V), Holtek HT27C010,
   HT27C020 and HT27C040 (12.5 V), OKI MSM27C201 and MSM27C401 (11.5 V) and WSI WS27C010L
