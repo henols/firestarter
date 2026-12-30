@@ -1,8 +1,7 @@
 # The DIP pinout of each part as its datasheet draws it, and the socket of the
 # shield as its schematic draws it.
 #
-# tools/pinmap/pinouts.py generates two files from this file:
-#   firestarter_fw/test/native/avr/_shared/ds_pinouts.h
+# tools/pinmap/pinouts.py generates one file from this file:
 #   firestarter_app/tests/golden/datasheet_pinouts.json
 # Run tools/pinmap/sync_pinouts.sh after a change.
 #
@@ -12,7 +11,7 @@
 #   net   The fixed net of each socket pin that has no bus line.
 #
 # [[pinout]]
-#   id              Upper-case. The firmware function is PINOUT_<id>(). Sorted.
+#   id              Upper-case. Sorted.
 #   cite            The datasheet file, page and figure of the DIP drawing.
 #   pins            The name of each DIP pin; pins[n-1] is pin n. Names that
 #                   share a pin are joined with "/". The token rules are in

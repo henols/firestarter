@@ -4,17 +4,13 @@ Firestarter datasheet DIP pinouts and the shield socket.
 
 Reads tools/pinmap/pinouts.toml, the one source of the DIP pinout of each part
 as its datasheet draws it, and of the socket of the shield as its schematic
-draws it. Writes two files:
-
-  firestarter_fw/test/native/avr/_shared/ds_pinouts.h
-      The socket table and one PINOUT_<id>() for each pinout. The firmware
-      datasheet suites wire their models with these pinouts (part_bus()).
+draws it. Writes one file:
 
   firestarter_app/tests/golden/datasheet_pinouts.json
-      The same data for the app test that checks the pin map of each chip
-      database row against the datasheet pinout of the part.
+      The data for the app test that checks the pin map of each chip database
+      row against the datasheet pinout of the part.
 
-  pinouts.py --spec pinouts.toml --out-header <header> --out-json <json>
+  pinouts.py --spec pinouts.toml --out-json <json>
   pinouts.py --spec pinouts.toml --check
 
 --check validates the spec and writes nothing.
@@ -159,79 +155,6 @@ def load_spec(path: Path) -> tuple[dict, list[dict]]:
     return load_socket(path, spec["socket"]), load_pinouts(path, spec.get("pinout", []))
 
 
-def _wrap(items: list[str], indent: str, width: int = 100) -> list[str]:
-    out = []
-    line = indent
-    for item in items:
-        piece = item + ","
-        if len(line) + len(piece) + 1 > width and line.strip():
-            out.append(line.rstrip())
-            line = indent
-        line += piece + " "
-    if line.strip():
-        out.append(line.rstrip())
-    return out
-
-
-def render_header(socket: dict, pinouts: list[dict]) -> str:
-    out = [
-        "/*",
-        f" * {BANNER[0]}",
-        f" * {BANNER[1]}",
-        " *",
-        " * Change tools/pinmap/pinouts.toml and run tools/pinmap/sync_pinouts.sh.",
-        " * Include this file through ds_models/pinout.h, which defines Pinout.",
-        " */",
-        "",
-        "#pragma once",
-        "",
-        "#include <stdint.h>",
-        "",
-        "namespace ds {",
-        "",
-        "static const uint8_t kNoLine = 0xFF;",
-        "",
-        "/* The bus line of each socket pin (index 1..32), kNoLine for a fixed net.",
-        f" * {socket['cite']} */",
-        "static const uint8_t kSocketLine[33] = {",
-        "    kNoLine,",
-    ]
-    for first in range(0, SOCKET_PINS, 8):
-        cells = [
-            "kNoLine" if line == NO_LINE else str(line)
-            for line in socket["line"][first : first + 8]
-        ]
-        out.append(f"    {', '.join(cells)}, /* socket {first + 1}..{first + 8} */")
-    out += [
-        "};",
-        "",
-        "/* The fixed net of each socket pin (index 1..32), nullptr for a bus line. */",
-    ]
-    out.append("static const char* const kSocketNet[33] = {")
-    out.append("    nullptr,")
-    for first in range(1, SOCKET_PINS + 1, 8):
-        cells = [
-            f'"{socket["net"][pin]}"' if pin in socket["net"] else "nullptr"
-            for pin in range(first, first + 8)
-        ]
-        out.append(f"    {', '.join(cells)}, /* socket {first}..{first + 7} */")
-    out += ["};", ""]
-    for entry in pinouts:
-        pins = entry["pins"]
-        out.append(f"/* {entry['cite']} */")
-        out.append(f"inline Pinout PINOUT_{entry['id']}() {{")
-        out.append(f'    return {{"{entry["cite"]}",')
-        out.append(f"            {len(pins)},")
-        out.append("            {")
-        out += _wrap([f'"{name}"' for name in pins], "                ")
-        out.append("            },")
-        out.append(f"            {entry.get('window', 0)}}};")
-        out.append("}")
-        out.append("")
-    out += ["}  // namespace ds", ""]
-    return "\n".join(out)
-
-
 def render_json(socket: dict, pinouts: list[dict]) -> str:
     data = {
         "_generated": " ".join(BANNER),
@@ -264,12 +187,11 @@ def write(path: Path, text: str) -> None:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     parser.add_argument("--spec", required=True, type=Path)
-    parser.add_argument("--out-header", type=Path)
     parser.add_argument("--out-json", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
-    if not args.check and not (args.out_header and args.out_json):
-        parser.error("give --check, or both --out-header and --out-json")
+    if not args.check and not args.out_json:
+        parser.error("give --check or --out-json")
     try:
         socket, pinouts = load_spec(args.spec)
     except SpecError as error:
@@ -278,7 +200,6 @@ def main(argv: list[str]) -> int:
     if args.check:
         print(f"OK: {len(pinouts)} pinouts in {args.spec}")
         return 0
-    write(args.out_header, render_header(socket, pinouts))
     write(args.out_json, render_json(socket, pinouts))
     return 0
 

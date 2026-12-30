@@ -203,6 +203,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Changed
 
+- **Firmware:** the tests of the chip protocols are now in
+  [firestarter_protocol_tests](https://github.com/henols/firestarter_protocol_tests). They run the
+  handlers of a firmware checkout against datasheet models of 30 chips on three shield profiles:
+  `./ptest all`. The firmware repository no longer has the datasheet suites (`test_ds_*`) or the
+  `native_ds` environment, and a release no longer runs them.
 - **UI:** Erase, Blank check and Chip ID are on only for a chip that supports the operation
   (`firestarter.api.chip_operations`). A button that is off shows the reason as its tooltip,
   for example "A UV-EPROM is erased with UV light." It needs `firestarter` 3.3.2b4 or later.
