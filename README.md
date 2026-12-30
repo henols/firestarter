@@ -35,7 +35,6 @@ on your board.
 ## Releases and chips
 
 - [CHANGELOG.md](CHANGELOG.md): the changes in each release of the tool and the firmware.
-- [VALIDATED-EPROMS.md](VALIDATED-EPROMS.md): the chips that passed a test on real hardware.
 
 ## Develop
 

@@ -20,11 +20,8 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Added
 
-- **CLI:** the datasheet library has the sheets of the W24256, W2464, M48Z08Y, M48Z35AY,
-  M48Z35V, M48Z59 and M48T35AY.
-- **CLI:** the datasheet library has the Atmel AT28C04 and EXEL XL2804A sheets. The XL2804A
-  `vdd_mv` override cites its datasheet. The XL2804A `vcc_mv` is 5000, the datasheet supply
-  (5 V ± 5 %), not the decoded 5500.
+- **CLI:** the XL2804A `vdd_mv` override cites its datasheet. The XL2804A `vcc_mv` is 5000, the
+  datasheet supply (5 V ± 5 %), not the decoded 5500.
 - **UI:** a Search chips window (button or Ctrl+K). It lists the chips with filters, and shows
   the facts and a drawing of the selected chip.
 - **UI:** a programmer list with the connected USB boards by name. A panel shows the firmware,
@@ -103,8 +100,6 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   redo. The title shows `*` for unsaved changes. The CRC32 and the checksum follow each edit.
 - **UI:** open, save and compare Intel HEX and S-record files. Drag a file onto the window to open
   it. File → Open recent lists the last files.
-- **CLI:** the datasheet library has the files of more 0x06 NOR flash parts
-  (`datasheets/Memory_Datasheets/47`).
 
 ### Changed
 
@@ -160,6 +155,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
 
 ### Removed
 
+- **CLI:** the datasheet library. The datasheets that the protocol tests cite are in
+  [firestarter_protocol_tests](https://github.com/henols/firestarter_protocol_tests). The chip
+  database sources keep the file name and the page of each citation.
+- **CLI:** the tests that failed when the values of one named chip or a count of rows changed. The
+  tests of the rules for all rows stay.
+- **CLI:** the list of validated chips, `VALIDATED-EPROMS.md`.
 - **CLI:** the `info -a/--adapter` option and `EpromDatabase.get_adapter_table()`. The `info`
   pin drawing shows the same pin names.
 
@@ -675,8 +676,7 @@ Upgrade the CLI first, then the firmware. A 3.1 CLI refuses to install 3.2 firmw
 
 ### Removed
 
-- **CLI:** `list -v` (`--verified`). It always showed nothing. The validated chips are in
-  [VALIDATED-EPROMS.md](VALIDATED-EPROMS.md).
+- **CLI:** `list -v` (`--verified`). It always showed nothing.
 
 ## [3.1.0b5] - 2026-09-27 (pre-release)
 

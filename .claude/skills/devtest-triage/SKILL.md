@@ -1,18 +1,17 @@
 ---
 name: devtest-triage
-description: Triage community `dev test` chip-validation issues in henols/firestarter against the chip's real datasheet. Close a PASS issue and log the chip. Close a failure when a later PASS supersedes it. Post a datasheet-grounded findings comment on the rest. Labels every issue by cause. Use this skill to triage dev test issues, or go through the chip test reports. Use it also to check an EPROM against its datasheet, or check the pin map or VPP for a chip. Use it to close passing validation issues, defer failures that later passed, or work an issue like "[dev test] at28c256 — FAIL".
+description: Triage community `dev test` chip-validation issues in henols/firestarter against the chip's real datasheet. Close a PASS issue. Close a failure when a later PASS supersedes it. Post a datasheet-grounded findings comment on the rest. Labels every issue by cause. Use this skill to triage dev test issues, or go through the chip test reports. Use it also to check an EPROM against its datasheet, or check the pin map or VPP for a chip. Use it to close passing validation issues, defer failures that later passed, or work an issue like "[dev test] at28c256 — FAIL".
 ---
 
 # Triage `dev test` issues against the datasheet
 
-One community `dev test` issue in → one of three outcomes. The issue is **closed and
-the chip logged** (PASS). Or the issue is **closed against a later PASS that supersedes
+One community `dev test` issue in → one of three outcomes. The issue is **closed**
+(PASS). Or the issue is **closed against a later PASS that supersedes
 it** (§3a). Or triage posts a **datasheet-grounded comment** naming every capability that
 disagrees with the database (FAIL / marginal). Every outcome carries a label saying
 what happened and, where triage got that far, who owns the fix (§3b).
 
-This skill only inspects firestarter code. It sends output only to GitHub, plus one
-ledger entry. It never edits the chip database — see `devtest-rootcause` for the fix side.
+This skill only inspects firestarter code. It sends output only to GitHub. It never edits the chip database — see `devtest-rootcause` for the fix side.
 
 **Self-contained.** `scripts/devtest_issues.py` is stdlib-only and owns its own issue
 parser, including its own copy of the firmware's error-message table
@@ -26,15 +25,13 @@ it with a call into `firestarter_app/tools/`.
 ROOT=$(git rev-parse --show-superproject-working-tree 2>/dev/null)
 ROOT=${ROOT:-$(git rev-parse --show-toplevel)}
 
-LEDGER=$ROOT/VALIDATED-EPROMS.md
-APP=$ROOT/firestarter_app              # only for `firestarter info` + datasheet cache
+APP=$ROOT/firestarter_app              # only for `firestarter info`
 S=$ROOT/.claude/skills/devtest-triage/scripts
 
 python3 $S/devtest_issues.py list       # every open [dev test] issue + verdict
 python3 $S/devtest_issues.py show 21    # parse one issue and route it
 python3 $S/devtest_issues.py fold       # group issues by EPROM (dry run)
 python3 $S/devtest_issues.py labels     # create the label taxonomy (idempotent)
-python3 $S/eprom_ledger.py check        # the ledger still matches a fresh render
 
 # Tests for this skill's scripts. stdlib unittest, no pytest, no network, no submodule.
 for d in $ROOT/.claude/skills/*/scripts/tests; do
@@ -190,15 +187,15 @@ Real output (2026-08-31), on the two groups that closed that day:
 WINBOND/W27C02   (W27E020, w27c020)
   every failure superseded — no canonical needed
     #26   FAIL         f8cb30c62aac  host 3.0.0b15  fw not reported  2026-08-06  failing: blank-check, write   [SUPERSEDED by #51 — CLOSE as fixed:superseded (firmware not comparable on both sides — the close rests on host-version evidence alone)]
-    #51   PASS         e62e68e1c93a  host 3.0.0b33  fw 3.0.0b22:leonardo  2026-08-30  failing: -   [PASS — closes via §4 as chip:validated; fold never closes it as a duplicate]
-   note: PASS issues above are NOT touched by fold — close each via §4 and log the chip.
+    #51   PASS         e62e68e1c93a  host 3.0.0b33  fw 3.0.0b22:leonardo  2026-08-30  failing: -   [PASS — closes via §4; fold never closes it as a duplicate]
+   note: PASS issues above are NOT touched by fold — close each via §4.
 
 WINBOND/W27C512   (W27E512, w27c512)
   every failure superseded — no canonical needed
     #41   FAIL         137e93501512  host 3.0.0b27  fw 3.0.0b20:leonardo  2026-08-22  failing: write, verify, erase, blank-check   [SUPERSEDED by #46 — CLOSE as fixed:superseded]
-    #42   PASS         8236361b75a5  host 3.0.0b28  fw 3.0.0b20:leonardo  2026-08-22  failing: -   [PASS — closes via §4 as chip:validated; fold never closes it as a duplicate]
-    #46   PASS         2f4fb4f62ff3  host 3.0.0b33  fw 3.0.0b22:leonardo  2026-08-30  failing: -   [PASS — closes via §4 as chip:validated; fold never closes it as a duplicate]
-   note: PASS issues above are NOT touched by fold — close each via §4 and log the chip.
+    #42   PASS         8236361b75a5  host 3.0.0b28  fw 3.0.0b20:leonardo  2026-08-22  failing: -   [PASS — closes via §4; fold never closes it as a duplicate]
+    #46   PASS         2f4fb4f62ff3  host 3.0.0b33  fw 3.0.0b22:leonardo  2026-08-30  failing: -   [PASS — closes via §4; fold never closes it as a duplicate]
+   note: PASS issues above are NOT touched by fold — close each via §4.
 
 DRY RUN — 2 group(s); 2 failure(s) would close as superseded. Re-run with --apply to comment, label and close.
 ```
@@ -214,7 +211,7 @@ says so on stderr.
 |---|---|
 | A failure a later PASS **supersedes** is CLOSED, referencing that PASS | The defect is gone. Keeping it open buries live work under noise. See §3a for the three tests that must all hold |
 | A PASS that does NOT supersede is **evidence only** | The chip working once on the same build does not undo a FAIL — that is intermittency, which is its own finding. Label `intermittent`, leave open |
-| `fold` never closes a PASS issue | A PASS closes via §4 as `chip:validated` and gets logged. Folding it in as a duplicate would bury a clean result |
+| `fold` never closes a PASS issue | A PASS closes via §4. Folding it in as a duplicate would bury a clean result |
 | Canonical `*` = oldest **actionable** issue that is not superseded | The original live report, and never a PASS — the tracking issue should describe a problem that still exists |
 | A group that is **all PASS** is not folded at all | Each closes normally via §4 and the chip gets logged |
 | Different fingerprints still fold | Two distinct failures of one EPROM belong in one thread. The consolidated table keeps both reports intact |
@@ -263,7 +260,6 @@ the `fix:*` pair.
 | Label | Meaning | Applied by |
 |---|---|---|
 | `dev-test` | A community `dev test` report | `fold --apply`, and by hand on any issue you triage |
-| `chip:validated` | Every applicable step passed. Chip is in the ledger | you, at §4 |
 | `fixed:superseded` | Closed against a qualifying later PASS | `fold --apply` |
 | `intermittent` | A later PASS exists but the software did not move | `fold --apply` |
 | `needs:report` | Waiting on a fresh run from the reporter | you |
@@ -279,105 +275,43 @@ says **who owns the fix** before anyone opens the thread. It encodes a judgement
 parser can derive, so it is never applied mechanically — only after §5's datasheet work
 or a root-cause. More than one may apply. Apply every one you can defend.
 
-A PASS issue gets `dev-test` + `chip:validated` and nothing more. Do **not** label by
+A PASS issue gets `dev-test` and nothing more. Do **not** label by
 chip name — the database has 746 rows, and the chip is already in the title.
 
-## 4. PASS → close the issue and log the chip
+## 4. PASS → close the issue
 
 Only when **every** step is `OK`/`NA`/`SKIPPED`.
 
 ```bash
-cd $APP && firestarter info w27e020 | head -12     # capture protocol + pinout for the row
 gh issue close 51 --repo henols/firestarter \
   --comment "Validated: all applicable steps OK/NA on host 3.0.0b33, firmware 3.0.0b22. Thanks for running the sweep."
-gh issue edit 51 --repo henols/firestarter --add-label dev-test,chip:validated
+gh issue edit 51 --repo henols/firestarter --add-label dev-test
 ```
 
-**Name what passed, not where you logged it.** The close comment names the
-chip's host and firmware and stops there. Do not cite `VALIDATED-EPROMS.md` or any
-other repo path — the ledger lives in a repo the reporter does not have, so the
-reference is noise to the only person who sees the comment. The `chip:validated` label
-already shows you logged the chip.
-
-Then record the chip. **The ledger is generated — never edit it by hand.**
-`eprom_ledger.py` owns its format, so every write produces the same shape:
-
-```bash
-S=$ROOT/.claude/skills/devtest-triage/scripts
-python3 $S/eprom_ledger.py add --chip W29C040 --host 3.0.0b33 \
-    --firmware 3.0.0b22 --issues '#48' --date 2026-08-31
-python3 $S/eprom_ledger.py check     # exit 1 if the file differs from a fresh render
-```
-
-Take `--host` from the report's `auto_capture.host_version` and `--firmware` from
-`auto_capture.fw_board_identity`, not from the issue text. Omit `--firmware` when the
-report carried none — it then records `not reported`, and the host version is never
-used to infer it. Pass every closing issue in `--issues` for a chip that passed more
-than once. `add` refuses a chip the database does not know, and refuses to overwrite an
-existing row without `--force`.
-
-Everything else in the file is derived from that row plus `chip_database.json`: the
-vendor, size, VCC and chip ID, the alternative part numbers sharing its database entry,
-and the family tables. The script recomputes all of it on every write.
-
-### Reading the ledger
-
-A **family** is every part sharing `programming.algorithm`, `pinout` and
-`electrical.vpp_mv` — the three fields that decide the programming path, the socket
-wiring and the rail.
-
-A logged member is evidence for its untested siblings, **never proof**. The key fixes
-the path, the wiring and the rail. It does not fix size, page size or chip ID, and those
-are what a sibling fails on:
-
-| Sibling differs in | Consequence |
-|---|---|
-| Size | It drives address lines the logged part never drove. On 32-pin parts, suspect the JP4 and JP5 straps before the protocol |
-| Page size, on `PROTO_FLASH_5V_PAGE` | That protocol reads the part's real page size when it writes, so the write is one no logged row covers |
-| Chip ID | It fails at the `id` step whatever the family says. No family shares identity bytes |
-
-The Family variation table in the ledger records how much each family varies.
-
-Two columns carry a sentinel rather than a value:
-
-| Reads | Means |
-|---|---|
-| `Chip ID` = `none` | The part reports no identity, so `id` is `NA` — not a failure |
-| `Firmware` = `not reported` | The run cannot be attributed to a firmware version. Do not infer one from the host version |
-
-The ledger's `## Notes` section is for facts about specific rows that no column can
-carry. General rules for reading it belong here, not there. The script preserves Notes
-verbatim across a rewrite.
-
-**No retired planning-process references in Notes.** No phase numbers, old `.planning/` paths,
-plan/task/milestone citations, or decision ids like `D-06`. The ledger is read by people who do
-not have the retired planning tree, so those identifiers resolve to nothing. Phase numbers are
-also renumbered at milestone close, so the citation rots. State the technical fact and stop —
-if it needs provenance, that belongs in the phase `SUMMARY.md` or the commit message.
+The close comment names the host and firmware versions of the report and stops there. Take
+them from the report's `auto_capture.host_version` and `auto_capture.fw_board_identity`,
+not from the issue text. Do not cite a path of a repository: the reporter does not have it.
 
 ## 5. FAIL or marginal → datasheet analysis, then comment
 
 ### 5a. Get the datasheet
 
-Datasheets are cached, tracked, and flat-named by part number in `$APP/datasheets/`:
+Look first in `datasheets/` of
+[firestarter_protocol_tests](https://github.com/henols/firestarter_protocol_tests). It has the
+sheets that the protocol tests cite; `Index.csv` lists them. Otherwise get the sheet from the
+**manufacturer** (avoid aggregator sites — they serve HTML interstitials, not PDFs), into a
+temporary directory, and check that it really is a PDF:
 
 ```bash
-ls $APP/datasheets/
-# AT28C256.pdf  M27C1001.pdf  M27C512.pdf  SST39SF0x0A.pdf
-# W27C020.pdf   W27C512.pdf   W27E257.pdf
-```
-
-Reuse the cached copy when present. Otherwise get it from the **manufacturer** (avoid
-aggregator sites — they serve HTML interstitials, not PDFs) and check that it really is a PDF:
-
-```bash
-curl -sL -o $APP/datasheets/AT28C256.pdf \
+SHEETS=$(mktemp -d)
+curl -sL -o $SHEETS/AT28C256.pdf \
   "https://ww1.microchip.com/downloads/en/devicedoc/doc0006.pdf"
-file $APP/datasheets/AT28C256.pdf     # => PDF document, version 1.6, 30 page(s)
+file $SHEETS/AT28C256.pdf     # => PDF document, version 1.6, 30 page(s)
 ```
 
 If `file` does not say `PDF document`, the download failed — discard it and find another URL.
-Use WebSearch for `"<part>" datasheet filetype:pdf` when no manufacturer URL is known.
+Use WebSearch for `"<part>" datasheet filetype:pdf` when no manufacturer URL is known. Do not
+commit the sheet to `firestarter_app`.
 
 ### 5b. Inspect it
 
@@ -385,7 +319,7 @@ Text first, to find the page numbers, then inspect the page as an image — **pi
 are graphics and do not survive text extraction**:
 
 ```bash
-pdftotext -f 1 -l 6 $APP/datasheets/AT28C256.pdf - | grep -n "Pin Config\|DIP\|Absolute Max"
+pdftotext -f 1 -l 6 $SHEETS/AT28C256.pdf - | grep -n "Pin Config\|DIP\|Absolute Max"
 ```
 
 Then use the Read tool on the PDF with `pages: "2"` for the pin-configuration page.
@@ -462,7 +396,7 @@ Template:
 ```markdown
 ### Datasheet cross-check — AT28C256
 
-Datasheet: Atmel/Microchip AT28C256, doc0006 rev 0006M-12/09 (`datasheets/AT28C256.pdf`)
+Datasheet: Atmel/Microchip AT28C256, doc0006 rev 0006M-12/09
 Failing steps: blank-check BAD, write BAD, verify BAD
 
 | Check | Datasheet | Database | Verdict |
