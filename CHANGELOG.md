@@ -173,11 +173,12 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   VPP pin share one rail, so the pre-flight VPP check refuses the write, also with `--force`,
   when the rail measures above 12.60 V, before A9 gets high voltage. Below 12.40 V it warns (#473).
 - **CLI:** the ST and SGS-THOMSON M27C512 (also M27V512, M27W512) and M27C801 rows write with
-  MARGIN MODE: the CLI sends `FLAG_MARGIN_MODE` and the rail target 12.50 V, the one value in
-  both the VPP range (12.50 to 13.00 V) and the VID range on A9 (11.5 to 12.5 V). The database
-  keeps the datasheet VPP. These writes need firmware with MARGIN MODE (the first release after
-  3.3.2). Firmware 3.3.2 and earlier refuses the flag (`MSG_ERR_BAD_COMMAND`, reason `FLAGS`), and
-  the CLI tells the operator to update the firmware (#473).
+  MARGIN MODE: the CLI sends `FLAG_MARGIN_MODE` and the rail target 12.50 V, the one value in both
+  the VPP range (12.50 to 13.00 V) and the VID range on A9 (11.5 to 12.5 V). The database keeps the
+  datasheet VPP; `list`, `info` and `rail_target` show the 12.50 V target, and `rail_target` gives
+  the firmware window (12.40 to 12.60 V). These writes need firmware with MARGIN MODE (the first
+  release after 3.3.2). Firmware 3.3.2 and earlier refuses the flag (`MSG_ERR_BAD_COMMAND`, reason
+  `FLAGS`), and the CLI tells the operator to update the firmware (#473).
 - **Firmware:** a read keeps /OE high while the firmware writes the address latches over the data
   bus, and sets /OE high again before it returns. Before, a 27C part on the `0x07` or `0x08`
   write path drove D0-D7 in program verify at the same time as the firmware (#472).
