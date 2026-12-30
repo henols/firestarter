@@ -57,19 +57,11 @@ tools/protocol/sync_to_subrepos.sh --verify   # write nothing; exit 1 if a sub-r
 python3 tools/catalog/codegen.py --catalog tools/catalog/messages.toml --check   # validate only
 ```
 
-`tools/pinmap/sync_to_subrepos.sh` writes the host pin maps of the firmware datasheet tests
-(`test/native/avr/_shared/host_pin_maps.h`) from the app chip database, for the parts in
-`tools/pinmap/ds_rows.toml`. Run `tools/pinmap/sync_to_subrepos.sh --verify` before each gitlink
-PR: drift means an app pin map change that the firmware suites do not have yet.
-
 `tools/pinmap/sync_pinouts.sh` writes the datasheet DIP pinouts of `tools/pinmap/pinouts.toml` into
-the firmware (`test/native/avr/_shared/ds_pinouts.h`, the model wiring) and the app
-(`tests/golden/datasheet_pinouts.json`, the pin-map test). It takes `--verify`.
+the app (`tests/golden/datasheet_pinouts.json`, the pin-map test). It takes `--verify`.
 
-`tools/dsgroups/sync_to_subrepos.sh` writes the chip groups of the firmware datasheet tests
-(`test/native/avr/_shared/ds_groups.json`) from the app chip database and
-`tools/dsgroups/ds_ops.toml`. Run its `--verify` before each gitlink PR too. The firmware release
-job runs `ds_groups.py --check` and stops on drift.
+The tests of the chip protocols are in `henols/firestarter_protocol_tests`. They have their own
+pinouts and chip rows, and take nothing from this repository.
 
 In `tools/protocol/`, `codegen.py` makes the command frame, and `eprom_rows.py` and
 `protocols.py` make the other two outputs. Each takes `--spec <toml> --check`.

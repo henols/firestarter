@@ -38,9 +38,7 @@ not have the generators.
 | `tools/protocol/command_frame.toml` | `include/command_frame.h`, `test/native/avr/test_command_decode/command_vectors.h` | `firestarter/command_frame.py`, `tests/golden/command_vectors.json` |
 | `tools/protocol/eprom_rows.toml` | `include/eprom_rows.h` | `firestarter/eprom_rows.py` |
 | `tools/protocol/protocols.toml` | `include/proto_constants.h` | `firestarter/protocols.py` |
-| `tools/pinmap/ds_rows.toml` and the CLI chip database | `test/native/avr/_shared/host_pin_maps.h` | none |
-| `tools/dsgroups/ds_ops.toml` and the CLI chip database | `test/native/avr/_shared/ds_groups.json` | none |
-| `tools/pinmap/pinouts.toml` | `test/native/avr/_shared/ds_pinouts.h` | `tests/golden/datasheet_pinouts.json` |
+| `tools/pinmap/pinouts.toml` | none | `tests/golden/datasheet_pinouts.json` |
 
 To change one of them:
 
@@ -58,79 +56,29 @@ To change one of them:
 
 A second run with no change in a source writes nothing.
 
-### Host pin maps of the datasheet tests
+### Chip protocol tests
 
-The firmware datasheet suites (`test/native/avr/test_ds_*`) take their pin maps from the CLI
-chip database. `tools/pinmap/ds_rows.toml` lists the parts that the suites test, one row each.
-`tools/pinmap/sync_to_subrepos.sh` resolves each part as the CLI does, and writes the bus that
-the CLI sends for that row into `test/native/avr/_shared/host_pin_maps.h` in `firestarter_fw`.
-It needs `python3` with the CLI dependencies.
-
-```bash
-tools/pinmap/sync_to_subrepos.sh            # write the header into firestarter_fw
-tools/pinmap/sync_to_subrepos.sh --verify   # write nothing; exit 1 on drift
-```
-
-Run `--verify` before each gitlink pull request. A pin map change in the CLI shows as drift.
-Then run the sync, commit the header in `firestarter_fw`, and run the datasheet suites. A test
-can start to pass or to fail. `--verify` also fails when a suite builds a pin map by hand without
-the comment `not a host map:` and a reason.
+The tests of the chip protocols are in
+[firestarter_protocol_tests](https://github.com/henols/firestarter_protocol_tests). They run the
+handlers of a firmware checkout against datasheet models of a small set of chips. They have their
+own pinouts and chip rows, so no generator here writes into them.
 
 ### Datasheet pinouts
 
 `tools/pinmap/pinouts.toml` holds the DIP pinout of each datasheet, pin by pin, with its citation,
 and the socket of the shield (the bus line or the fixed net of each socket pin). Each pinout lists
 the database chip names that it covers in `chips`. `tools/pinmap/sync_pinouts.sh` writes it into
-`test/native/avr/_shared/ds_pinouts.h` in `firestarter_fw`, where the datasheet models take their
-wiring from it, and into `tests/golden/datasheet_pinouts.json` in `firestarter_app`, where
+`tests/golden/datasheet_pinouts.json` in `firestarter_app`, where
 `tests/test_datasheet_pinouts.py` checks the pin map of each database row that a pinout names. It
 needs `python3` only.
 
 ```bash
-tools/pinmap/sync_pinouts.sh            # write the header and the golden file
+tools/pinmap/sync_pinouts.sh            # write the golden file
 tools/pinmap/sync_pinouts.sh --verify   # write nothing; exit 1 on drift
 python3 tools/pinmap/pinouts.py --spec tools/pinmap/pinouts.toml --check   # validate only
 ```
 
-### Chip groups of the datasheet tests
-
-The datasheet suites run each operation once for each group of chips that get the same command.
-`tools/dsgroups/ds_ops.toml` lists the operations of each protocol, and the database facts that
-each operation depends on (its key). `tools/dsgroups/sync_to_subrepos.sh` puts each row of the CLI
-chip database that the CLI can program into one group for each operation, and writes the groups
-into `test/native/avr/_shared/ds_groups.json` in `firestarter_fw`. A member that is a row of
-`tools/pinmap/ds_rows.toml` names its `HOST_<id>` row: a suite part with that row is a datasheet
-model of the group. A new chip of the database goes into the groups of its facts.
-
-A fact is a value that the host sends, or another field of the database record (for example
-`protect-on-after` or `non-volatile`). One fact is added: `pinout`. A key must name each fact that
-changes the command, or a decision of the host or the firmware, for its operation. A row whose
-operating VCC is below 4.5 V is a row like any other: the suites test it at the VCC of its datasheet,
-although the CLI runs it only with `--force`. The generator stops when a chip name of
-`ds_rows.toml` is not a member name of its row, and when a name has a character that is not
-printable ASCII (the firmware reader reads no other characters).
-
-```bash
-tools/dsgroups/sync_to_subrepos.sh            # write the groups into firestarter_fw
-tools/dsgroups/sync_to_subrepos.sh --verify   # write nothing; exit 1 on drift
-```
-
-Run `--verify` before each gitlink pull request, with the pin map `--verify`. The firmware release
-job runs the same check (`ds_groups.py --check`) for a beta or a stable tag, and stops on drift.
-
-`FS_ROOT` and `FA_ROOT` set other paths for the two sub-repositories, for example worktrees.
-
-`tools/dsgroups/ds_coverage.py` reads the generated groups and tells, for each chip name and
-operation, whether a suite tests it. `tested`: the group has a datasheet model. `coverable`: a
-group with a model has the same facts, so a `[[same_spec]]` entry can put the name into it.
-`untested`: the name needs a model of its own. `--app` marks the names that the datasheet library
-lists in `Missing.txt`. It writes nothing.
-
-```bash
-python3 tools/dsgroups/ds_coverage.py --groups firestarter_fw/test/native/avr/_shared/ds_groups.json \
-    --app firestarter_app --summary            # the counts only
-python3 tools/dsgroups/ds_coverage.py --groups ... --names names.txt   # only these names
-```
+`FA_ROOT` sets another path for `firestarter_app`, for example a worktree.
 
 The CLI also has its own generators: `tools/build_db.py` for the chip database and
 `tools/gen_sdp_bus_config.py` for a firmware test header. The CLI
