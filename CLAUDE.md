@@ -86,6 +86,7 @@ here. `chip_database.json` is generated: never edit it by hand.
 | Firmware logic, refusals, high-voltage safety | `firestarter_fw` | `pio test -e native`, `pio test -e native_nodevtools`, `pytest tests/` | `build.yml` |
 | Firmware handlers and host rows against datasheets | `firestarter_protocol_tests` | `./ptest all` (firmware at `../firestarter_fw`) | `./ptest selftest` only; `firmware.yml` is manual |
 | Generated contract files | meta | `tools/protocol/sync_to_subrepos.sh --verify` | none |
+| Host rows of the protocol tests | meta | `python3 tools/check_protocol_rows.py` | none |
 | UI | `firestarter_ui` | `pytest` | its `CLAUDE.md` |
 
 - The protocol tests are the only check of a chip protocol without a chip on the bench. They
@@ -94,8 +95,10 @@ here. `chip_database.json` is generated: never edit it by hand.
   `firestarter_fw/src/proms/` and compare the reports. They check signals and timing, not
   voltages.
 - `firestarter_protocol_tests/adapters/firestarter/rows.h` is a hand copy of the database rows of
-  the baseline chips. No check compares it with `chip_database.json`. A database change that
-  moves the row of a baseline chip changes `rows.h` too.
+  the baseline chips. A database change that moves the row of a baseline chip changes `rows.h`
+  too. `tools/check_protocol_rows.py` resolves each baseline chip with the CLI code of the
+  `firestarter_app` checkout and compares the pin map, the protocol, the flags, VPP, the pulse,
+  the page size and the chip ID with `rows.h`. It exits 1 on a difference. No CI runs it.
 - The datasheets are only in `firestarter_protocol_tests/datasheets/`, and only the cited ones
   (`tools/check_datasheets.py`, run by `./ptest selftest`).
 - How `chip_database.json` and its override files work: `firestarter_app/CLAUDE.md`, "Database
