@@ -196,6 +196,11 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   TMS28F010A and M5M28F101 keep their rows (#434).
 - **CLI:** the Macronix MX26C1000 (0x08) programs at VPP 12.75 V (MX26C1000A datasheet p.2,
   p.9, p.15). The database gave 12.0 V, below the datasheet minimum of 12.5 V (#425).
+- **CLI:** the Atmel AT27BV010, AT27BV020, AT27BV040, AT27LV010A, AT27LV020A and AT27LV040A
+  program at VPP 13.0 V and programming VCC 6.5 V, the datasheet values. Before, they shared a
+  row with AT27LV010, AT27LV020 and AT27LV040 and programmed at VPP 12.0 V and VCC 5.5 V.
+  AT27LV010, AT27LV020 and AT27LV040 keep VPP 12.0 V and VCC 5.5 V, because the library has no
+  datasheet for them (#405).
 - **CLI:** nine 32-pin 0x08 EPROM rows carry the program VPP of their datasheet: AMIC A27020
   (12.25 V), Cypress CY27C010/CY27H010 (12.5 V), Eon EN27C010 (12.75 V), Holtek HT27C010,
   HT27C020 and HT27C040 (12.5 V), OKI MSM27C201 and MSM27C401 (11.5 V) and WSI WS27C010L
@@ -203,6 +208,13 @@ A version with a `b` and a number, for example `3.1.0b5`, is a pre-release on th
   against that value. WS27C010L also carries its datasheet program VCC, 6.25 V (before 5.5 V);
   the shield keeps its fixed 5 V VCC. The library has no CY27C010 sheet: that name shares the
   row of the CY27H010, which takes the lowest VPP of the CY27H010 range (#407).
+- **CLI:** four 32-pin 0x08 EPROM names take the values of their new library sheets. Intel
+  27C020 and 27C040 and ISSI IS27HC010 program at VPP 12.75 V and programming VCC 6.25 V (before
+  12.0 V and 5.5 V). TI TMS27C010 programs at VPP 12.5 V (before 12.0 V) with 500 µs pulses
+  (before 200 µs). Two names change with the row that they use: ISSI IS27C010 shares the
+  IS27HC010 row and programs at VPP 12.75 V and VCC 6.25 V (before 12.0 V and 5.5 V); its own
+  sheet gives 12.5 V and 6.0 V. National NM27P040 programs at VCC 6.25 V (before 5.5 V), the
+  sheet value; its VPP stays 13.0 V, and its sheet gives 12.75 V (#418).
 - **CLI:** the 128K x 8 0x0E NV SRAM rows (DS1245AB/Y, BQ4013YMA, M48T128Y, M48T129Y, M48Z128Y,
   M48Z129Y) use the new pin map `DIP32_NVRAM_128K`, which does not hold pin 30 high. On the
   M48T129Y and the M48Z129Y, pin 30 is an open-drain output (IRQ/FT, BL) (#429).
