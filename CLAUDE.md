@@ -59,8 +59,8 @@ tools/protocol/sync_to_subrepos.sh --verify   # write nothing; exit 1 if a sub-r
 python3 tools/catalog/codegen.py --catalog tools/catalog/messages.toml --check   # validate only
 ```
 
-The tests of the chip protocols are in `firestarter_protocol_tests/`. They have their own
-pinouts and chip rows, and take nothing from this repository.
+The tests of the chip protocols are in `firestarter_protocol_tests/` (see "How the code is
+verified"). They take nothing from this repository.
 
 In `tools/protocol/`, `codegen.py` makes the command frame, and `eprom_rows.py` and
 `protocols.py` make the other two outputs. Each takes `--spec <toml> --check`.
@@ -77,6 +77,29 @@ A contract change is one change across three repos:
 
 The chip database (`tools/build_db.py`) and `gen_sdp_bus_config.py` are in `firestarter_app`, not
 here. `chip_database.json` is generated: never edit it by hand.
+
+## How the code is verified
+
+| What | Repo | Command | CI |
+|---|---|---|---|
+| CLI, API, database generator | `firestarter_app` | `FIRESTARTER_DEV_TOOLS=1 pytest tests/ -n auto` | `ci.yml`, Python 3.11 |
+| Firmware logic, refusals, high-voltage safety | `firestarter_fw` | `pio test -e native`, `pio test -e native_nodevtools`, `pytest tests/` | `build.yml` |
+| Firmware handlers and host rows against datasheets | `firestarter_protocol_tests` | `./ptest all` (firmware at `../firestarter_fw`) | `./ptest selftest` only; `firmware.yml` is manual |
+| Generated contract files | meta | `tools/protocol/sync_to_subrepos.sh --verify` | none |
+| UI | `firestarter_ui` | `pytest` | its `CLAUDE.md` |
+
+- The protocol tests are the only check of a chip protocol without a chip on the bench. They
+  compile the real firmware handlers and run them against datasheet models of the baseline chips
+  on the three shield profiles. Run `./ptest all` before and after a change in
+  `firestarter_fw/src/proms/` and compare the reports. They check signals and timing, not
+  voltages.
+- `firestarter_protocol_tests/adapters/firestarter/rows.h` is a hand copy of the database rows of
+  the baseline chips. No check compares it with `chip_database.json`. A database change that
+  moves the row of a baseline chip changes `rows.h` too.
+- The datasheets are only in `firestarter_protocol_tests/datasheets/`, and only the cited ones
+  (`tools/check_datasheets.py`, run by `./ptest selftest`).
+- How `chip_database.json` and its override files work: `firestarter_app/CLAUDE.md`, "Database
+  Pipeline".
 
 ## Meta-Repo Files
 
