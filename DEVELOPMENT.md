@@ -19,6 +19,7 @@ git clone --recurse-submodules https://github.com/henols/firestarter.git
 | `firestarter_app` | [DEVELOPMENT.md](https://github.com/henols/firestarter_app/blob/main/DEVELOPMENT.md) |
 | `firestarter_fw` | [DEVELOPMENT.md](https://github.com/henols/firestarter_fw/blob/main/DEVELOPMENT.md) |
 | `firestarter_ui` | [DEVELOPMENT.md](https://github.com/henols/firestarter_ui/blob/main/DEVELOPMENT.md) |
+| `firestarter_protocol_tests` | [README.md](https://github.com/henols/firestarter_protocol_tests/blob/main/README.md) |
 
 Each sub-repository has one working branch, `main`. Send a pull request to the repository that
 has the code. A release is a version tag; [RELEASING.md](RELEASING.md) tells how.
