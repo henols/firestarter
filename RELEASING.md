@@ -70,8 +70,7 @@ python3 $S/release.py <app|fw> <type> --yes --expect <VERSION>    # publish
    version is not below the binary-frame floor. For a stable release, it also checks section 2.1.
 3. Read the `PLAN`. To publish, run the `publish:` line that it prints. The script pushes the tag
    on `origin/main`, follows the release run, and checks the GitHub release and PyPI. After a
-   stable release, it opens a meta pull request that records the CHANGELOG entry and moves the
-   gitlink.
+   stable release, it opens a meta pull request that moves the gitlink.
 
 Without the meta checkout, you can push the tag yourself. `release.yml` still checks the tag:
 
@@ -83,7 +82,6 @@ git push origin <X.Y.ZbN>
 
 ### 2.1 Before a stable release
 
-- [ ] The release entry in the meta [`CHANGELOG.md`](CHANGELOG.md) is written.
 - [ ] The wiki page [Install](https://github.com/henols/firestarter/wiki/Install) agrees with the
       release, and the [open issues](https://github.com/henols/firestarter/issues) hold no
       blocker.
@@ -129,8 +127,8 @@ the board. No chip is damaged. The user must upgrade the CLI.
 
 The protection for older CLIs is the documentation:
 
-- The wiki page [Install](https://github.com/henols/firestarter/wiki/Install) and the
-  [`CHANGELOG.md`](CHANGELOG.md) say "upgrade the CLI first".
+- The wiki page [Install](https://github.com/henols/firestarter/wiki/Install) says "upgrade the
+  CLI first".
 - The first line of the firmware release notes says the same.
 
 ---

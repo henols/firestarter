@@ -13,7 +13,6 @@ The meta repository is never tagged or released here (CLAUDE.md, Release Hazards
 Stdlib only. This is the one release tool for both sub-repos.
 """
 import argparse
-import datetime
 import json
 import re
 import subprocess
@@ -31,8 +30,6 @@ REPOS = {
     "app": {
         "sub": "firestarter_app",
         "gh": "henols/firestarter_app",
-        "label": "CLI",            # CHANGELOG bullet prefix: - **CLI:**
-        "suffix": "CLI",           # CHANGELOG heading: ## [V] - date (CLI)
         "pypi": "firestarter",
         "assets": [r"\.whl$", r"\.tar\.gz$"],
         "frame": "firestarter/command_frame.py",
@@ -40,8 +37,6 @@ REPOS = {
     "fw": {
         "sub": "firestarter_fw",
         "gh": "henols/firestarter_fw",
-        "label": "Firmware",
-        "suffix": "firmware",
         "pypi": None,
         "assets": [r"^firestarter_leonardo\.hex$", r"^firestarter_uno\.hex$",
                    r"^firestarter_uno328pb\.hex$"],
@@ -88,124 +83,6 @@ def next_version(latest, kind):
     if kind == "major":
         return fmt(x + 1, 0, 0, "b", 1)
     raise ValueError(kind)
-
-
-# --- CHANGELOG ----------------------------------------------------------------
-
-def _has_label(bullet, label):
-    # "- **CLI:**", "- **Firmware:**" or "- **CLI, Firmware:**".
-    m = re.match(r"- \*\*([^*]+):\*\*", bullet[0])
-    return bool(m) and label in [x.strip() for x in m.group(1).split(",")]
-
-
-def _unreleased_span(lines):
-    start = next((i for i, l in enumerate(lines) if l.strip() == "## [Unreleased]"), None)
-    if start is None:
-        return None, None
-    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
-    return start, end
-
-
-def _parse_unreleased(body):
-    """Split the [Unreleased] body into prose lines and (subsection, bullet-lines) items."""
-    prose, items, sub, cur = [], [], None, None
-    for line in body:
-        if line.startswith("### "):
-            sub, cur = line[4:].strip(), None
-        elif line.startswith("- "):
-            cur = [line]
-            items.append((sub, cur))
-        elif line.strip() and line[0] in " \t" and cur is not None:
-            cur.append(line)
-        elif line.strip():
-            cur = None
-            prose.append(line)
-        else:
-            cur = None
-    return prose, items
-
-
-def _emit(items):
-    out, order = [], []
-    for sub, _ in items:
-        if sub not in order:
-            order.append(sub)
-    for sub in order:
-        if sub:
-            out += [f"### {sub}", ""]
-        for s, bullet in items:
-            if s == sub:
-                out += bullet
-        out.append("")
-    return out
-
-
-def changelog_items(text, label):
-    """Bullets for `label` under [Unreleased]."""
-    lines = text.splitlines()
-    start, end = _unreleased_span(lines)
-    if start is None:
-        return []
-    _, items = _parse_unreleased(lines[start + 1:end])
-    return [b for s, b in items if _has_label(b, label)]
-
-
-def changelog_heading(text, version):
-    """The `## [version]` heading line, or None."""
-    return next((l for l in text.splitlines() if l.startswith(f"## [{version}]")), None)
-
-
-def _merge_into(section, moved, date, suffix, version):
-    """Add `moved` to an existing section that the other sub-repo released with the same number.
-
-    Precedent: `## [3.2.2] - 2026-10-25 (CLI), 2026-10-27 (firmware)`, one section, a note
-    line, and the bullets of both parts under shared ### subsections.
-    """
-    out = [f"{section[0]}, {date} ({suffix})"]
-    body = section[1:]
-    note = f"The CLI {version} and the firmware {version} are two different releases with the same number."
-    first_sub = next((i for i, l in enumerate(body) if l.startswith("### ")), len(body))
-    if not any(l.strip() and not l.startswith("### ") for l in body[:first_sub]):
-        body = ["", note] + body
-    for sub in dict.fromkeys(s for s, _ in moved):
-        bullets = [l for s, b in moved if s == sub for l in b]
-        head = next((i for i, l in enumerate(body) if l.strip() == f"### {sub}"), None)
-        if head is None:
-            while body and not body[-1].strip():
-                body.pop()
-            body += ["", f"### {sub}", "", *bullets, ""]
-            continue
-        end = next((i for i in range(head + 1, len(body)) if body[i].startswith("### ")), len(body))
-        while end > head + 1 and not body[end - 1].strip():
-            end -= 1
-        body[end:end] = bullets
-    while body and not body[-1].strip():
-        body.pop()
-    return out + body + [""]
-
-
-def changelog_release(text, label, version, date, suffix):
-    """Move the `label` bullets out of [Unreleased] into the `## [version]` section.
-
-    A new section goes directly under [Unreleased]. When the other sub-repo already has a
-    section with this number, the bullets merge into it.
-    """
-    lines = text.splitlines()
-    start, end = _unreleased_span(lines)
-    prose, items = _parse_unreleased(lines[start + 1:end])
-    moved = [(s, b) for s, b in items if _has_label(b, label)]
-    kept = [(s, b) for s, b in items if not _has_label(b, label)]
-    keep_block = ([*prose, ""] if prose else []) + _emit(kept)
-    head = lines[:start + 1] + [""] + keep_block
-    rest = lines[end:]
-    h = next((i for i, l in enumerate(rest) if l.startswith(f"## [{version}]")), None)
-    if h is None:
-        new = head + [f"## [{version}] - {date} ({suffix})", ""] + _emit(moved) + rest
-    else:
-        e = next((i for i in range(h + 1, len(rest)) if rest[i].startswith("## ")), len(rest))
-        merged = _merge_into(rest[h:e], moved, date, suffix, version)
-        new = head + rest[:h] + merged + rest[e:]
-    return "\n".join(new) + ("\n" if text.endswith("\n") else ""), len(moved)
 
 
 # --- shell --------------------------------------------------------------------
@@ -343,21 +220,7 @@ def plan(name, kind, root):
         else:
             say("FAIL", "no pre-release tag on this commit; release it as 'pre' and "
                         "test it first (RELEASING.md 2.1)")
-        run(["git", "-C", str(root), "fetch", "--quiet", "origin", "main"])
-        log = run(["git", "-C", str(root), "show", "origin/main:CHANGELOG.md"])
-        section = "Unreleased"
-        n = len(changelog_items(log, r["label"]))
-        heading = changelog_heading(log, version)
-        if heading and f"({r['suffix']})" in heading:
-            say("FAIL", f"CHANGELOG already records {r['label']} {version}: {heading}")
-        elif n:
-            say("ok", f"CHANGELOG [{section}] has {n} {r['label']} item(s) on meta main")
-            if heading:
-                say("ok", f"the items merge into the shared heading: {heading}")
-        else:
-            say("FAIL", f"CHANGELOG [{section}] on meta main has no '- **{r['label']}:**' "
-                        "items; write the entry and merge it first (RELEASING.md 2.1)")
-        say("ok", "after the release: a meta PR records the CHANGELOG and moves the gitlink")
+        say("ok", "after the release: a meta PR moves the gitlink")
     else:
         say("ok", "pre-release: no meta follow-up")
 
@@ -444,27 +307,20 @@ def verify(r, version, stable):
 
 def meta_followup(name, version, sha, root):
     r = REPOS[name]
-    branch = f"docs/release-{name}-{version}"
+    branch = f"chore/release-{name}-{version}"
     if run(["git", "-C", str(root), "ls-remote", "--heads", "origin", branch]):
         raise SystemExit(f"error: branch {branch} already exists on origin")
     run(["git", "-C", str(root), "fetch", "--quiet", "origin", "main"])
     wt = Path(tempfile.mkdtemp(prefix="release-meta-"))
     run(["git", "-C", str(root), "worktree", "add", "--quiet", "-B", branch, str(wt), "origin/main"])
     try:
-        log_path = wt / "CHANGELOG.md"
-        date = datetime.date.today().isoformat()
-        text, n = changelog_release(log_path.read_text(), r["label"], version, date, r["suffix"])
-        log_path.write_text(text)
         run(["git", "-C", str(wt), "update-index", "--cacheinfo", f"160000,{sha},{r['sub']}"])
-        run(["git", "-C", str(wt), "add", "CHANGELOG.md"])
         what = "CLI" if name == "app" else "firmware"
-        title = f"docs(changelog): record {what} {version}, and point the {r['sub']} gitlink at it"
+        title = f"chore: point the {r['sub']} gitlink at {what} {version}"
         run(["git", "-C", str(wt), "commit", "--quiet", "-m", title])
         run(["git", "-C", str(wt), "push", "--quiet", "-u", "origin", branch])
         body = (f"The {what} {version} is released: https://github.com/{r['gh']}/releases/tag/{version}\n\n"
-                f"- `CHANGELOG.md`: the {n} `{r['label']}` item(s) move from `[Unreleased]` "
-                f"to `[{version}]`.\n"
-                f"- `{r['sub']}`: the gitlink moves to `{sha[:7]}`, the commit of tag `{version}`.\n")
+                f"The `{r['sub']}` gitlink moves to `{sha[:7]}`, the commit of tag `{version}`.\n")
         body += "\nThis PR publishes nothing. Never publish a GitHub Release from this repository."
         url = run(["gh", "pr", "create", "-R", META_GH, "--base", "main", "--head", branch,
                    "--title", title, "--body", body], cwd=wt)
@@ -521,45 +377,7 @@ def selftest():
     assert sorted(["3.1.10", "3.1.0", "3.10.0b1", "3.1.0rc1", "3.1.1b1", "3.1.0b8"], key=sort_key) == order
     assert parse("v1.42") is None and parse("archive/x") is None
 
-    log = (
-        "# Changelog\n\nintro\n\n## [Unreleased]\n\n### Added\n\n"
-        "- **CLI:** new thing,\n  continued.\n- **Firmware:** fw thing.\n\n"
-        "### Fixed\n\n- **CLI:** a fix.\n\n## [3.2.6] - 2026-10-27 (CLI)\n\n### Added\n\n- **CLI:** old.\n"
-    )
-    assert len(changelog_items(log, "CLI")) == 2 and len(changelog_items(log, "Firmware")) == 1
-    out, n = changelog_release(log, "CLI", "3.2.7", "2026-10-29", "CLI")
-    want = (
-        "# Changelog\n\nintro\n\n## [Unreleased]\n\n### Added\n\n- **Firmware:** fw thing.\n\n"
-        "## [3.2.7] - 2026-10-29 (CLI)\n\n### Added\n\n- **CLI:** new thing,\n  continued.\n\n"
-        "### Fixed\n\n- **CLI:** a fix.\n\n## [3.2.6] - 2026-10-27 (CLI)\n\n### Added\n\n- **CLI:** old.\n"
-    )
-    assert n == 2 and out == want, out
-    out, n = changelog_release(out, "Firmware", "3.2.3", "2026-10-29", "firmware")
-    assert n == 1 and "## [Unreleased]\n\n## [3.2.3] - 2026-10-29 (firmware)\n\n### Added\n\n- **Firmware:** fw thing.\n\n## [3.2.7]" in out, out
-
-    # Same number already released by the other sub-repo: merge, as 3.2.2 did.
-    log = (
-        "## [Unreleased]\n\n### Fixed\n\n- **Firmware:** fw fix.\n\n### Added\n\n- **Firmware:** fw add.\n\n"
-        "## [3.2.3] - 2026-10-25 (CLI)\n\n### Fixed\n\n- **CLI:** cli fix.\n\n## [3.2.2] - x\n"
-    )
-    assert changelog_heading(log, "3.2.3") == "## [3.2.3] - 2026-10-25 (CLI)"
-    out, n = changelog_release(log, "Firmware", "3.2.3", "2026-10-29", "firmware")
-    want = (
-        "## [Unreleased]\n\n## [3.2.3] - 2026-10-25 (CLI), 2026-10-29 (firmware)\n\n"
-        "The CLI 3.2.3 and the firmware 3.2.3 are two different releases with the same number.\n\n"
-        "### Fixed\n\n- **CLI:** cli fix.\n- **Firmware:** fw fix.\n\n"
-        "### Added\n\n- **Firmware:** fw add.\n\n## [3.2.2] - x\n"
-    )
-    assert n == 2 and out == want, out
-    # A shared "CLI, Firmware" bullet belongs to both parts.
-    log = "## [Unreleased]\n\n- **CLI, Firmware:** both.\n- **Firmware:** fw.\n\n## [3.2.6] - x\n"
-    assert len(changelog_items(log, "CLI")) == 1 and len(changelog_items(log, "Firmware")) == 2
-    out, n = changelog_release(log, "CLI", "3.3.0", "2026-11-01", "CLI")
-    assert n == 1 and out == (
-        "## [Unreleased]\n\n- **Firmware:** fw.\n\n"
-        "## [3.3.0] - 2026-11-01 (CLI)\n\n- **CLI, Firmware:** both.\n\n## [3.2.6] - x\n"), out
-
-    print(f"selftest ok ({len(cases)} version cases, changelog rewrite)")
+    print(f"selftest ok ({len(cases)} version cases)")
     return 0
 
 
@@ -569,7 +387,7 @@ def main():
     ap.add_argument("type", nargs="?", choices=TYPES)
     ap.add_argument("--yes", action="store_true", help="push the tag and publish")
     ap.add_argument("--expect", metavar="VERSION", help="with --yes: the version the operator confirmed")
-    ap.add_argument("--no-meta", action="store_true", help="skip the meta CHANGELOG/gitlink PR")
+    ap.add_argument("--no-meta", action="store_true", help="skip the meta gitlink PR")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
