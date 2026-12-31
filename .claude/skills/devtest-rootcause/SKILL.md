@@ -30,8 +30,8 @@ S=$ROOT/.claude/skills/devtest-rootcause/scripts
 
 python3 $S/infoic_lookup.py AT28C256        # what upstream actually says about the chip
 
-grep VERSION $FW/include/version.h          # firmware version, for the §3 fix report
-grep __version__ $APP/firestarter/__init__.py   # host version, same
+git -C $FW describe --tags --abbrev=0     # firmware release, for the §4 fix report
+git -C $APP describe --tags --abbrev=0    # host release, same
 
 # Tests for this skill's scripts. stdlib unittest, no pytest, no network, no submodule.
 for d in $ROOT/.claude/skills/*/scripts/tests; do
@@ -178,22 +178,33 @@ Read `.claude/skills/devtest-rootcause/scripts/diff_db.py` output as the evidenc
 hundreds of chips means the decode change was too broad — that is the signal this
 pipeline exists to give you.
 
-Then the app's own gates:
+Then the app's own gates, as CI runs them:
 
 ```bash
-cd $APP && python3 -m pytest -o addopts="" -q
+cd $APP && FIRESTARTER_DEV_TOOLS=1 python3 -m pytest -n auto -o addopts="" -q
 ```
 
-Doubling `-q` hides the count line, hence the `-o addopts=""`.
+Doubling `-q` hides the count line, hence the `-o addopts=""`. Run the suite in
+`$APP`, not in a worktree: the snapshot tests start the installed `firestarter`
+(`$APP/CLAUDE.md`, "Tests").
+
+If the change moves the pin map, the bus lines, the protocol or the flags of a
+baseline chip of the protocol tests (`$ROOT/firestarter_protocol_tests/README.md`,
+"Chips"), change its row in `adapters/firestarter/rows.h` there too. No check
+compares that hand copy with the database.
 
 For firmware:
 
 ```bash
-cd $FW && pio run -e uno && pio test
+cd $FW && pio test -e native && pio test -e native_nodevtools && pytest tests/
+cd $ROOT/firestarter_protocol_tests && ./ptest 0xNN      # the protocol you changed
 ```
 
-A firmware protocol change cannot be checked without a chip on the bench. Say that
-explicitly rather than implying the fix is checked.
+Run `./ptest` before and after the change and compare `report/report.md`. It runs
+the real handler against the datasheet models of the baseline chips, so it proves the
+signals and the timing. It does not prove a voltage or the behaviour of the silicon:
+for those, say that a chip on the bench is still needed rather than implying the fix
+is checked. Never change a model or a test there to make the firmware pass.
 
 ## 4. Report the fix on the issue
 
@@ -210,16 +221,19 @@ plus the label that says whether anyone can test it yet.
 
 | Artefact | Version lives in | How it appears in a report |
 |---|---|---|
-| Firmware | `$FW/include/version.h` → `VERSION` | the `firmware` row, rendered `VERSION:board` by `FW_VERSION` |
-| Host app | `$APP/firestarter/__init__.py` → `__version__` | the `host` row |
+| Firmware | the git tag: `git -C $FW describe --tags` | the `firmware` row, rendered `VERSION:board` by `FW_VERSION` |
+| Host app | the git tag: `git -C $APP describe --tags` | the `host` row |
 | Chip database | **no version of its own** | it is regenerated into the host package, so a database fix ships under the host version above |
 
 That third row is the one that catches people. A `build_db.py` or `pinouts.json` fix has
 no version of its own to cite — cite the host release that will carry it.
 
+No file holds the version: `include/version.h` and `firestarter/__init__.py` have only
+a fallback. A commit after tag `X.Y.Z` ships in the next tag.
+
 ```bash
-grep VERSION $FW/include/version.h
-grep __version__ $APP/firestarter/__init__.py
+git -C $FW describe --tags --abbrev=0    # the last release; a fix after it ships in the next tag
+git -C $APP describe --tags --abbrev=0
 git -C $FW log --oneline -3          # the commits carrying the fix
 git -C $APP log --oneline -3
 ```
@@ -244,7 +258,7 @@ involved" is itself a finding:
 | Host app | — | — (not involved) |
 | Chip database | — | — (not involved) |
 
-**Proof:** <the gate output that showed it works — .claude/skills/devtest-rootcause/scripts/diff_db.py, pytest, pio test>
+**Proof:** <the gate output that showed it works — .claude/skills/devtest-rootcause/scripts/diff_db.py, pytest, pio test, ptest>
 **Unproven:** <what needs a chip on the bench>
 
 **To re-test:** install firmware <version> and host <version>, then
@@ -293,7 +307,7 @@ references exist to close.
 - `dev test` always WRITES to the chip. Never run it, or any other hardware command,
   without the operator's explicit go-ahead.
 - **A fix is not reported until the artefact versions are on the issue** (§4). Name the
-  firmware and host versions read from `version.h` and `__init__.py`, and label
+  firmware and host versions read from the git tags (`git describe --tags`), and label
   `fix:committed` or `fix:released`. Without them the reporter cannot know what to
   install, and `devtest-triage` cannot show a later PASS post-dates the fix.
 - Never close a `dev test` issue from this skill. A code change is not a validation —
@@ -311,6 +325,6 @@ references exist to close.
 | Fetch of infoic.xml is slow | About 19 MB, downloaded on each run. Save it once and pass `--xml <file>` |
 | `gh: 'fix:committed' not found` | The shared taxonomy is not created on this tracker — run `devtest_issues.py labels` from `devtest-triage/scripts` |
 | A fix landed but the issue still says `fix:committed` | The release shipped and nobody moved the label. Swap it to `fix:released` and post the version that carries it (§4) |
-| Reporter asks "which version has the fix?" | §3's comment was skipped or omitted the artefact table. Read the versions from `version.h` and `__init__.py` — never from memory — and post it |
+| Reporter asks "which version has the fix?" | §3's comment was skipped or omitted the artefact table. Read the versions from the git tags (`git describe --tags`) — never from memory — and post it |
 | A decode looks wrong and `build_db.py` changed recently | The owned table in `infoic_lookup.py` drifted. Update it to match the generator — the generator is authoritative, not this script |
 | The generator renamed its VPP table | Find the new name and **re-read every value** — a rename and a value change can arrive in the same commit |
