@@ -38,7 +38,7 @@ address_lines = 20          # ADDRESS_LINES_SIZE in firestarter.h
 bus_lines = 24              # LSB (0-7), MSB (8-15), top register (16-23)
 line_absent = 0xFF
 read_timing_max_us = 1000   # a larger value is refused, never clamped
-flags_mask = 0x1FF7         # every defined FLAG_*; 0x08 is reserved and refused
+flags_mask = 0x7FF7         # every defined FLAG_*; 0x08 is reserved and refused
 vpp_max_mv = 25000          # the highest VPP in the chip database
 revision_max = 5            # REVISION_2_3; config rev 0xFF clears the override
 
@@ -326,6 +326,14 @@ cmd = 2
 flags = 0x1000
 fields = { "memory-size" = 65536, "algorithm" = 7, "pin-count" = 28, "vpp_mv" = 12500, "pulse-delay" = 100, "chip-id" = 0x203D, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
 
+# A part with a datasheet programming algorithm: code 2 (x15_4x) in the
+# algorithm field (0x6000) and VPP 21 V.
+[[vectors]]
+name = "write_m5l2764k_algorithm_x15_4x"
+cmd = 2
+flags = 0x4000
+fields = { "memory-size" = 8192, "algorithm" = 7, "pin-count" = 28, "vpp_mv" = 21000, "pulse-delay" = 1000, "bus-config" = { "bus" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } }
+
 [[vectors]]
 name = "config_read"
 cmd = 14
@@ -405,7 +413,7 @@ refusal = "FLAGS"
 
 [[refused_vectors]]
 name = "flag_above_defined"
-frame = "f5010d20000000"
+frame = "f5010d80000000"
 refusal = "FLAGS"
 
 # Payload refusals: `raw` sets fields by NAME with no host-side validation,

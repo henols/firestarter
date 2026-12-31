@@ -35,6 +35,9 @@ OPTIONS = {
     "OPT_SKIP_SDP_UNLOCK": 1 << 1,
     "OPT_UNLOCK_555": 1 << 2,
     "OPT_MARGIN_MODE": 1 << 3,
+    "OPT_X25_3X": 1 << 4,
+    "OPT_X15_4X": 1 << 5,
+    "OPT_X20_1X": 1 << 6,
 }
 NO_LINE = 0xFF
 
@@ -108,6 +111,10 @@ def expected(chip, app):
     common = (OPTIONS["OPT_UNLOCK_555"] if flags & app["FLAG_UNLOCK_555"] else 0) | (
         OPTIONS["OPT_MARGIN_MODE"] if flags & app["FLAG_MARGIN_MODE"] else 0
     )
+    code = (flags & app["ALGORITHM_FLAG_MASK"]) >> app["ALGORITHM_FLAG_SHIFT"]
+    if code:
+        name = next(n for n, a in app["ALGORITHMS"].items() if a[0] == code)
+        common |= OPTIONS[f"OPT_{name.upper()}"]
     skip_sdp = app["sdp_decision"](chip, db, False)[0]
     can_erase_cmd = app["erase_supported"](full)
     electrical = raw["electrical"]
@@ -172,6 +179,7 @@ def load_app(app_dir):
     from firestarter.chip_resolver import resolve_chip
     from firestarter.constants import FLAG_CAN_ERASE, FLAG_MARGIN_MODE, FLAG_UNLOCK_555
     from firestarter.database import EpromDatabase
+    from firestarter.eprom_rows import ALGORITHM_FLAG_MASK, ALGORITHM_FLAG_SHIFT, ALGORITHMS
     from firestarter.erase_support import erase_supported
     from firestarter.exceptions import ChipNotFoundError, ChipNotImplementedError
 
@@ -184,6 +192,9 @@ def load_app(app_dir):
         "FLAG_CAN_ERASE": FLAG_CAN_ERASE,
         "FLAG_UNLOCK_555": FLAG_UNLOCK_555,
         "FLAG_MARGIN_MODE": FLAG_MARGIN_MODE,
+        "ALGORITHM_FLAG_MASK": ALGORITHM_FLAG_MASK,
+        "ALGORITHM_FLAG_SHIFT": ALGORITHM_FLAG_SHIFT,
+        "ALGORITHMS": ALGORITHMS,
     }
 
 
