@@ -109,9 +109,7 @@ def expected(chip, app):
         OPTIONS["OPT_MARGIN_MODE"] if flags & app["FLAG_MARGIN_MODE"] else 0
     )
     skip_sdp = app["sdp_decision"](chip, db, False)[0]
-    can_erase_cmd = app["erase_supported"](
-        full.get("electrical-type", ""), sent["algorithm"], full.get("pin-map")
-    )
+    can_erase_cmd = app["erase_supported"](full)
     electrical = raw["electrical"]
     names = ", ".join(raw["part_number"].split(","))
     return {
