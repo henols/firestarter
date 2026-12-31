@@ -298,7 +298,7 @@ not from the issue text. Do not cite a path of a repository: the reporter does n
 
 Look first in `datasheets/` of
 [firestarter_protocol_tests](https://github.com/henols/firestarter_protocol_tests). It has the
-sheets that the protocol tests cite; `Index.csv` lists them. Otherwise get the sheet from the
+sheets that the protocol tests cite. Otherwise get the sheet from the
 **manufacturer** (avoid aggregator sites — they serve HTML interstitials, not PDFs), into a
 temporary directory, and check that it really is a PDF:
 

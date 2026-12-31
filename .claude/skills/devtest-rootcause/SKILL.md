@@ -49,27 +49,24 @@ automatically, since this repository has no CI workflow.
 | `$APP/firestarter/data/chip_database.json` | **GENERATED** by `tools/build_db.py` | **NEVER.** Edits are erased on the next regen. Fix the generator, regenerate |
 | `$APP/tools/build_db.py` | authored — the decoder | Yes, subject to the proof rule below |
 | `$APP/firestarter/data/pinouts.json` | authored — input to the generator, never written by it | Yes. This is where a wrong socket wiring is really fixed |
-| `$APP/tools/extra_chips.json` | authored supplement | Only for chips **absent from infoic.xml entirely** (2516, 2532). Not an override for a chip upstream already has |
+| `$APP/tools/extra_chips.json` | authored supplement | Only for chips **absent from infoic.xml entirely**: full rows. Not an override for a chip upstream already has |
+| `$APP/tools/chip_overrides.json` | authored correction | Only when `infoic.xml` does not carry the fact (see the proof rule). A row holds the `part_number` of the generated row and only the corrected fields, with the new value. No citation, no note, no old value |
+| `$APP/tools/command_cycles.json`, `margin_mode.json`, `no_dip_names.json` | authored additions | Same row shape. `programming.unlock_addresses` (0x06), `programming.margin_mode` (0x07/0x08), names with no DIP package |
 | `$APP/firestarter/*.py` | authored host app | Yes — real bugs |
 | `$FW/src/`, `$FW/include/` | authored firmware | Yes — real bugs. Cannot be verified without bench hardware. Say so |
 | `$FW/include/messages.h` | **GENERATED** from the meta repo's `messages.toml` | Never hand-edit. Regenerate instead |
 
 ### The proof rule
 
-**The generator may not emit a field it cannot prove from `infoic.xml`.**
+**Fix the decode first.** If a chip decodes wrongly, the bug is usually in **how an
+existing attribute is interpreted** — `flags`, `voltages`, `protocol_id`, `variant`,
+`pin_map`, `type` — and the fix belongs in the function that interprets it. Make the fix
+generic: the address width, the bond mask, the type. No per-chip table in `build_db.py`.
 
-Every value in a database entry must be *decoded from an attribute upstream actually
-carries*. No invented fields, no per-chip lookup table keyed on part number, no
-hand-maintained override stack — under any name.
-
-If a chip decodes wrongly, the bug is in **how an existing attribute is interpreted**
-— `flags`, `voltages`, `protocol_id`, `variant`, `pin_map`, `type` — and the fix
-belongs in the function that interprets it. If the information genuinely is not in
-`infoic.xml`, the honest outcome is to report that, not to invent a field.
-
-The rule has no exceptions. Page size was the last one: it came from a per-part table
-keyed on datasheets until phase 194 moved it onto `infoic_page_size_raw`, the upstream
-attribute. Do not reintroduce a per-part table under any name.
+Only when `infoic.xml` does not carry the fact, add a row to `tools/chip_overrides.json`
+(or one of the other source files) with the corrected value, and report it as hard-coded.
+The generator prints `REDUNDANT:` for an override value that the decode already gives:
+remove that field, and the row when it has no field left.
 
 ## 1. See what upstream actually says
 
@@ -102,8 +99,8 @@ the `12000 -> "12V"` rendering at the print site.
 Reading that table is **two-tier**, and both copies implement it the same way. A low byte
 that is itself a key — `0xF1` (25V) and `0xF2` (21V), the ones with a non-zero low nibble
 — matches exactly; every other low byte masks to `& 0xF0`. Neither value occurs in the
-pinned `infoic.xml`, so tier 1 is dormant today: a part reading 21V or 25V in the shipped
-database got there through `apply_datasheet_override`, not through this decode. Read the
+latest `infoic.xml`, so tier 1 is dormant today: a part reading 21V or 25V in the shipped
+database got there through `apply_override` (`tools/chip_overrides.json`), not through this decode. Read the
 table through `vpp_for_voltages()`, never by indexing it directly.
 
 Never "improve" a table value from memory — transcribe it from the generator. A
@@ -120,8 +117,8 @@ Three things this output will trip you on:
   and the rows can disagree — the legacy `INFOIC` row for AT28C256 says
   `protocol_id=0x31`. Check which database `build_db.py` consumes before treating a
   row as authoritative.
-- **Not found means not found.** `infoic_lookup.py 2516` exits 1 — and 2516 is one of
-  exactly two chips in `extra_chips.json`. That is the supplement's whole remit.
+- **Not found means not found.** `infoic_lookup.py 2516` exits 1 — and 2516 is a row of
+  `extra_chips.json`. That is the supplement's whole remit.
 
 Compare against what shipped:
 
@@ -166,16 +163,16 @@ Never edit the JSON. After changing the generator:
 
 ```bash
 cd $APP
-python3 tools/build_db.py            # fetches the pinned infoic.xml SHA, rewrites the DB
-FIRESTARTER_DB_FILE=$ROOT/firestarter_app/firestarter/data/chip_database.json \
-FIRESTARTER_BASELINE_FILE=$ROOT/firestarter_app/tools/baseline/chip_database.baseline.json \
-python3 $ROOT/.claude/skills/devtest-rootcause/scripts/diff_db.py  # per-chip diff vs tools/baseline/ — the review artifact
+python3 tools/build_db.py            # fetches the latest infoic.xml, rewrites the DB
+python3 $ROOT/.claude/skills/devtest-rootcause/scripts/diff_db.py  # per-chip diff vs origin/main — the review artifact
 git diff --stat firestarter/data/chip_database.json
 ```
 
 `build_db.py` takes no arguments and **runs the full regen on any invocation** —
-there is no `--help`. It is deterministic against the pinned SHA: on an unmodified
-tree it reproduces the shipped file byte for byte, so any diff is *yours*.
+there is no `--help`. It downloads the latest `infoic.xml`, so a regen can also change
+rows that you did not touch: upstream changed them. Run it once on an unmodified tree first;
+a diff there is upstream's, and a diff after your change on top of it is *yours*. Act on each
+`REDUNDANT:` line: remove that field from `tools/chip_overrides.json`.
 
 Read `.claude/skills/devtest-rootcause/scripts/diff_db.py` output as the evidence for the change. A one-chip fix that moves
 hundreds of chips means the decode change was too broad — that is the signal this
@@ -187,9 +184,7 @@ Then the app's own gates:
 cd $APP && python3 -m pytest -o addopts="" -q
 ```
 
-Doubling `-q` hides the count line, hence the `-o addopts=""`. If the baseline chip
-count changes, `tools/baseline/` must be re-anchored deliberately and explained — not
-quietly refreshed to make a test pass.
+Doubling `-q` hides the count line, hence the `-o addopts=""`.
 
 For firmware:
 
@@ -313,7 +308,7 @@ references exist to close.
 | `.claude/skills/devtest-rootcause/scripts/diff_db.py` shows hundreds of changed chips | Decode change too broad. Narrow the condition |
 | `WARN: resolved pinout key 'X' not in pinouts.json` | `resolve_pinout_key()` returned a key with no definition — add the wiring or fix the resolution |
 | Chip not found by `infoic_lookup.py` | Check the part really is absent, not just package-suffixed — the script already splits on `@`. If genuinely absent → `extra_chips.json` territory |
-| Fetch of infoic.xml is slow | 17.8 MB. It caches to `$TMPDIR/infoic-<sha>.xml`. Reuse it |
+| Fetch of infoic.xml is slow | About 19 MB, downloaded on each run. Save it once and pass `--xml <file>` |
 | `gh: 'fix:committed' not found` | The shared taxonomy is not created on this tracker — run `devtest_issues.py labels` from `devtest-triage/scripts` |
 | A fix landed but the issue still says `fix:committed` | The release shipped and nobody moved the label. Swap it to `fix:released` and post the version that carries it (§4) |
 | Reporter asks "which version has the fix?" | §3's comment was skipped or omitted the artefact table. Read the versions from `version.h` and `__init__.py` — never from memory — and post it |
