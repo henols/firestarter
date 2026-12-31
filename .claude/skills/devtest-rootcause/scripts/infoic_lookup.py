@@ -14,7 +14,7 @@ Read-only: never writes the chip database, never invents a value.
 from __future__ import annotations
 
 import argparse
-import os
+import io
 import re
 import sys
 import urllib.request
@@ -27,11 +27,8 @@ import xml.etree.ElementTree as ET
 # fabricated a decode bug in W27E257 that does not exist.
 # ---------------------------------------------------------------------------
 
-# Pinned upstream catalog. Must match build_db.py:MINIPRO_XML_URL.
-MINIPRO_XML_URL = (
-    "https://gitlab.com/DavidGriffith/minipro/-/raw/"
-    "a8efaedc236c1d9718bd28299dfbb99536b010ff/infoic.xml"
-)
+# The latest upstream catalog, the same file as build_db.py:CHIP_CATALOG_URL.
+MINIPRO_XML_URL = "https://gitlab.com/DavidGriffith/minipro/-/raw/HEAD/infoic.xml"
 
 # The lookup is TWO-TIER, mirroring build_db.py exactly:
 #
@@ -87,16 +84,20 @@ def format_vpp(mv: object) -> str:
     return f"{mv / 1000:g}V"
 
 
-def fetch(path: str, url: str) -> str:
-    """Download infoic.xml once and cache it (17.8 MB)."""
-    if os.path.exists(path) and os.path.getsize(path) > 1_000_000:
-        return path
-    print(f"fetching {url}\n     -> {path}", file=sys.stderr)
-    with urllib.request.urlopen(url, timeout=120) as r:  # noqa: S310
-        data = r.read()
-    with open(path, "wb") as f:
-        f.write(data)
-    return path
+def load(path: str | None, url: str) -> bytes:
+    """Read infoic.xml from ``path``, else download the latest one (about 19 MB).
+
+    An upstream comment can hold "--", which XML does not allow in a comment.
+    A comment carries no data, so each one is dropped, as build_db.py does.
+    """
+    if path:
+        with open(path, "rb") as f:
+            data = f.read()
+    else:
+        print(f"fetching {url}", file=sys.stderr)
+        with urllib.request.urlopen(url, timeout=120) as r:  # noqa: S310
+            data = r.read()
+    return re.sub(rb"<!--.*?-->", b"", data, flags=re.S)
 
 
 def split_pkg(token: str) -> tuple[str, str | None]:
@@ -188,25 +189,21 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("part", nargs="?",
                     help="part number, e.g. AT28C256 (case/punctuation insensitive)")
-    ap.add_argument("--xml", default=None, help="local infoic.xml cache path")
+    ap.add_argument("--xml", default=None,
+                    help="a local infoic.xml (default: download the latest)")
     ap.add_argument("--raw", action="store_true", help="dump every attribute verbatim")
     args = ap.parse_args()
 
     if not args.part:
         ap.error("a part number is required")
 
-    url = MINIPRO_XML_URL
-    sha = re.search(r"/raw/([0-9a-f]{8})", url)
-    cache = args.xml or os.path.join(
-        os.environ.get("TMPDIR", "/tmp"),
-        f"infoic-{sha.group(1) if sha else 'unpinned'}.xml",
-    )
-    path = fetch(cache, url)
+    source = args.xml or MINIPRO_XML_URL
+    data = load(args.xml, MINIPRO_XML_URL)
     want = norm(args.part)
 
     hits = 0
     mfg = dbtype = "?"
-    for event, el in ET.iterparse(path, events=("start", "end")):
+    for event, el in ET.iterparse(io.BytesIO(data), events=("start", "end")):
         if event == "start":
             if el.tag == "database":
                 dbtype = el.get("type", "?")
@@ -231,7 +228,7 @@ def main() -> int:
         el.clear()
 
     if not hits:
-        print(f"\nno <ic> record matches {args.part!r} in {os.path.basename(path)}.",
+        print(f"\nno <ic> record matches {args.part!r} in {source}.",
               file=sys.stderr)
         print("If the chip is physically real, this is tools/extra_chips.json "
               "territory — upstream genuinely lacks it.", file=sys.stderr)
