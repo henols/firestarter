@@ -5,7 +5,8 @@ Firestarter 27C EPROM write-time rows codegen.
 Reads tools/protocol/eprom_rows.toml and emits one of two outputs:
 
   --language cpp     -> eprom_rows.h   (firmware: eprom_params.cpp, configure_eprom)
-  --language python  -> eprom_rows.py  (host: write_budget.py, api.rail_target)
+  --language python  -> eprom_rows.py  (host: write_budget.py, api.rail_target,
+                        build_db.py)
 
 Determinism: two runs against the same TOML produce byte-identical output
 (no timestamps, sorted iteration, LF line endings).
@@ -29,9 +30,10 @@ class SpecError(Exception):
     pass
 
 
-def load(path: Path) -> list:
+def load(path: Path) -> tuple:
     with path.open("rb") as fh:
-        rows = tomllib.load(fh)["rows"]
+        spec = tomllib.load(fh)
+    rows = spec["rows"]
     protocols = [r["protocol"] for r in rows]
     if len(protocols) != len(set(protocols)):
         raise SpecError("duplicate protocol in [[rows]]")
@@ -44,10 +46,40 @@ def load(path: Path) -> list:
             raise SpecError(f"row 0x{r['protocol']:02X}: max_pulses and fallback_pulse_us must be > 0")
         if r.get("vpp_path") not in VPP_PATHS:
             raise SpecError(f"row 0x{r['protocol']:02X}: vpp_path {r.get('vpp_path')!r} is not one of {sorted(VPP_PATHS)}")
-    return sorted(rows, key=lambda r: r["protocol"])
+    return sorted(rows, key=lambda r: r["protocol"]), load_algorithms(spec)
 
 
-def emit_cpp(rows: list) -> str:
+def load_algorithms(spec: dict) -> dict:
+    flags = spec["algorithm_flags"]
+    shift, mask = flags["shift"], flags["mask"]
+    if not isinstance(shift, int) or not isinstance(mask, int) or mask >> shift << shift != mask:
+        raise SpecError("algorithm_flags: mask must be a field at shift")
+    if mask & ~0xFFFF:
+        raise SpecError("algorithm_flags: the field must fit the 16-bit flags")
+    algorithms = sorted(spec["algorithms"], key=lambda a: a["code"])
+    codes = [a["code"] for a in algorithms]
+    names = [a["name"] for a in algorithms]
+    if len(names) != len(set(names)):
+        raise SpecError("duplicate name in [[algorithms]]")
+    if codes != list(range(1, len(codes) + 1)):
+        raise SpecError("the [[algorithms]] codes must be 1, 2, 3 ... with no gap")
+    for a in algorithms:
+        if not isinstance(a["code"], int) or not 1 <= a["code"] <= mask >> shift:
+            raise SpecError(f"algorithm {a['name']}: code {a['code']!r} does not fit algorithm_flags.mask")
+        if not a["name"].isidentifier():
+            raise SpecError(f"algorithm {a['name']!r}: the name must be an identifier")
+        if not isinstance(a["max_pulses"], int) or not 1 <= a["max_pulses"] <= 0xFF:
+            raise SpecError(f"algorithm {a['name']}: max_pulses {a['max_pulses']!r} is out of range")
+        if not isinstance(a["overprogram_factor"], int) or not 0 <= a["overprogram_factor"] <= 0xFF:
+            raise SpecError(f"algorithm {a['name']}: overprogram_factor {a['overprogram_factor']!r} is out of range")
+        if not isinstance(a["overprogram_at_limit"], bool):
+            raise SpecError(f"algorithm {a['name']}: overprogram_at_limit must be true or false")
+        if a["overprogram_at_limit"] and a["overprogram_factor"] == 0:
+            raise SpecError(f"algorithm {a['name']}: overprogram_at_limit needs an overprogram_factor")
+    return {"shift": shift, "mask": mask, "algorithms": algorithms}
+
+
+def emit_cpp(rows: list, algos: dict) -> str:
     lines = [
         "/*",
         f" * {BANNER}",
@@ -71,11 +103,36 @@ def emit_cpp(rows: list) -> str:
             f"#define {p}_VPP_PATH {VPP_PATHS[r['vpp_path']]}",
             "",
         ]
-    lines += ["#endif  // __EPROM_ROWS_H__", ""]
+    lines += [
+        "/* The datasheet programming algorithms of 0x07 and 0x08: the code is in",
+        " * the command flags (EPROM_ALGORITHM_FLAG_MASK >> EPROM_ALGORITHM_FLAG_SHIFT).",
+        " * Code 0 is the row default. Per code: max pulses, overprogram factor,",
+        " * overprogram at the limit. */",
+        f"#define EPROM_ALGORITHM_FLAG_SHIFT {algos['shift']}",
+        f"#define EPROM_ALGORITHM_FLAG_MASK 0x{algos['mask']:04X}",
+        f"#define EPROM_ALGORITHM_COUNT {len(algos['algorithms'])}",
+        "/* { max pulses, overprogram factor, overprogram at the limit } of code 1, 2 ... */",
+        "#define EPROM_ALGORITHM_TABLE { \\",
+    ]
+    for a in algos["algorithms"]:
+        lines.append(
+            f"    {{{a['max_pulses']}, {a['overprogram_factor']}, {int(a['overprogram_at_limit'])}}}, "
+            f"/* {a['code']} {a['name']} */ \\"
+        )
+    lines += ["}"]
+    for a in algos["algorithms"]:
+        p = f"EPROM_ALGORITHM_{a['name'].upper()}"
+        lines += [
+            f"#define {p} {a['code']}",
+            f"#define {p}_MAX_PULSES {a['max_pulses']}",
+            f"#define {p}_OVERPROGRAM_FACTOR {a['overprogram_factor']}",
+            f"#define {p}_OVERPROGRAM_AT_LIMIT {int(a['overprogram_at_limit'])}",
+        ]
+    lines += ["", "#endif  // __EPROM_ROWS_H__", ""]
     return "\n".join(lines)
 
 
-def emit_python(rows: list) -> str:
+def emit_python(rows: list, algos: dict) -> str:
     lines = [
         f'"""{BANNER}',
         "",
@@ -98,6 +155,20 @@ def emit_python(rows: list) -> str:
     ]
     for r in rows:
         lines.append(f'    0x{r["protocol"]:02X}: "{r["vpp_path"]}",  # {r["name"]}')
+    lines += [
+        "}",
+        "",
+        "# The datasheet programming algorithms of 0x07 and 0x08. The host sends the",
+        "# code in the command flags: (code << ALGORITHM_FLAG_SHIFT) & ALGORITHM_FLAG_MASK.",
+        f"ALGORITHM_FLAG_SHIFT = {algos['shift']}",
+        f"ALGORITHM_FLAG_MASK = 0x{algos['mask']:04X}",
+        "",
+        "# name: (code, max_pulses, overprogram_factor, overprogram_at_limit)",
+        "ALGORITHMS = {",
+    ]
+    for a in algos["algorithms"]:
+        values = f"{a['code']}, {a['max_pulses']}, {a['overprogram_factor']}, {a['overprogram_at_limit']}"
+        lines.append(f'    "{a["name"]}": ({values}),')
     lines += ["}", ""]
     return "\n".join(lines)
 
@@ -113,13 +184,13 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="validate the spec and exit")
     args = parser.parse_args()
     try:
-        rows = load(args.spec)
+        rows, algos = load(args.spec)
         if args.check:
             print("OK: eprom_rows.toml is valid.")
             return 0
         if not args.language or not args.target:
             parser.error("--language and --target are required unless --check is given")
-        args.target.write_text(EMITTERS[args.language](rows), newline="\n")
+        args.target.write_text(EMITTERS[args.language](rows, algos), newline="\n")
     except SpecError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

@@ -49,3 +49,44 @@ max_pulses = 255
 energy_cap_us = 50000
 fallback_pulse_us = 500
 vpp_path = "direct_vpe"
+
+# The datasheet programming algorithms of the 0x07 and 0x08 rows. The chip
+# database gives a row its algorithm (programming.fast_algorithm), and the host
+# sends the code in the command flags: bits algorithm_flags.mask, shifted by
+# algorithm_flags.shift. Code 0 is the row default above: max_pulses of the
+# row and no overprogram pulse.
+#
+# max_pulses            initial pulses per byte (X) before the limit (u8)
+# overprogram_factor    a byte that verifies after X pulses gets one pulse of
+#                       overprogram_factor * X * pulse width
+# overprogram_at_limit  true: after max_pulses with no good verify, one pulse
+#                       of overprogram_factor * max_pulses * pulse width, then
+#                       a verify decides; false: the limit ends the write
+
+[algorithm_flags]
+shift = 13
+mask = 0x6000
+
+# 2764A.pdf p.5, p.6 Figure 3 (inteligent Programming)
+[[algorithms]]
+code = 1
+name = "x25_3x"
+max_pulses = 25
+overprogram_factor = 3
+overprogram_at_limit = false
+
+# Intel 2764 and 27128 inteligent Programming; M5L2764K.pdf p.2, p.7
+[[algorithms]]
+code = 2
+name = "x15_4x"
+max_pulses = 15
+overprogram_factor = 4
+overprogram_at_limit = true
+
+# MBM27128 Quick Pro, Figure 3
+[[algorithms]]
+code = 3
+name = "x20_1x"
+max_pulses = 20
+overprogram_factor = 1
+overprogram_at_limit = false
