@@ -190,8 +190,9 @@ Doubling `-q` hides the count line, hence the `-o addopts=""`. Run the suite in
 
 If the change moves the pin map, the bus lines, the protocol or the flags of a
 baseline chip of the protocol tests (`$ROOT/firestarter_protocol_tests/README.md`,
-"Chips"), change its row in `adapters/firestarter/rows.h` there too. No check
-compares that hand copy with the database.
+"Chips"), change its row in `adapters/firestarter/rows.h` there too. Then run
+`python3 $ROOT/tools/check_protocol_rows.py`: it compares that hand copy with what
+the CLI of `$APP` sends, and exits 1 on a difference. No CI runs it.
 
 For firmware:
 
