@@ -1,6 +1,6 @@
 ---
 name: release
-description: Cut a release of the Firestarter CLI (firestarter_app) or firmware (firestarter_fw). A script computes the next version tag, checks CI, pushes the tag, watches the release run, verifies GitHub and PyPI, and opens the meta CHANGELOG/gitlink PR. Use when asked to release, publish, tag or ship the app or the firmware, cut a beta or pre-release, promote a beta to stable, bump the minor or major version, push to PyPI, or make 3.x.y / the next b-number.
+description: Cut a release of the Firestarter CLI (firestarter_app) or firmware (firestarter_fw). A script computes the next version tag, checks CI, pushes the tag, watches the release run, verifies GitHub and PyPI, and opens the meta gitlink PR. Use when asked to release, publish, tag or ship the app or the firmware, cut a beta or pre-release, promote a beta to stable, bump the minor or major version, push to PyPI, or make 3.x.y / the next b-number.
 ---
 
 # Release a sub-repo
@@ -44,9 +44,6 @@ operator confirmed.
 3. **Dry run.** Run it without `--yes`. Show the operator these lines: the version line, the
    `target` line, the `changes since` list, every `WARN`, and the `PLAN` line.
    - On `REFUSED`, report the `FAIL` lines and stop. Troubleshooting has the fix for each.
-   - For a missing CHANGELOG entry, offer to draft it as a meta PR from the commits since the
-     last stable tag. Draft it when the operator says yes. The operator merges it, then you run
-     again.
 4. **Confirm once.** The tag push publishes, and a PyPI version can never be used again. Ask
    one yes/no question that names:
    - the exact version and the commit;
@@ -69,8 +66,7 @@ operator confirmed.
 - **`--yes --expect V`**: runs the same checks again, and refuses when the next version is no
   longer `V`. Then it pushes the tag on the `target` commit, waits for the release run, and
   checks the GitHub release and, for the app, PyPI. Your local checkout does not change.
-- **Stable only**: it then opens a meta PR that records the CHANGELOG entry and moves the
-  gitlink. The operator merges the PR.
+- **Stable only**: it then opens a meta PR that moves the gitlink. The operator merges the PR.
 
 ## Real output
 
@@ -121,8 +117,6 @@ Refer to [RELEASING.md](/workspaces/RELEASING.md) for these:
 
 | Symptom | Fix |
 |---|---|
-| `FAIL CHANGELOG [Unreleased] … has no … items` | Write the entry in the meta `CHANGELOG.md` under `## [Unreleased]`. Each bullet starts with `- **CLI:**`, `- **Firmware:**` or `- **CLI, Firmware:**`. Merge it to meta `main`, then run again. |
-| `FAIL CHANGELOG already records …` | That part already has this version. Look at the tags: the release may already be done. |
 | `FAIL no pre-release tag on this commit` | Stable needs a tested beta of the same commit. The branch moved after the last beta, or the latest tag is already stable. Release `pre`, test it, then `regular`. |
 | `FAIL … is below X.Y, the binary-frame floor on main` | `main` already holds the next line. Start it with `minor`. |
 | `FAIL CI not green` | Wait for a green run, or fix the branch. |
