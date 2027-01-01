@@ -152,6 +152,12 @@ def frame_floor(text):
     return None
 
 
+def promotable_betas(tags, sha, version):
+    """The pre-release tags of `version` (for 3.3.5: 3.3.5bN, 3.3.5rcN) on commit `sha`."""
+    base = parse(version)[:3]
+    return [t for t, s in tags.items() if s == sha and parse(t)[3] and parse(t)[:3] == base]
+
+
 def plan(name, kind, root):
     r = REPOS[name]
     path = root / r["sub"]
@@ -214,13 +220,17 @@ def plan(name, kind, root):
         say("ok", "CI green: " + ", ".join(sorted({x["workflowName"] for x in ci})))
 
     if stable:
-        pres = [t for t, s in tags.items() if s == sha and parse(t)[3]]
+        pres = promotable_betas(tags, sha, version)
         if pres:
             say("ok", f"pre-release {max(pres, key=sort_key)} is on the same commit")
         else:
-            say("FAIL", "no pre-release tag on this commit; release it as 'pre' and "
+            say("FAIL", f"no pre-release of {version} on this commit; release it as 'pre' and "
                         "test it first (RELEASING.md 2.1)")
-        say("ok", "after the release: a meta PR moves the gitlink")
+        state, current = meta_gitlink_state(name, sha, root)
+        if state == "move":
+            say("ok", "after the release: a meta PR moves the gitlink")
+        else:
+            say("ok", meta_gitlink_note(state, r["sub"], current))
     else:
         say("ok", "pre-release: no meta follow-up")
 
@@ -305,8 +315,46 @@ def verify(r, version, stable):
     return ok
 
 
+def meta_gitlink_state(name, sha, root):
+    """How meta origin/main points the gitlink of `name`, against the release commit `sha`.
+
+    Returns "same" when it points at `sha`, "later" when it points at a commit that
+    contains `sha`, and "move" otherwise."""
+    r = REPOS[name]
+    run(["git", "-C", str(root), "fetch", "--quiet", "origin", "main"])
+    entry = run(["git", "-C", str(root), "ls-tree", "origin/main", r["sub"]]).split()
+    current = entry[2] if len(entry) >= 3 else None
+    if not current:
+        return "move", current
+    path = str(root / r["sub"])
+    run(["git", "-C", path, "fetch", "--quiet", "origin", current], check=False)
+    ancestor = subprocess.run(["git", "-C", path, "merge-base", "--is-ancestor", sha, current],
+                              capture_output=True, check=False).returncode == 0
+    return gitlink_decision(current, sha, ancestor), current
+
+
+def gitlink_decision(current, sha, sha_in_current):
+    """Gives "same", "later" or "move" (see meta_gitlink_state). Only "move" needs a meta PR."""
+    if current == sha:
+        return "same"
+    if current and sha_in_current:
+        return "later"
+    return "move"
+
+
+def meta_gitlink_note(state, sub, current):
+    if state == "same":
+        return f"meta main already points the {sub} gitlink at this commit: no meta PR"
+    return (f"meta main points the {sub} gitlink at {current[:7]}, a later commit "
+            "that contains this one: no meta PR")
+
+
 def meta_followup(name, version, sha, root):
     r = REPOS[name]
+    state, current = meta_gitlink_state(name, sha, root)
+    if state != "move":
+        print(f"  ok   {meta_gitlink_note(state, r['sub'], current)}")
+        return
     branch = f"chore/release-{name}-{version}"
     if run(["git", "-C", str(root), "ls-remote", "--heads", "origin", branch]):
         raise SystemExit(f"error: branch {branch} already exists on origin")
@@ -376,6 +424,15 @@ def selftest():
     order = ["3.1.0b8", "3.1.0rc1", "3.1.0", "3.1.1b1", "3.1.10", "3.10.0b1"]
     assert sorted(["3.1.10", "3.1.0", "3.10.0b1", "3.1.0rc1", "3.1.1b1", "3.1.0b8"], key=sort_key) == order
     assert parse("v1.42") is None and parse("archive/x") is None
+    tags = {"3.3.4b1": "a", "3.3.4": "a", "3.3.5b1": "b", "3.3.5rc1": "b"}
+    assert promotable_betas(tags, "a", "3.3.5") == []
+    assert promotable_betas(tags, "a", "3.3.4") == ["3.3.4b1"]
+    assert sorted(promotable_betas(tags, "b", "3.3.5")) == ["3.3.5b1", "3.3.5rc1"]
+    a, b = "a" * 40, "b" * 40
+    assert gitlink_decision(a, a, True) == "same"
+    assert gitlink_decision(b, a, True) == "later"
+    assert gitlink_decision(b, a, False) == "move"
+    assert gitlink_decision(None, a, False) == "move"
 
     print(f"selftest ok ({len(cases)} version cases)")
     return 0
