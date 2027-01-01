@@ -491,6 +491,20 @@ params      = [
 ]
 wire_format = "id_frame"
 
+# The stored divider calibration cannot be evaluated, so the firmware cannot
+# measure the rail. The operation continues without the voltage check. Payload
+# is the stored r1 and r2 so the operator can see what is wrong.
+[[messages]]
+id          = 0x8C
+name        = "MSG_WARN_CALIBRATION"
+severity    = "WARN"
+format      = "Divider calibration unusable: R1 %lu, R2 %lu. VPP is not measured. Run 'firestarter cal'."
+params      = [
+    { type = "u32", render = "dec" },
+    { type = "u32", render = "dec" },
+]
+wire_format = "id_frame"
+
 # ---------------------------------------------------------------------------
 # ERROR (0xA0..0xDF)
 # ---------------------------------------------------------------------------
@@ -807,10 +821,8 @@ params      = [
 ]
 wire_format = "id_frame"
 
-# The stored divider calibration cannot be evaluated, so no voltage reading is
-# possible. Refused pre-flight, before any high-voltage bit is set: a caller
-# must NOT read the 0 mV that the conversion returns as "the rail is low".
-# Payload is the stored r1 and r2 so the operator can see what is wrong.
+# The stored divider calibration cannot be evaluated. Payload is the stored r1
+# and r2 so the operator can see what is wrong.
 [[messages]]
 id          = 0xC1
 name        = "MSG_ERR_CALIBRATION"
