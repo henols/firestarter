@@ -67,6 +67,8 @@ operator confirmed.
   longer `V`. Then it pushes the tag on the `target` commit, waits for the release run, and
   checks the GitHub release and, for the app, PyPI. Your local checkout does not change.
 - **Stable only**: it then opens a meta PR that moves the gitlink. The operator merges the PR.
+  When meta `main` already points the gitlink at the released commit, or at a later commit that
+  contains it, the run opens no PR and prints `no meta PR`.
 
 ## Real output
 
@@ -117,7 +119,7 @@ Refer to [RELEASING.md](/workspaces/RELEASING.md) for these:
 
 | Symptom | Fix |
 |---|---|
-| `FAIL no pre-release tag on this commit` | Stable needs a tested beta of the same commit. The branch moved after the last beta, or the latest tag is already stable. Release `pre`, test it, then `regular`. |
+| `FAIL no pre-release of X.Y.Z on this commit` | Stable needs a tested beta of the same version on the same commit. The branch moved after the last beta, or the latest tag is already stable. Release `pre`, test it, then `regular`. |
 | `FAIL … is below X.Y, the binary-frame floor on main` | `main` already holds the next line. Start it with `minor`. |
 | `FAIL CI not green` | Wait for a green run, or fix the branch. |
 | `FAIL … does not sort above …` | A higher tag exists. Report it to the operator. |
