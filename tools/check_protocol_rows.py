@@ -38,6 +38,7 @@ OPTIONS = {
     "OPT_X25_3X": 1 << 4,
     "OPT_X15_4X": 1 << 5,
     "OPT_X20_1X": 1 << 6,
+    "OPT_BOOT_BLOCKS": 1 << 7,
 }
 NO_LINE = 0xFF
 
@@ -108,7 +109,10 @@ def expected(chip, app):
     full = db.get_eprom(chip)
     bus = sent.get("bus-config", {})
     flags = sent["flags"]
-    common = (OPTIONS["OPT_UNLOCK_555"] if flags & app["FLAG_UNLOCK_555"] else 0) | (
+    # Bit 0x800 is FLAG_UNLOCK_555 on protocol 0x06 and FLAG_BOOT_BLOCK_LOCKOUT
+    # on protocol 0x05.
+    bit_800 = "OPT_BOOT_BLOCKS" if sent["algorithm"] == 0x05 else "OPT_UNLOCK_555"
+    common = (OPTIONS[bit_800] if flags & app["FLAG_UNLOCK_555"] else 0) | (
         OPTIONS["OPT_MARGIN_MODE"] if flags & app["FLAG_MARGIN_MODE"] else 0
     )
     code = (flags & app["ALGORITHM_FLAG_MASK"]) >> app["ALGORITHM_FLAG_SHIFT"]
